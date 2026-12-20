@@ -2,8 +2,8 @@
  "calibration": {
   "n_spread": 10,
   "n_total": 10,
-  "spread_scale": 1.2457,
-  "total_scale": 0.99
+  "spread_scale": 1.2798,
+  "total_scale": 0.9905
  },
  "created": "2026-12-20T17:27:32Z",
  "date": "2026-12-20",
@@ -273,7 +273,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-20T20:30Z"
   },
   "401910151": {
