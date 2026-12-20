@@ -273,7 +273,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "tipoff": "2026-12-20T20:30Z"
   },
   "401910151": {
@@ -560,13 +560,22 @@
       "over_price": -107,
       "total": 233.5,
       "under_price": -113
+     },
+     {
+      "at": "2026-12-20T21:52:00Z",
+      "away_price": -112,
+      "home_price": -108,
+      "home_spread": -14.5,
+      "over_price": -107,
+      "total": 233.5,
+      "under_price": -113
      }
     ],
     "latest": {
-     "at": "2026-12-20T21:37:00Z",
-     "away_price": -105,
-     "home_price": -115,
-     "home_spread": -13.5,
+     "at": "2026-12-20T21:52:00Z",
+     "away_price": -112,
+     "home_price": -108,
+     "home_spread": -14.5,
      "over_price": -107,
      "total": 233.5,
      "under_price": -113
@@ -881,16 +890,25 @@
       "over_price": -107,
       "total": 214.5,
       "under_price": -113
+     },
+     {
+      "at": "2026-12-20T21:52:00Z",
+      "away_price": -115,
+      "home_price": -105,
+      "home_spread": -9.5,
+      "over_price": -112,
+      "total": 214.5,
+      "under_price": -108
      }
     ],
     "latest": {
-     "at": "2026-12-20T19:52:00Z",
+     "at": "2026-12-20T21:52:00Z",
      "away_price": -115,
      "home_price": -105,
      "home_spread": -9.5,
-     "over_price": -107,
+     "over_price": -112,
      "total": 214.5,
-     "under_price": -113
+     "under_price": -108
     },
     "open": {
      "home_spread": -6.5,
