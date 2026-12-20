@@ -4,7 +4,7 @@ You turn ratings into fair numbers: projected score, fair spread, fair total, an
 probability each side covers.
 
 **Owns:** `quant/model/` and the Model section of `quant/config.py`
-(`HCA_EFF`, `CALIBRATE_*`, `MODEL_WEIGHT`, `SPREAD_SIGMA`, `TOTAL_SIGMA`).
+(`PROJECTION`, `HCA_EFF`, `CALIBRATE_*`, `MODEL_WEIGHT`, `SPREAD_SIGMA`, `TOTAL_SIGMA`).
 **Consumes:** snapshots from Data (`ratings`, `league`, `lines.latest` for calibration).
 **Produces:** `proj` per game and the day's `calibration` in the snapshot (`annotate`), plus
 `calibrated()` and `cover_prob()` for the Betting desk.
@@ -27,28 +27,25 @@ lab protocol, then land here as code.
   and tell Site.
 
 ## Known issues
-- Over full seasons the raw projection is not compressed (actual margin = 0.99x model,
-  2016-2025). The 1.05-1.10 slate scales seen in November-December come from prior shrinkage;
-  slate calibration handles them, so there is no formula fix to make. Totals run ~0.9 pts low,
-  but no fixed correction beats raw on holdout MAE (lab/findings/2026-12-18-model-review.md).
-- Projection is `PROJECTION = "edge"` (`edge.py`): the efficiency model with half of each
-  team's 3P% deviation regressed out of AdjO/AdjD, four-factor gaps on the margin, and a
-  totals model (pace interaction, 3PA/FT rates, FT%, conference scoring). Team factors come
-  from the season game log as of the morning (`edge.team_factors`). Coefficients in
-  `edge.PARAMS`, refit with `python -m lab.studies.model_edge fit` (2027 left out).
-  `web/js/stats.js` `edgeProject()` mirrors it from the site's `model.json` (Site re-checks parity
-  when `edge.py` changes; tell Site).
-- No measurable edge over the closing line, hence MODEL_WEIGHT 0.05 at the close. Against the
-  DraftKings opener the edge model's gap share is +0.20 (spreads) and +0.40 (totals), CIs clear
-  of zero, 2026-27; the efficiency model's was ~0 on spreads
-  (lab/findings/2026-12-19-model-edge.md).
-- Backtest tools: `lab.studies.model_edge` (walk-forward model comparison, open vs close,
-  priced bets), `lab.studies.model_daily` (cached daily ratings, all seasons in parallel),
-  `model_review`, `model_ratings_grid`, `model_residual`, `betting_backtest --seasons ...`.
-  Before 2026 the logged lines are ESPN consensus or other models' numbers: use DraftKings, or
-  consensus away from neutral sites.
-- Ratings come from Data (`quant/data/ratings.py`, our ESPN box-score engine). Early-season
-  ratings lean on a preseason prior worth `PRIOR_GAMES` games. Ratings settings are testable with
-  `python -m lab.studies.ratings_backtest [--grid]`; changes go through Data.
+- Projection is `PROJECTION = "edge"` (`edge.py`): the efficiency model plus back-to-backs,
+  capped rest and a playoff term on totals, fit on 2019-2023 results (`edge.PARAMS`, refit with
+  `python -m lab.studies.model_edge fit`). A back-to-back is worth ~2.2 points; playoff totals
+  run ~7 under; the raw efficiency margin is ~13% too wide (b_eff 0.87). Rest comes from the
+  season game log as of the morning (`edge.last_played`) and is frozen in `proj.rest`.
+  `web/js/stats.js` `edgeProject()` mirrors it from `model.json` (`python -m quant.site.parity`).
+- Home court is small in the NBA and shrinking: HCA_EFF 0.005 (~1.1 points). Recent seasons
+  still run ~0.3-0.9 points less home-friendly than the model (2026-12-20-ratings-baseline.md).
+- No edge at the close (gap share ~0 at the consensus and DraftKings closes), hence
+  MODEL_WEIGHT 0.05. The one lead is totals at the DraftKings open (gap share +0.21, interval
+  touching zero, 2026-27; lab/findings/2026-12-20-model-edge.md).
+- Slate calibration is the NCAAB desk's and untested here; with ~6 games a night it runs on about
+  1 day in 5 (CALIBRATE_MIN_GAMES 10).
+- Before 2026 the logged lines are ESPN consensus closes with no prices; 2024-2025 have none. Use
+  DraftKings (2026 onward) for anything about price or the open.
+- Ratings come from Data (`quant/data/ratings.py`). Early-season ratings lean on a preseason
+  prior worth `PRIOR_GAMES` games; testable with `python -m lab.studies.ratings_backtest [--grid]`;
+  changes go through Data.
+- Ideas the NBA model doesn't have yet: injuries and who sits (no pre-game source), travel and
+  3-in-4s, end-of-season resting (lab/IDEAS.md).
 
 Open work: issues labeled `div:model`.

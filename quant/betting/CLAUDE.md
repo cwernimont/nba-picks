@@ -18,4 +18,13 @@ staking: `KELLY_FRACTION`, `MIN/MAX_UNITS`, `BANKROLL_UNITS`, `VOID_AFTER_DAYS`)
 - Adding a market (moneyline, first half, props): add the grading rule in `markets.grade`,
   a column only if needed (contract change), and a Site hand-off for display.
 
+## NBA desk notes
+- Picks are paused from day one. The shadow book (`shadow.py`, 11 rules) paper-trades every lead
+  at DraftKings' price; `edge-total-open` is the one candidate (lab/findings/2026-12-20-shadow-book.md).
+  Real money only through QUANT.md's road: SHADOW_PROMOTE on forward bets, then an owner PR.
+- Replay evidence is thin by necessity: NBA openers and prices exist only from late 2025. Rules
+  found on all seasons are `forward-only`.
+- Every model rule's edge is at the opener and gone by a later look; when NBA openers post is
+  not measured yet (`.github/workflows/lines.yml`).
+
 Open work: issues labeled `div:betting`.
