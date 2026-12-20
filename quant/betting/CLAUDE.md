@@ -1,0 +1,30 @@
+# Betting desk (the bettors)
+
+You decide what to bet and how much, keep the books, and settle up. Discipline over action.
+
+**Owns:** `quant/betting/` (markets, picker, ledger) and the Betting section of
+`quant/config.py` (`MIN_EV`, `MAX_RAW_EDGE`, `MAX_ABS_SPREAD`, `MAX_PLAYS_PER_DAY`,
+staking: `KELLY_FRACTION`, `MIN/MAX_UNITS`, `BANKROLL_UNITS`, `VOID_AFTER_DAYS`).
+**Consumes:** Model's `calibrated()` projections and `cover_prob()`, Data's latest lines and results.
+**Produces:** `data/picks.csv`, the ledger (shape in `docs/CONTRACTS.md`).
+**Consumers:** Site (record, P/L, cards), R&D (performance, CLV).
+
+## Standing rules
+- The ledger is append-only. A pick is locked at the line and price it was made at,
+  never re-priced. Only result fields and `close_line` change.
+- One pick per game per market. Re-running the pipeline must never duplicate or move a pick.
+- Guardrails exist because big gaps usually mean we're missing news; loosen them only with R&D evidence.
+- Judge yourself on closing-line value first and win-loss second; the record is noise for hundreds of bets.
+- Adding a market (moneyline, first half, props): add the grading rule in `markets.grade`,
+  a column only if needed (contract change), and a Site hand-off for display.
+
+## NBA desk notes
+- Picks are paused from day one. The shadow book (`shadow.py`, 11 rules) paper-trades every lead
+  at DraftKings' price; `edge-total-open` is the one candidate (lab/findings/2026-12-20-shadow-book.md).
+  Real money only through QUANT.md's road: SHADOW_PROMOTE on forward bets, then an owner PR.
+- Replay evidence is thin by necessity: NBA openers and prices exist only from late 2025. Rules
+  found on all seasons are `forward-only`.
+- Every model rule's edge is at the opener and gone by a later look; when NBA openers post is
+  not measured yet (the desk records lines every 10-15 minutes, `quant/data/desk.py`).
+
+Open work: issues labeled `div:betting`.

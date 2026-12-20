@@ -1,0 +1,114 @@
+# The whole service: the desk. Runs on GitHub's servers; no app or AI involved.
+#
+# GitHub drops or delays most scheduled runs (on the NCAAB desk, 2026-12-19 12:00 to 2026-12-20
+# 16:20 UTC, it fired 5 of ~18 hourly pipeline runs and 8 of ~35 lines runs), and the opener,
+# where the edge may be, posts whenever it likes. So in season one job, the desk (`python -m quant desk`,
+# quant/data/desk.py), runs for about 5h40m and then dispatches its own successor:
+#
+#   :07, 10:07 AM - 11:07 PM ET   full run: yesterday's box scores, our ratings (once a day),
+#                                 today's slate and lines, picks, grading, shadow book, the next
+#                                 two days' lines; then the deploy workflow publishes the site
+#   every 15 minutes otherwise    `quant lines`: today's and the next two days' quotes
+#   every 10 minutes, 6 PM - midnight ET, when the next day's openers post
+#
+# Each step is pushed to the `store` branch as soon as it finishes. A step that crashes is a
+# warning and the desk goes on; the code is refreshed from main before every step, so a merge
+# reaches the data within 15 minutes (the site deploys on merge: deploy.yml).
+#
+# The crons below are only backups that restart a desk that has stopped (a failed hand-off
+# or a hard failure): their first job checks for a running desk and, finding one, stops.
+# Out of season the desk makes one full pass and stops; one cron a day keeps that going.
+#
+# Run workflow by hand: mode `desk` starts a desk; mode `once` makes one full pass and stops.
+# Either does nothing while a desk is running, which already runs the full pipeline hourly.
+#
+# ESPN is the only source; the ratings are computed here from its box scores.
+# A failed fetch logs a warning and the run carries on.
+#
+# Code lives on main. Bot output (picks ledger, daily snapshots, ratings, game log) lives
+# on the `store` branch, checked out into ./data, so main's history stays clean.
+# Division map and hand-offs: CLAUDE.md, docs/CONTRACTS.md.
+name: pipeline
+
+on:
+  schedule:
+    - cron: "41 */2 * 10,11,12,1,2,3,4,5,6 *" # in season, every 2 hours: restart the desk if it stopped
+    - cron: "7 15 * 7-9 *"                    # off-season: one full pass a day, 11:07 AM EDT
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "desk: the loop (starts only if none is running); once: one full pass"
+        type: choice
+        options: [desk, once]
+        default: desk
+      handoff:
+        description: "set by the desk when it starts its successor (skips the running-desk check)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write  # the desk dispatches deploy.yml hourly and its own successor
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HANDOFF: ${{ inputs.handoff }}
+        run: |
+          if [ "$HANDOFF" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          busy=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pipeline.yml/runs?per_page=30" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and (.status | IN(\"queued\", \"in_progress\", \"pending\", \"waiting\", \"requested\")))] | length")
+          if [ "$busy" -gt 0 ]; then
+            echo "::notice::A desk is already running or queued; nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  desk:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355  # the loop stops at 340 minutes (DESK_MINUTES); GitHub's limit is 360
+    concurrency:          # the only store writer besides history.yml (which has its own group)
+      group: pipeline
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Test the money math
+        run: pip install -q pytest && python -m pytest -q
+
+      - name: Check out the store branch into ./data
+        run: |
+          git config --global user.name "quant-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin store >/dev/null; then
+            git fetch --depth=1 origin store:refs/remotes/origin/store
+            git worktree add -B store data origin/store
+          else
+            echo "No store branch yet: starting one."
+            git worktree add --orphan -b store data
+          fi
+
+      - name: Desk
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = "once" ]; then python -m quant desk --once
+          else python -m quant desk --pull --handoff
+          fi
