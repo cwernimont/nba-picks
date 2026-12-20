@@ -1,0 +1,711 @@
+"""The shadow book: paper trades for every lead R&D has found, run live while real picks are paused.
+
+Each rule is data: an id, a market, an entry point and a predicate over one game (the
+line at entry, the book's open, our calibrated model, and both teams' context built
+only from games before game day). Every run posts a 1-unit paper pick at the actual
+DraftKings price when a rule fires and its entry line exists, locks it, then grades it
+like a real pick and records the closing line and CLV. It runs even with PICKS_PAUSED.
+
+Entry points:
+  open     the first line we observed (snapshot `lines.first`); in the replay, DraftKings' open.
+           A rule with `open_only` posts only when that first line still is the book's opener
+           (`lines.open`) for its market, so its forward record measures the true open.
+  first    the first line we observed, whatever it is (what we can actually get, from 10:07 ET);
+           in the replay, a point part-way from the open to the close (lab/studies/shadow_replay.py)
+  pregame  the line on the board within PREGAME_MINUTES of tip; in the replay, the close
+  close    the last line we can see before tip (in practice the same run as pregame); replay: the close
+
+Every pick also records how far the line had moved against its side since the book's
+open (`move`) and whether the #5 guard would have vetoed it (`vetoed`); vetoed picks are
+still posted, so the guard can be measured rule by rule instead of assumed.
+
+The ledger (`data/shadow.csv`, store branch) is append-only like picks.csv: once posted,
+only result, scores, profit and the close change. `report()` is the dashboard's view
+(docs/CONTRACTS.md, `site/data/shadow.json`). Standard library only.
+"""
+import csv
+import json
+import math
+import statistics as st
+from collections import defaultdict
+from dataclasses import asdict, dataclass, fields
+from datetime import date, datetime, timedelta
+from typing import Callable
+from zoneinfo import ZoneInfo
+
+from quant import config as C
+from quant.betting import markets
+from quant.data import gamelog
+from quant.data import snapshots as slate
+
+# --- team context: what each team had done before game day -----------------------
+
+def _poss(r: dict, s: str) -> float:
+    from quant.data.ratings import possessions
+    return possessions(r, s)
+
+
+class Teams:
+    """Running season-to-date state per team, fed from the game log in date order.
+
+    The numbers match lab/features.py (same definitions), so rules found there mean the
+    same thing here. A team needs 3 games before it has any context."""
+
+    BOX = ("pts", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "ast")
+
+    def __init__(self):
+        self.games: dict[str, list[dict]] = defaultdict(list)
+        self.tot: dict[str, dict] = defaultdict(lambda: defaultdict(float))
+        self.conf: dict[str, str] = {}
+
+    def add(self, r: dict) -> None:
+        margin, total = r["h_pts"] - r["a_pts"], r["h_pts"] + r["a_pts"]
+        cs, ct = r["close_spread"], r["close_total"]
+        cover = margin + cs if cs is not None and "close_" not in (r.get("line_flag") or "") else None
+        over = total - ct if ct is not None else None
+        box = r.get("h_fga") is not None  # False on a score-only row: it still counts for rest and ATS
+        poss = (_poss(r, "h") + _poss(r, "a")) / 2 if box else None
+        venue = 0 if r["neutral"] else 1
+        for s, o, v, m, cv in (("h", "a", venue, margin, cover), ("a", "h", -venue, -margin,
+                                                                  -cover if cover is not None else None)):
+            team = r["home" if s == "h" else "away"]
+            pts, opp = r[f"{s}_pts"], r[f"{o}_pts"]
+            self.conf[team] = r[f"{'home' if s == 'h' else 'away'}_conf"] or ""
+            chaos = sum(r.get(f"{s}_{k}") or 0 for k in ("stl", "blk", "pf", "tech")) if box else None
+            self.games[team].append({"date": r["date"], "venue": v, "cover": cv, "over": over, "poss": poss,
+                                     "em": 100 * (pts - opp) / poss if poss else None, "chaos": chaos})
+            if not box:
+                continue
+            t = self.tot[team]
+            t["g_box"] += 1
+            for k in self.BOX:
+                t[k] += r[f"{s}_{k}"]
+            t["opp_fta"] += r[f"{o}_fta"]
+            t["opp_fga"] += r[f"{o}_fga"]
+            ot = r.get(f"{o}_tech")
+            if ot is not None:
+                t["opp_tech"] += ot
+                t["n_opp_tech"] += 1
+
+    def context(self, team: str) -> dict:
+        gs = self.games.get(team) or []
+        if len(gs) < 3:
+            return {}
+        t, n = self.tot[team], len(gs)
+        pct = lambda a, b: 100 * t[a] / t[b] if t[b] else None
+        covers = [g["cover"] for g in gs if g["cover"] is not None]
+        overs = [g["over"] for g in gs if g["over"] is not None]
+        ats = 0
+        for c in reversed(covers):
+            w = 1 if c > 0 else -1 if c < 0 else 0
+            if w == 0 or (ats and (ats > 0) != (w > 0)):
+                break
+            ats += w
+        ems = [g["em"] for g in gs if g["em"] is not None]
+        stand = next((i for i, g in enumerate(reversed(gs)) if g["venue"] != 1), n)
+        # last game's possessions vs the mean of the team's earlier games (needs 4+ games)
+        earlier = [g["poss"] for g in gs[:-1] if g["poss"] is not None]
+        pace_dev = gs[-1]["poss"] - st.mean(earlier) if n >= 4 and earlier and gs[-1]["poss"] is not None else None
+        chaos = [g["chaos"] for g in gs if g["chaos"] is not None]
+        return {
+            "g": n, "ats_streak": ats,
+            "ats_rate": sum(c > 0 for c in covers) / len(covers) if covers else None,
+            "cover_avg": st.mean(covers) if covers else None,
+            "over_avg": st.mean(overs) if overs else None,
+            "ou_rate": sum(o > 0 for o in overs) / len(overs) if overs else None,
+            "home_stand": stand, "form5_em": st.mean(ems[-5:]) - st.mean(ems) if ems else None,
+            "tpr_o": pct("tpa", "fga"), "tp_o": pct("tpm", "tpa"), "ft_o": pct("ftm", "fta"),
+            "ast_o": pct("ast", "fgm"), "ftr_d": pct("opp_fta", "opp_fga"), "ppg": t["pts"] / t["g_box"] if t["g_box"] else None,
+            "opp_tech": t["opp_tech"] / t["n_opp_tech"] if t["n_opp_tech"] else None,
+            "chaos": st.mean(chaos) if chaos else None,
+            "last_pace_dev": pace_dev, "last_date": gs[-1]["date"],
+        }
+
+
+def season_teams(season: int, before: str) -> Teams:
+    """Context for a live day: every logged game of the season before `before` (YYYY-MM-DD)."""
+    T = Teams()
+    for r in sorted(gamelog.load(season), key=lambda r: (r["date"], r["game_id"])):
+        if r["date"] < before:
+            T.add(r)
+    return T
+
+
+# --- the game a rule sees ---------------------------------------------------------
+
+def view(*, day: str, game_id: str, home: str, away: str, neutral: bool, entry: dict, opened: dict,
+         m: float | None, t: float | None, h: dict, a: dict, h_conf: str, a_conf: str,
+         rubric: dict | None = None, minor_post: bool = False, season_type: int | None = None) -> dict:
+    """One game as every rule sees it, live or in the replay.
+
+    entry / opened: {home_spread, home_price, away_price, total, over_price, under_price}
+    (opened = the book's opening line, for moves). m, t: calibrated model margin and total.
+    rubric: {"home"|"away": {"score", "rank", "games"}} from that morning's team profiles.
+    minor_post: an NIT/CBI/CIT-type game (the Model's `proj.minor_post`); no rule bets those."""
+    return {"date": day, "month": int(day[5:7]), "game_id": game_id, "home": home, "away": away,
+            "neutral": bool(neutral), "line": entry, "open": opened, "m": m, "t": t, "h": h, "a": a,
+            "h_conf": h_conf, "a_conf": a_conf, "rubric": rubric or {}, "minor_post": bool(minor_post),
+            "season_type": season_type}
+
+
+def side_line(line: dict, market: str, side: str) -> float | None:
+    if market == "total":
+        return line.get("total")
+    hs = line.get("home_spread")
+    return None if hs is None else hs if side == "home" else -hs
+
+
+def side_price(line: dict, side: str) -> int | None:
+    return line.get(f"{side}_price")
+
+
+def dog(g: dict) -> str | None:
+    hs = g["line"].get("home_spread")
+    return None if not hs else "home" if hs > 0 else "away"
+
+
+def model_side(g: dict, market: str) -> tuple[str | None, float]:
+    """The model's side at the entry line and its gap in points."""
+    if market == "spread":
+        hs = g["line"].get("home_spread")
+        if hs is None or g["m"] is None:
+            return None, 0.0
+        e = g["m"] + hs
+        return ("home" if e > 0 else "away"), abs(e)
+    tot = g["line"].get("total")
+    if tot is None or g["t"] is None:
+        return None, 0.0
+    e = g["t"] - tot
+    return ("over" if e > 0 else "under"), abs(e)
+
+
+def move_against(g: dict, market: str, side: str) -> float | None:
+    """Points the market moved away from `side` between the book's open and our entry
+    (positive = against us: more points for us now because the money went the other way)."""
+    now, then = side_line(g["line"], market, side), side_line(g["open"], market, side)
+    if now is None or then is None:
+        return None
+    if market == "total" and side == "over":
+        return then - now
+    return now - then
+
+
+def vetoed(move: float | None, market: str) -> bool:
+    """The #5 guard: did the line move hard against us since the open?"""
+    return move is not None and move >= C.SHADOW_VETO_MOVE[market]
+
+
+# --- the rules --------------------------------------------------------------------
+
+def _ctx(g, side, k):
+    return (g["h"] if side == "h" else g["a"]).get(k)
+
+
+def _z(x, mu_sd):
+    return None if x is None else (x - mu_sd[0]) / mu_sd[1]
+
+
+def _zprod(a, b):
+    return None if a is None or b is None else a * b
+
+
+def _d(g, k):
+    h, a = g["h"].get(k), g["a"].get(k)
+    return None if h is None or a is None else h - a
+
+
+def _s(g, k):
+    h, a = g["h"].get(k), g["a"].get(k)
+    return None if h is None or a is None else h + a
+
+
+def _days_since(g, side):
+    last = (g["h"] if side == "h" else g["a"]).get("last_date")
+    return None if not last else (date.fromisoformat(g["date"]) - date.fromisoformat(last)).days
+
+
+def rest(g, side) -> int | None:
+    """Days off before this game (0 = second night of a back-to-back), None before a team's 3rd game."""
+    d = _days_since(g, side)
+    return None if d is None else d - 1
+
+
+def _lopsided(g):
+    ph, pa = g["line"].get("home_price"), g["line"].get("away_price")
+    if ph is None or pa is None or g["line"].get("home_spread") is None:
+        return None
+    if ph <= -120 and pa >= -105:
+        return "home"
+    if pa <= -120 and ph >= -105:
+        return "away"
+    return None
+
+
+def _ats_skid_dog(g):
+    side = dog(g)
+    if side is None:
+        return None
+    s = _ctx(g, side[0], "ats_streak")
+    return side if s is not None and s <= -4 else None
+
+
+def _when(cond, side):
+    def pick(g):
+        try:
+            return side if cond(g) else None
+        except TypeError:  # a missing number (None) never fires
+            return None
+    return pick
+
+
+def _total_known(g):
+    return g["line"].get("total") is not None
+
+
+def _edge(market, gap):
+    """The model's side at the entry line when the gap is `gap`+ and inside the desk's guardrails
+    (MAX_RAW_EDGE; spreads also |spread| <= MAX_ABS_SPREAD)."""
+    def pick(g):
+        s, e = model_side(g, market)
+        if s is None or e < gap or e > C.MAX_RAW_EDGE[market]:
+            return None
+        if market == "spread" and abs(g["line"]["home_spread"]) > C.MAX_ABS_SPREAD:
+            return None
+        return s
+    return pick
+
+
+def _b2b_fade(g):
+    """One team on the second night of a back-to-back, the other with 2+ days off: back the rested side."""
+    if g["line"].get("home_spread") is None:
+        return None
+    hr, ar = rest(g, "h"), rest(g, "a")
+    if hr is None or ar is None:
+        return None
+    if hr == 0 and ar >= 2:
+        return "away"
+    if ar == 0 and hr >= 2:
+        return "home"
+    return None
+
+
+def _both_b2b_over(g):
+    return "over" if _total_known(g) and rest(g, "h") == 0 and rest(g, "a") == 0 else None
+
+
+def _home_dog(g):
+    hs = g["line"].get("home_spread")
+    return "home" if hs is not None and hs >= 1 else None
+
+
+@dataclass(frozen=True)
+class Rule:
+    id: str
+    name: str
+    market: str        # spread | total
+    entry: str         # open | pregame | close
+    pick: Callable     # view -> side | None
+    source: str        # findings file
+    explore: str       # seasons it was found on: replay seasons after these are its holdout
+    # watch | candidate | live. Declared candidate = met the replay bar on a clean holdout
+    # (the NCAAB desk's lab/findings/2026-12-19-shadow-book.md; QUANT.md, "The road to real money"); live only by a PR. Forward results can raise
+    # watch to candidate in report(), never to live.
+    status: str = "watch"
+    # What backs it: "replay" (a replay holdout), "walk-forward" (R&D's walk-forward grade), or
+    # "forward-only" (every replay number is its own fit season or the season that picked it, so
+    # only forward shadow bets count; QUANT.md).
+    evidence: str = "replay"
+    open_only: bool = False  # entry "open" only when our first line is still the book's opener
+
+
+RESEARCH = "lab/findings/2026-12-20-shadow-book.md"
+
+# Hypotheses, not findings. Each starts on watch; lab.studies.shadow_replay grades it on every logged
+# season (consensus closes 2019-2023, DraftKings opens and closes 2026-2027) and a rule becomes a
+# candidate only by clearing the replay bar on seasons it was not chosen on (RESEARCH), then the
+# forward bar (SHADOW_PROMOTE). Live only by the owner's PR (LIVE_RULES).
+RULES = [
+    # the edge projection at our first line ("open" posts only while it is still DraftKings' opener)
+    Rule("edge-spread-open", "Edge model's spread side at the opener, gap 3+", "spread", "open", _edge("spread", 3),
+         RESEARCH, "2019-2023", evidence="walk-forward", open_only=True),
+    # candidate: walk-forward on 2026-27 DraftKings openers, 54.1% (n=281), +3.2%, CLV +0.56 [+0.23, +0.90]
+    Rule("edge-total-open", "Edge model's total side at the opener, gap 5+", "total", "open", _edge("total", 5),
+         RESEARCH, "2019-2023", status="candidate", evidence="walk-forward", open_only=True),
+    Rule("edge-spread-first", "Edge model's spread side at our first line, gap 3+", "spread", "first",
+         _edge("spread", 3), RESEARCH, "2019-2023", evidence="walk-forward"),
+    Rule("edge-total-first", "Edge model's total side at our first line, gap 5+", "total", "first",
+         _edge("total", 5), RESEARCH, "2019-2023", evidence="walk-forward"),
+    # schedule
+    Rule("b2b-fade-open", "Back-to-back vs a team with 2+ days off: back the rested side at the opener",
+         "spread", "open", _b2b_fade, RESEARCH, "2019-2023"),
+    # The under was the hypothesis and lost in 5 of 7 seasons (45.0%, n=317): the market seems to
+    # mark these totals down too far. The over is that same finding, so only forward bets count.
+    Rule("both-b2b-over", "Both teams on the second night of a back-to-back: over", "total", "pregame",
+         _both_b2b_over, RESEARCH, "2019-2027", evidence="forward-only"),
+    # line shapes (the NCAAB desk's leads, re-tested on NBA lines)
+    Rule("dog-10-open", "Underdog of 10+ at the opener", "spread", "open",
+         lambda g: dog(g) if abs(g["line"].get("home_spread") or 0) >= 10 else None, RESEARCH, "2019-2023"),
+    Rule("home-dog-open", "Home underdog at the opener", "spread", "open", _home_dog, RESEARCH, "2019-2023"),
+    Rule("lopsided-open-juice", "Opening juice -120 or worse vs -105 or better: back the dear side",
+         "spread", "open", _lopsided, RESEARCH, "2026"),
+    Rule("ats-skid-dog", "Underdog on 4+ straight non-covers", "spread", "pregame", _ats_skid_dog, RESEARCH, "2019-2023"),
+    Rule("playoff-under", "Playoff game: under", "total", "pregame",
+         _when(lambda g: _total_known(g) and g.get("season_type") == 3, "under"), RESEARCH, "2019-2023"),
+]
+BY_ID = {r.id: r for r in RULES}
+
+
+def fire(rule: Rule, g: dict) -> str | None:
+    """The side `rule` bets in game `g`, or None. Needs the entry line for its market.
+    (`minor_post` is the NCAAB desk's NIT/CBI/CIT skip; NBA snapshots never set it.)"""
+    if g.get("minor_post"):
+        return None
+    if side_line(g["line"], rule.market, "home" if rule.market == "spread" else "over") is None:
+        return None
+    try:
+        return rule.pick(g)
+    except (TypeError, KeyError):  # a missing number or context never fires
+        return None
+
+
+# --- the ledger -------------------------------------------------------------------
+
+@dataclass
+class Paper:
+    shadow_id: str      # "<game id>-<rule id>"
+    rule: str
+    date: str
+    posted_at: str
+    tipoff: str
+    game_id: str
+    away: str
+    home: str
+    neutral: bool
+    market: str
+    side: str
+    entry: str          # open | pregame | close
+    line: float         # bettor's side, as markets/picks
+    price: int
+    book: str
+    open_line: float | None  # the book's opening number, bettor's side
+    move: float | None       # points moved against us from the open to entry
+    vetoed: bool             # the #5 guard would have skipped it
+    units: float = 1.0
+    result: str = "pending"  # pending / W / L / P / void
+    away_score: int | None = None
+    home_score: int | None = None
+    profit: float | None = None
+    close_line: float | None = None
+    close_price: int | None = None
+
+    @property
+    def clv(self) -> float | None:
+        if self.close_line is None:
+            return None
+        if self.market == "spread" or self.side == "under":
+            return self.line - self.close_line
+        return self.close_line - self.line
+
+    @property
+    def matchup(self) -> str:
+        return f"{self.away} {'vs' if self.neutral else '@'} {self.home}"
+
+    def settle(self, result: str, home_score=None, away_score=None) -> None:
+        self.result = result
+        self.home_score, self.away_score = home_score, away_score
+        self.profit = {"W": round(self.units * markets.payout(self.price), 4), "L": -self.units}.get(result, 0.0)
+
+
+FIELDS = [f.name for f in fields(Paper)]
+_CAST = {"neutral": lambda s: s == "True", "vetoed": lambda s: s == "True", "line": float, "price": int,
+         "open_line": float, "move": float, "units": float, "away_score": int, "home_score": int,
+         "profit": float, "close_line": float, "close_price": int}
+
+
+def load(path=None) -> list[Paper]:
+    path = path or C.SHADOW_LEDGER
+    if not path.exists():
+        return []
+    out = []
+    with path.open() as f:
+        for row in csv.DictReader(f):
+            kw = {}
+            for k in FIELDS:
+                v = row.get(k, "")
+                kw[k] = None if v == "" and k in _CAST and k not in ("neutral", "vetoed") else _CAST.get(k, str)(v)
+            out.append(Paper(**kw))
+    return out
+
+
+def save(book: list[Paper], path=None) -> None:
+    path = path or C.SHADOW_LEDGER
+    path.parent.mkdir(parents=True, exist_ok=True)
+    book = sorted(book, key=lambda p: (p.date, p.tipoff, p.shadow_id))
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        for p in book:
+            w.writerow({k: ("" if v is None else v) for k, v in asdict(p).items()})
+
+
+# --- live: post, lock, grade --------------------------------------------------------
+
+def _ts(s: str) -> float:
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+
+
+def _state(ls: dict | None) -> dict:
+    ls = ls or {}
+    return {k: ls.get(k) for k in ("home_spread", "home_price", "away_price", "total", "over_price", "under_price")}
+
+
+def _profiles() -> dict[str, dict]:
+    """Today's team profiles (Data's ratings.json: four factors, power rank, games)."""
+    try:
+        doc = json.loads(C.RATINGS.read_text())
+    except (OSError, ValueError):
+        return {}
+    return doc.get("teams") or {}
+
+
+def _at_open(first: dict, bo: dict, market: str) -> bool:
+    k = "home_spread" if market == "spread" else "total"
+    return bo.get(k) is not None and first.get(k) == bo[k]
+
+
+def fires(snap: dict, rules: list[Rule], skip=lambda rec, rule: False, teams: Teams | None = None,
+          at: str | None = None, profiles: dict | None = None):
+    """Yield (game record, rule, view, side, opened) for each rule that fires on today's slate
+    right now. Open and first rules fire once the first line is seen (an open_only rule only
+    while that first line is the book's opener); pregame and close rules within PREGAME_MINUTES
+    of tip at the latest line. Nothing fires after tip. `skip(rec, rule)` drops a pair before
+    any work (already posted). Shared by the shadow book and the desk's rule picks."""
+    from quant.model import calibrated  # upstream (Model); imported here to keep module import light
+    now = _ts(at or slate.now())
+    teams = teams or season_teams(snap["season"], snap["date"])
+    profiles = _profiles() if profiles is None else profiles
+    cal = snap.get("calibration") or {}
+    for rec in snap["games"].values():
+        lines = rec.get("lines") or {}
+        if rec.get("status") != "STATUS_SCHEDULED" or not lines.get("first") or not rec.get("tipoff"):
+            continue
+        tip = _ts(rec["tipoff"])
+        if now >= tip:
+            continue
+        proj = calibrated(rec, cal) if rec.get("proj") and cal else None
+        opened = _state(lines["first"])
+        bo = lines.get("open") or {}
+        for k in ("home_spread", "total"):  # the book's own opener, when it has one
+            if bo.get(k) is not None:
+                opened[k] = bo[k]
+        hr, ar = (rec.get("ratings") or {}).get("home") or {}, (rec.get("ratings") or {}).get("away") or {}
+        for rule in rules:
+            if skip(rec, rule):
+                continue
+            if rule.entry in ("open", "first"):
+                if rule.open_only and not _at_open(lines["first"], bo, rule.market):
+                    continue
+                state = lines["first"]
+            elif now >= tip - C.PREGAME_MINUTES * 60:
+                state = lines.get("latest")
+            else:
+                continue
+            g = view(day=snap["date"], game_id=rec["id"], home=rec["home"], away=rec["away"],
+                     neutral=rec["neutral"], entry=_state(state), opened=opened,
+                     m=proj.margin if proj else None, t=proj.total if proj else None,
+                     h=teams.context(rec["home"]), a=teams.context(rec["away"]),
+                     h_conf=hr.get("conf") or teams.conf.get(rec["home"], ""),
+                     a_conf=ar.get("conf") or teams.conf.get(rec["away"], ""),
+                     minor_post=(rec.get("proj") or {}).get("minor_post", False),
+                     season_type=rec.get("season_type"))
+            side = fire(rule, g)
+            if side is not None:
+                yield rec, rule, g, side, opened
+
+
+def post(snap: dict, book: list[Paper], teams: Teams | None = None, at: str | None = None,
+         profiles: dict | None = None) -> list[Paper]:
+    """New paper picks for today's slate: every rule in RULES that fires (`fires`), once per game."""
+    at = at or slate.now()
+    taken = {p.shadow_id for p in book}
+    new = []
+    for rec, rule, g, side, opened in fires(snap, RULES, lambda rec, rule: f"{rec['id']}-{rule.id}" in taken,
+                                            teams, at, profiles):
+        sid = f"{rec['id']}-{rule.id}"
+        mv = move_against(g, rule.market, side)
+        taken.add(sid)
+        new.append(Paper(
+            shadow_id=sid, rule=rule.id, date=snap["date"], posted_at=at, tipoff=rec["tipoff"],
+            game_id=rec["id"], away=rec["away"], home=rec["home"], neutral=bool(rec["neutral"]),
+            market=rule.market, side=side, entry=rule.entry, line=side_line(g["line"], rule.market, side),
+            price=side_price(g["line"], side) or C.DEFAULT_PRICE, book=(rec.get("lines") or {}).get("book", ""),
+            open_line=side_line(opened, rule.market, side), move=mv, vetoed=vetoed(mv, rule.market)))
+    return new
+
+
+def settle(book: list[Paper], snapshots: dict[str, dict], today: date) -> int:
+    """Record the close and grade finished games, as picker.settle does for real picks."""
+    n = 0
+    for p in book:
+        if p.result != "pending":
+            continue
+        rec = (snapshots.get(p.date) or {}).get("games", {}).get(p.game_id)
+        if rec is None:
+            continue
+        lt = (rec.get("lines") or {}).get("latest") or {}
+        p.close_line = side_line(_state(lt), p.market, p.side)
+        p.close_price = lt.get(f"{p.side}_price")
+        res = rec.get("result")
+        if res:
+            p.settle(markets.grade(p.market, p.side, p.line, res["home_score"], res["away_score"]),
+                     res["home_score"], res["away_score"])
+            n += 1
+        elif date.fromisoformat(p.date) < today - timedelta(days=C.VOID_AFTER_DAYS):
+            p.settle("void")
+            n += 1
+    return n
+
+
+def update(snap: dict | None, today: date) -> tuple[int, int]:
+    """The pipeline's one call: post today's paper picks, grade pending ones, save. Runs even
+    while PICKS_PAUSED is set. Returns (posted, settled)."""
+    book = load()
+    new = post(snap, book) if snap and snap.get("games") else []
+    book += new
+    pending = {p.date for p in book if p.result == "pending"}
+    snaps = {d: (snap if snap and snap["date"] == d else slate.load(date.fromisoformat(d))) for d in pending}
+    n = settle(book, snaps, today)
+    save(book)
+    return len(new), n
+
+
+# --- the report ------------------------------------------------------------------------
+
+def stats(bets: list[dict]) -> dict:
+    """n/w/l/p, units and ROI at the real prices, CLV mean and 95% interval. Each bet:
+    {result: W|L|P, profit, clv}."""
+    g = [b for b in bets if b["result"] in ("W", "L", "P")]
+    w = sum(b["result"] == "W" for b in g)
+    l = sum(b["result"] == "L" for b in g)
+    units = sum(b["profit"] or 0 for b in g)
+    risked = sum(1 for b in g if b["result"] != "P")
+    c = [b["clv"] for b in g if b.get("clv") is not None]
+    m = st.mean(c) if c else None
+    half = 1.96 * st.stdev(c) / math.sqrt(len(c)) if len(c) > 1 else None
+    r = lambda x, k=3: None if x is None else round(x, k)
+    return {"n": len(g), "w": w, "l": l, "p": len(g) - w - l, "units": r(units, 2),
+            "roi": r(units / risked) if risked else None, "win": r(w / (w + l)) if w + l else None,
+            "clv_n": len(c), "clv_mean": r(m, 2), "clv_lo": r(m - half, 2) if half is not None else None,
+            "clv_hi": r(m + half, 2) if half is not None else None}
+
+
+def promotion(s: dict, entry: str) -> dict:
+    """The objective bar (the NCAAB desk's lab/findings/2026-12-19-shadow-book.md; QUANT.md, "The road to real money"), judged on forward shadow bets only
+    (the replay's holdout has been looked at, so it can't promote anything).
+      clv:   CLV 95% interval above 0 on SHADOW_PROMOTE["clv_n"]+ bets
+      roi:   ROI > 0 at the real prices on SHADOW_PROMOTE["roi_n"]+ bets
+      ready: roi, and clv too unless the rule bets the close (where CLV is 0 by construction)
+    watch -> candidate on clv or roi; candidate -> live only by a PR that cites `ready`."""
+    clv_ok = s["clv_n"] >= C.SHADOW_PROMOTE["clv_n"] and (s["clv_lo"] or 0) > 0
+    roi_ok = s["n"] >= C.SHADOW_PROMOTE["roi_n"] and (s["roi"] or 0) > 0
+    return {"clv": clv_ok, "roi": roi_ok, "ready": roi_ok and (clv_ok or entry == "close")}
+
+
+def opener_share(today: date, days: int = 7) -> dict:
+    """How often our first look was still DraftKings' opener over the last `days` slates: the
+    open_only rules can only fire on those games, so this is what opener capture (#28) moves."""
+    n = {"spread": [0, 0], "total": [0, 0]}
+    for k in range(days):
+        snap = slate.load(today - timedelta(days=k)) or {}
+        for rec in (snap.get("games") or {}).values():
+            ls = rec.get("lines") or {}
+            first, bo = ls.get("first") or {}, ls.get("open") or {}
+            for m, key in (("spread", "home_spread"), ("total", "total")):
+                if first.get(key) is not None and bo.get(key) is not None:
+                    n[m][0] += first[key] == bo[key]
+                    n[m][1] += 1
+    return {"days": days, **{m: {"n": t, "at_open": round(a / t, 3) if t else None} for m, (a, t) in n.items()}}
+
+
+def readiness(rules: list[dict], book: list[Paper], today: date) -> dict:
+    """The go-live view for each candidate (or live) rule: forward bets so far, forward CLV and
+    ROI, how far it is from the SHADOW_PROMOTE bar, and when it gets there at its current bet rate.
+    The ETA counts bets only (pending ones count as nearly there); whether CLV and ROI hold is the
+    forward record's job. Rate: the replay's bets per week in each calendar month
+    (`replay.per_week_by_month`, so a Nov-Dec rule stops in January), scaled once the rule has a
+    week of forward bets to match its forward pace (`rate_from` "forward"), before that by the share
+    of first looks still at the opener (`opener_share`) for an open_only rule (`rate_from` "replay"). Real money also needs the owner's PR adding the id to LIVE_RULES and
+    PICKS_PAUSED False (QUANT.md, "The road to real money")."""
+    end = date(gamelog.season_for(today), *C.SEASON_LAST_DAY)
+    posted = defaultdict(list)
+    for p in book:
+        if p.result != "void":
+            posted[p.rule].append(p)
+    opener = opener_share(today)
+    out = []
+    for r in rules:
+        if r["status"] not in ("candidate", "live"):
+            continue
+        ps, s = posted[r["id"]], r["live"]
+        first = min((p.date for p in ps), default=None)
+        days = (today - date.fromisoformat(first)).days + 1 if first else 0
+        by_month = {int(m): w / 7 for m, w in ((r["replay"] or {}).get("per_week_by_month") or {}).items()}
+        span = [today - timedelta(days=k) for k in range(days)]
+        expect = sum(by_month.get(d.month, 0.0) for d in span)  # replay bets over the forward window
+        if days >= 7 and expect:
+            scale, source = len(ps) / expect, "forward"
+        else:
+            scale, source = (opener[r["market"]]["at_open"] or 0.0) if r["open_only"] else 1.0, "replay"
+        per_day = lambda d: by_month.get(d.month, 0.0) * scale  # noqa: E731
+        rate = 7 * per_day(today)
+        pending = sum(p.result == "pending" for p in ps)
+        need = {"clv": max(0, C.SHADOW_PROMOTE["clv_n"] - s["clv_n"]), "roi": max(0, C.SHADOW_PROMOTE["roi_n"] - s["n"])}
+
+        def eta(k):
+            left, d = max(0, need[k] - pending), today
+            while left > 0 and d < today + timedelta(days=400):  # rolls into next season if need be
+                d += timedelta(days=1)
+                left -= per_day(d)
+            return None if left > 0 else d.isoformat()
+        etas = {"clv": eta("clv"), "roi": eta("roi")}
+        keys = ("roi",) if r["entry"] == "close" else ("clv", "roi")
+        ready = None if any(etas[k] is None for k in keys) else max(etas[k] for k in keys)
+        out.append({"id": r["id"], "market": r["market"], "entry": r["entry"], "status": r["status"],
+                    "listed": r["id"] in C.LIVE_RULES, "posted": len(ps), "pending": pending, "first_posted": first,
+                    "per_week": round(rate, 1), "rate_from": source, "n": s["n"], "units": s["units"], "roi": s["roi"], "win": s["win"],
+                    "clv_n": s["clv_n"], "clv_mean": s["clv_mean"], "clv_lo": s["clv_lo"], "clv_hi": s["clv_hi"],
+                    "bar": r["bar"], "need": need, "eta": {**etas, "ready": ready},
+                    "after_season": ready is None or ready > end.isoformat()})
+    return {"asof": today.isoformat(), "picks_paused": C.PICKS_PAUSED, "live_rules": list(C.LIVE_RULES),
+            "season_end": end.isoformat(), "opener": opener, "rules": out}
+
+
+def report() -> dict:
+    """The shadow book for the dashboard: per-rule live and replay stats, every paper pick, and
+    the go-live readiness of each candidate rule."""
+    book = load()
+    replay = json.loads(C.SHADOW_REPLAY.read_text()) if C.SHADOW_REPLAY.exists() else {}
+    by_rule = defaultdict(list)
+    for p in book:
+        by_rule[p.rule].append({"result": p.result, "profit": p.profit, "clv": p.clv, "vetoed": p.vetoed})
+    rules = []
+    for r in RULES:
+        live = stats(by_rule[r.id])
+        bar = promotion(live, r.entry)
+        status = ("live" if r.status == "live" else
+                  "candidate" if r.status == "candidate" or bar["clv"] or bar["roi"] else "watch")
+        rules.append({"id": r.id, "name": r.name, "market": r.market, "entry": r.entry, "source": r.source,
+                      "explore": r.explore, "evidence": r.evidence, "open_only": r.open_only, "status": status, "bar": bar, "live": live,
+                      "live_kept": stats([b for b in by_rule[r.id] if not b["vetoed"]]),
+                      "replay": (replay.get("rules") or {}).get(r.id)})
+    picks = [{"date": p.date, "game_id": p.game_id, "matchup": p.matchup, "rule": p.rule, "market": p.market,
+              "side": p.side, "entry": p.entry, "line": p.line, "price": p.price, "posted_at": p.posted_at,
+              "tipoff": p.tipoff, "open_line": p.open_line, "move": p.move, "vetoed": p.vetoed,
+              "close_line": p.close_line, "close_price": p.close_price,
+              "clv": None if p.clv is None else round(p.clv, 2), "result": p.result, "profit": p.profit}
+             for p in sorted(book, key=lambda p: (p.date, p.tipoff, p.shadow_id), reverse=True)]
+    updated = slate.now()
+    today = datetime.fromisoformat(updated.replace("Z", "+00:00")).astimezone(ZoneInfo(C.TIMEZONE)).date()
+    return {"updated": updated, "veto_move": C.SHADOW_VETO_MOVE, "promote": C.SHADOW_PROMOTE,
+            "replay_made": replay.get("made"), "rules": rules, "readiness": readiness(rules, book, today),
+            "picks": picks}

@@ -1,0 +1,135 @@
+"""Every tunable number, grouped by the division that owns it.
+
+Change a number in a PR that names the evidence (usually a Research tab study
+or a lab/ write-up). Defaults are deliberately conservative: public efficiency
+ratings are already priced into lines, so the model is shrunk hard toward the
+market and only bets when the remaining edge clears the vig.
+
+This is the NBA desk of The Quant (QUANT.md). The NCAAB desk (cwernimont/ncaab-picks)
+has the same layout and the same names for the same things.
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TIMEZONE = "America/New_York"  # the betting day, and ESPN's scoreboard dates
+
+# === The Quant (umbrella; QUANT.md) ============================================
+# This repository's sport, and every sport desk the dashboard's sport switcher links to.
+# Keep the list identical in every desk's config (QUANT.md, "Sports").
+SPORT = "nba"
+SPORTS = [
+    {"id": "ncaab", "label": "NCAAB", "name": "College basketball", "repo": "cwernimont/ncaab-picks",
+     "url": "https://cwernimont.github.io/ncaab-picks/"},
+    {"id": "nba", "label": "NBA", "name": "NBA", "repo": "cwernimont/nba-picks",
+     "url": "https://cwernimont.github.io/nba-picks/"},
+]
+
+# === Data & Platform (quant/data, quant/pipeline.py) ==========================
+TEAMS = ROOT / "quant" / "data" / "teams.csv"  # our team names <-> ESPN ids (the 30 NBA teams)
+PRIORS = ROOT / "quant" / "data" / "priors"   # preseason ratings, one CSV per season
+# Bot output. On GitHub this directory is a worktree of the `store` branch, so
+# main's history stays code-only and `store` is the audit trail.
+DATA = ROOT / "data"
+LEDGER = DATA / "picks.csv"
+RATINGS = DATA / "ratings.json"  # today's team profiles (our ratings + four factors)
+GAMES = DATA / "games"            # season game logs: ESPN box scores, the ratings' input
+SNAPSHOTS = DATA / "snapshots"
+PENDING = DATA / "pending"        # lines seen before a day's snapshot exists (quant lines; docs/CONTRACTS.md)
+LINES_AHEAD_DAYS = 2              # record lines for this many days past today (`quant lines`, and each run)
+WAREHOUSE = ROOT / "warehouse" / "quant.db"  # SQL warehouse, rebuilt every run (never committed)
+PREGAME_MINUTES = 60              # "pregame" line = the one on the board this long before tip
+STALE_RATINGS_DAYS = 3            # if today's ratings fail, keep using saved ones this long
+FETCH_WORKERS = 4                 # parallel ESPN requests when backfilling box scores
+# Refetching a whole season's lines (check_lines, `quant history`): gentler, and gives up instead
+# of grinding through a throttled feed. Misses are listed in games/<season>.unchecked and retried
+# by the next `quant history` run.
+REFETCH_WORKERS = 4
+REFETCH_TIMEOUT = 10              # seconds per request (2 tries)
+REFETCH_GIVE_UP = 40              # consecutive failures that end a season's refetch
+# The game log scans these days. Seasons are named by the year they end; the normal window runs
+# from the year before. The 2020 season finished in the Orlando bubble in October 2020 and the
+# 2021 season started late (December 2020), so those two have their own windows.
+SEASON_FIRST_DAY = (10, 1)        # (month, day), the year before the season's name
+SEASON_LAST_DAY = (6, 30)
+SEASON_WINDOWS = {2020: ("2019-10-01", "2020-10-15"), 2021: ("2020-12-01", "2021-07-25")}
+# ESPN's season type for an event: 1 preseason, 2 regular season, 3 playoffs, 5 play-in. Only these
+# are collected, rated, projected and bet (preseason and the All-Star game are not).
+SEASON_TYPES = {2: "regular", 3: "playoffs", 5: "play-in"}
+# A minutes-played normaliser for pace: possessions per 48 minutes, each overtime 5 more.
+GAME_MINUTES = 48
+OT_MINUTES = 5
+REGULATION_PERIODS = 4
+# Ratings (quant/data/ratings.py). Tune with evidence from lab/ like any model number.
+# Starting values from lab/findings/2026-12-20-ratings-baseline.md (python -m lab.studies.ratings_backtest).
+RECENCY = (30, 90, 0.5)        # full weight to 30 days old, sliding to 50% at 90 days and older
+RECENCY_TEMPO = (30, 90, 0.5)  # the same curve, for pace only
+PRIOR_GAMES = 10.0        # the preseason prior counts as this many games
+PRIOR_REGRESS = 0.4       # last season's final rating is pulled 40% of the way to average
+
+# === Model (quant/model) =======================================================
+# Which projection annotate writes: "edge" (efficiency + back-to-backs, rest and playoffs;
+# quant/model/edge.py) or "efficiency" (core.project alone). Edge beat efficiency on margin MAE
+# (10.69 vs 10.73 explore 2019-23, 11.23 vs 11.24 holdout 2024-27) and total MAE (14.94 vs 15.16,
+# 14.80 vs 14.87). lab/findings/2026-12-20-model-edge.md
+PROJECTION = "edge"
+HCA_EFF = 0.005  # home court: each side's offense/defense nudged by this (~1.1 pts/game; the NCAAB desk's 0.012 left NBA margins 3.6 pts home-heavy; lab/findings/2026-12-20-ratings-baseline.md)
+# Each run fits one scale for margins and one for totals so the model matches the
+# market's typical size across the day's slate, leaving game-specific disagreements.
+# Clamped, and skipped on thin slates. NBA slates average 6 games and only ~1 day in 5 has
+# 10+, so it mostly stays at 1.0; the edge model's own fit already scales margins (0.87x).
+# Untested on NBA games: the NCAAB desk's evidence (its 2026-12-18-model-review.md) is a
+# hypothesis here (lab/IDEAS.md).
+CALIBRATE_MIN_GAMES = 10
+CALIBRATE_BOUNDS = {"spread": (0.85, 1.35), "total": (0.92, 1.08)}
+# Weight on the model's number vs the market's when forming a probability.
+# 0.05 means "the market is right about 95% of any disagreement". NBA gap share (the part of
+# an edge-model-vs-close gap that turns out real): spreads +0.04 [-0.05, +0.13] at the
+# 2019-23 consensus close, -0.11 [-0.30, +0.07] at the 2026-27 DraftKings close; totals
+# -0.09 and +0.02. Nothing to trust at the close. lab/findings/2026-12-20-model-edge.md
+MODEL_WEIGHT = 0.05
+SPREAD_SIGMA = 14.0  # SD of results around the DraftKings close, 2026-27 (14.2; 13.1 consensus 2019-23)
+TOTAL_SIGMA = 18.0   # the same for totals (18.2; 18.4)
+
+# === Betting desk (quant/betting) ==============================================
+# Master switch. Paused: the model still projects every game and the dashboard shows
+# its numbers, but no picks are locked. Paused from the NBA desk's first day: no edge at the
+# close (lab/findings/2026-12-20-model-edge.md), and every desk paper-trades a rule before
+# real money follows it (QUANT.md, "The road to real money").
+PICKS_PAUSED = True
+MIN_EV = 0.03  # expected return per unit risked
+# A raw model-vs-market gap bigger than this almost always means missing info
+# (injury, mismatched team, stale rating), not value. Skip those games.
+# NBA: the edge model's gap to the close is under 6.2 (spreads) and 8.2 (totals) in 90% of
+# 2026-27 games; past 7 / 10 the 2019-23 close record is 47-51% (lab/findings/2026-12-20-model-edge.md).
+MAX_RAW_EDGE = {"spread": 7.0, "total": 10.0}
+MAX_ABS_SPREAD = 20.0  # no spread bets past this (NBA closes past 17 are rare; the cap seldom binds)
+MAX_PLAYS_PER_DAY = 8
+DEFAULT_PRICE = -110  # used when the feed has a line but no price
+BANKROLL_UNITS = 100.0
+KELLY_FRACTION = 0.25
+MIN_UNITS = 0.5
+# Flat 1u until the model's probability is calibrated: Kelly on today's MODEL_WEIGHT
+# sizes up the worst bets (the NCAAB desk's 2026-12-18-betting-strategy.md, section 6; the
+# same holds by construction here, with the same MODEL_WEIGHT).
+MAX_UNITS = 1.0
+VOID_AFTER_DAYS = 3  # a pending pick whose game never went final gets voided
+# Real picks from shadow rules (quant/betting/picker.rule_picks): ids from shadow.RULES whose
+# picks go to picks.csv at flat MAX_UNITS, at the rule's entry line. Non-empty = these rules
+# replace the EV picker (kept for the lab). Order is priority when two rules take the same game
+# and market. Empty until the owner's PR adds ids that clear the go-live checklist
+# (QUANT.md, "The road to real money"); PICKS_PAUSED still gates it.
+LIVE_RULES: list[str] = []
+# Shadow book (quant/betting/shadow.py): 1u paper trades on every R&D lead, posted even while
+# PICKS_PAUSED, so each rule builds a forward record before any real money follows it.
+SHADOW_LEDGER = DATA / "shadow.csv"                               # append-only, store branch
+SHADOW_REPLAY = ROOT / "quant" / "betting" / "shadow_replay.json"  # python -m lab.studies.shadow_replay --publish
+# Issue #5 guard: flag a pick when the line moved this many points against its side between the
+# book's open and our entry. Flagged picks are still posted so the guard is measured, not assumed.
+SHADOW_VETO_MOVE = {"spread": 2.0, "total": 3.0}
+# Promotion bar, forward shadow bets only (QUANT.md; the same bar on every desk): candidate when
+# the CLV 95% interval clears 0 on clv_n+ bets or ROI > 0 on roi_n+ bets at real prices.
+SHADOW_PROMOTE = {"clv_n": 60, "roi_n": 200}
+
+# === Site (quant/site, web/) ===================================================
+SITE = ROOT / "site"  # build output, deployed to GitHub Pages
+WEB = ROOT / "web"    # dashboard source
