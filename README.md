@@ -45,8 +45,7 @@ ESPN box scores ─► our ratings ─► edge model ───┼─► shadow b
    the second night of a back-to-back gives up about 2.2 points, rest days count a little, and
    playoff totals run about 7 points under the regular season. It beats the plain efficiency
    model on margin and total error, explore and holdout.
-3. **Lines**: every full run and a lean lines-only job record DraftKings quotes for the next
-   two days. A game's first quote is the opener. Every quote passes a guard that rejects
+3. **Lines**: the desk records DraftKings quotes for the next two days every 10-15 minutes. A game's first quote is the opener. Every quote passes a guard that rejects
    spreads contradicting the book's own moneyline.
 4. **Shadow book** (`quant/betting/shadow.py`): 11 rules post flat 1u paper picks at the real
    DraftKings price, even while picks are paused.
@@ -105,13 +104,16 @@ the `picks.csv` and `shadow.csv` ledgers, `snapshots/<day>.json`, `ratings.json`
 
 ## Schedule (October through June)
 
-- `.github/workflows/pipeline.yml`: hourly, 10:07 AM to 11:07 PM ET, plus 10:47 and 11:47 PM for
-  late games. Each run:
-  - refreshes ratings and grades results;
-  - projects the slate and posts paper picks (and real ones, if any rule is live);
-  - records line moves and redeploys the site.
-- `.github/workflows/lines.yml`: records lines only, about 30 seconds a run. It runs half-hourly
-  during the day, every 15 minutes in the evening, and hourly overnight.
+- `.github/workflows/pipeline.yml`, the desk (`python -m quant desk`, the same as the NCAAB desk's).
+  GitHub drops most scheduled runs, so in season one job runs for about 5h40m and then
+  dispatches its successor.
+  - Full run at :07 every hour, 10:07 AM to 11:07 PM ET: refreshes ratings, grades results,
+    projects the slate, posts paper picks (and real ones, if any rule is live), records line moves.
+  - Lines only (about 30 seconds) every 15 minutes in between, every 10 from 6 PM to midnight ET.
+  - Every step is pushed to `store` as it finishes.
+  - Crons every 2 hours restart a desk that stopped; out of season, one pass a day.
+- `.github/workflows/deploy.yml`: rebuilds the site from `store` and publishes it to Pages after
+  each full run and on every merge to main.
 - `.github/workflows/history.yml` (manual): backfills or re-checks past seasons, one season at
   a time, each pushed as it finishes. Default `2016-2026`.
 
@@ -122,6 +124,7 @@ python -m quant run                 # today's betting day (Eastern time)
 python -m quant run --date 2026-12-18
 python -m quant lines               # record DraftKings quotes only (today + 2 days)
 python -m quant history --seasons 2016-2026   # collect past seasons from ESPN
+python -m quant desk --dry-run      # print the production loop's plan
 python -m quant export              # rebuild site/ from existing data
 python -m quant prior --season 2028 # each October: next season's ratings prior (commit the CSV)
 python -m http.server -d site 8000  # view the dashboard at localhost:8000

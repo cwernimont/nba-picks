@@ -51,6 +51,16 @@ REFETCH_GIVE_UP = 40              # consecutive failures that end a season's ref
 # 2021 season started late (December 2020), so those two have their own windows.
 SEASON_FIRST_DAY = (10, 1)        # (month, day), the year before the season's name
 SEASON_LAST_DAY = (6, 30)
+# The desk (`quant desk`, .github/workflows/pipeline.yml): one long job that keeps the pipeline
+# going, because GitHub drops most scheduled runs (the NCAAB desk saw 5 of ~18 pipeline and 8 of
+# ~35 lines runs fire 2026-12-19 12:00 to 2026-12-20 16:20 UTC). Times are ET. Kept in step
+# with the NCAAB desk.
+DESK_MINUTES = 340                # one desk job's loop; GitHub ends a job at 6 hours
+DESK_FULL_HOURS = (10, 23)        # full `quant run` once an hour, 10 AM through the 11 PM hour
+DESK_FULL_MINUTE = 7              # ... at :07, as the old cron did
+DESK_LINES_EVERY = 15             # minutes between `quant lines` passes
+DESK_LINES_EVERY_EVENING = 10     # ... from DESK_EVENING, when the next day's openers post
+DESK_EVENING = (18, 24)           # 6 PM to midnight ET
 SEASON_WINDOWS = {2020: ("2019-10-01", "2020-10-15"), 2021: ("2020-12-01", "2021-07-25")}
 # ESPN's season type for an event: 1 preseason, 2 regular season, 3 playoffs, 5 play-in. Only these
 # are collected, rated, projected and bet (preseason and the All-Star game are not).

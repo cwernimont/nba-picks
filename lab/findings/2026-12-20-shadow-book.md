@@ -33,7 +33,7 @@ one is paper-traded from day one.
 Two readings matter:
 1. **Timing.** Every model rule wins its CLV at DraftKings' opener and loses it at a later look.
    That matches the NCAAB desk. The lines-only job records openers from the evening before
-   (`.github/workflows/lines.yml`); when NBA openers post has not been measured.
+   (`quant/data/desk.py`, every 10-15 minutes); when NBA openers post has not been measured.
 2. **The market overcorrects for tired totals.** The model says a double back-to-back takes
    about 0.4 points off the total. The market appears to take off more, and the over has won
    55% since 2019.

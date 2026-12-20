@@ -25,6 +25,6 @@ staking: `KELLY_FRACTION`, `MIN/MAX_UNITS`, `BANKROLL_UNITS`, `VOID_AFTER_DAYS`)
 - Replay evidence is thin by necessity: NBA openers and prices exist only from late 2025. Rules
   found on all seasons are `forward-only`.
 - Every model rule's edge is at the opener and gone by a later look; when NBA openers post is
-  not measured yet (`.github/workflows/lines.yml`).
+  not measured yet (the desk records lines every 10-15 minutes, `quant/data/desk.py`).
 
 Open work: issues labeled `div:betting`.

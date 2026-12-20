@@ -50,13 +50,25 @@ Shapes are in `docs/CONTRACTS.md`.
 - The game log (`gamelog.py`) fetches only days missing from `<season>.days`, in parallel
   (`FETCH_WORKERS`), so the first run of a season backfills it.
 - The opener may be the edge (the NCAAB desk's finding; for the NBA the shadow book's open-only
-  rules test it). DraftKings posts lines ahead of the day, so every run and the lean `python -m quant lines` job
-  (`.github/workflows/lines.yml`) record the days ahead into `data/pending/<day>.json` until the
+  rules test it). DraftKings posts lines ahead of the day, so every run and the lean `python -m quant lines` pass
+  (the desk runs it every 10-15 minutes) record the days ahead into `data/pending/<day>.json` until the
   day's snapshot exists; the full run seeds each new game record from it, keeping the first
   quote as `first`/`history[0]` (`snapshots.record_lines`, test
   `test_overnight_opener_survives_the_full_run`). Never let a snapshot rebuild drop that history.
 - ESPN removes lines once games go final, so line history exists only because the
-  hourly runs save it. Don't reduce the schedule without telling R&D (closing lines).
+  desk saves it. Don't reduce the schedule without telling R&D (closing lines).
+- Production is the desk (`quant/data/desk.py`, `.github/workflows/pipeline.yml`), not a cron
+  per run: GitHub fired 5 of ~18 scheduled pipeline runs and 8 of ~35 lines runs on the NCAAB
+  desk on 2026-12-19/20. The desk:
+  - loops for `DESK_MINUTES` in one job, each step in its own process (a crash is a warning,
+    and its unsaved data is dropped);
+  - pushes to store after every step and dispatches `deploy.yml` after each full run;
+  - refreshes the code from main before each step and dispatches its successor at the end.
+
+  Its first job skips when a desk is already running, so the backup crons never stack desks.
+  `python -m quant desk --dry-run` prints the plan. The desk job's concurrency group `pipeline`
+  must hold no other workflow: GitHub keeps only one pending job per group, and a newcomer
+  would cancel the queued successor. `desk.py` is kept in step with the NCAAB desk.
 - The league is the 30 teams in `teams.csv` (`team,espn_id,espn_name,abbr,conf,div`; conf is
   East/West). A game with a team not in it (exhibitions, international clubs) is skipped with a
   warning; if the league adds or renames a team, add or fix its row and commit.
