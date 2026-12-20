@@ -126,6 +126,11 @@ SHADOW_REPLAY = ROOT / "quant" / "betting" / "shadow_replay.json"  # python -m l
 # Issue #5 guard: flag a pick when the line moved this many points against its side between the
 # book's open and our entry. Flagged picks are still posted so the guard is measured, not assumed.
 SHADOW_VETO_MOVE = {"spread": 2.0, "total": 3.0}
+# Whether shadow rules (and LIVE_RULES picks, which fire through them) see the slate-calibrated
+# projection or the raw one. NBA: raw. The replay grades the raw edge model, and calibrating to
+# the day's lines shrinks the gaps: edge-total-open at the DraftKings open falls from 54.1% (281)
+# raw to 52.6% (232) calibrated, 2026-27 (lab/findings/2026-12-20-shadow-book.md).
+SHADOW_CALIBRATED = False
 # Promotion bar, forward shadow bets only (QUANT.md; the same bar on every desk): candidate when
 # the CLV 95% interval clears 0 on clv_n+ bets or ROI > 0 on roi_n+ bets at real prices.
 SHADOW_PROMOTE = {"clv_n": 60, "roi_n": 200}

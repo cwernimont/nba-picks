@@ -38,6 +38,13 @@ Two readings matter:
    about 0.4 points off the total. The market appears to take off more, and the over has won
    55% since 2019.
 
+**Raw, not calibrated.** The live pipeline scales the model to the day's lines (slate
+calibration; 1.24x on spreads on 2026-12-20). Replayed with that daily scale, calibration trims
+margin MAE a little (11.41 → 11.37 at the DraftKings open, 2026-27) but shrinks the gaps the
+rules bet on. With calibration, edge-total-open falls from 54.1% (281) to 52.6% (232). The rules
+were found and graded raw, so the shadow book and LIVE_RULES use the raw projection
+(`SHADOW_CALIBRATED = False`).
+
 **Verdict:** keep watching. `edge-total-open` is a candidate: a walk-forward holdout it was
 not chosen on, CLV clear of zero, and a gap set a priori from the NCAAB desk. It goes live only
 when it clears SHADOW_PROMOTE on forward bets *and* the owner merges a PR adding it to

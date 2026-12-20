@@ -319,6 +319,7 @@ class Rule:
 
 
 RESEARCH = "lab/findings/2026-12-20-shadow-book.md"
+RAW = {"spread_scale": 1.0, "total_scale": 1.0}  # the raw projection, as `calibrated` reads it
 
 # Hypotheses, not findings. Each starts on watch; lab.studies.shadow_replay grades it on every logged
 # season (consensus closes 2019-2023, DraftKings opens and closes 2026-2027) and a rule becomes a
@@ -492,7 +493,8 @@ def fires(snap: dict, rules: list[Rule], skip=lambda rec, rule: False, teams: Te
         tip = _ts(rec["tipoff"])
         if now >= tip:
             continue
-        proj = calibrated(rec, cal) if rec.get("proj") and cal else None
+        # Rules see the projection they were replayed on: raw unless SHADOW_CALIBRATED.
+        proj = (calibrated(rec, cal if C.SHADOW_CALIBRATED else RAW) if rec.get("proj") and cal else None)
         opened = _state(lines["first"])
         bo = lines.get("open") or {}
         for k in ("home_spread", "total"):  # the book's own opener, when it has one
