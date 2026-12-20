@@ -126,25 +126,30 @@ function projection(D, H, A, neutral, hca, slate, day) {
   return { p: project(H, A, D.lg, neutral, hca), edgeP: null, source: "Model: efficiency projection · edge team factors not published" };
 }
 
-// Edge model vs the first line we saw: the opener rule from lab/findings/2026-12-19-model-edge.md
-// (spread gap >= 3, total gap >= 4, |spread| <= 20). Information only, never a pick.
-const RULE = { spread: 3, total: 4, maxSpread: 20 };
+// Edge model vs the first line we saw: the desk's opener rule. model.json `rule` carries its
+// thresholds (NBA); without it, the NCAAB desk's (spread gap >= 3, total gap >= 4, |spread| <= 20).
+// Information only, never a pick.
+const NCAAB_RULE = { spread: 3, total: 4, maxSpread: 20, maxGap: null };
 
-function paperRule(p, first, home, away, book) {
+function paperRule(D, p, first, home, away, book) {
+  const RULE = { ...NCAAB_RULE, ...(D.model?.rule || {}) };
+  const tooBig = (gap, mkt) => RULE.maxGap && Math.abs(gap) > RULE.maxGap[mkt];
   if (!p || !first || (first.home_spread == null && first.total == null)) return null;
   const rows = [];
   if (first.home_spread != null) {
     const gap = p.margin + first.home_spread;  // > 0: the model likes the home side more than the book
     const side = gap >= 0 ? home : away;
     const line = gap >= 0 ? first.home_spread : -first.home_spread;
-    const fires = Math.abs(gap) >= RULE.spread && Math.abs(first.home_spread) <= RULE.maxSpread;
-    const why = Math.abs(first.home_spread) > RULE.maxSpread ? `line past ${RULE.maxSpread}, rule skips` : fires ? `gap ${RULE.spread}+: rule fires` : `below ${RULE.spread}`;
+    const fires = Math.abs(gap) >= RULE.spread && Math.abs(first.home_spread) <= RULE.maxSpread && !tooBig(gap, "spread");
+    const why = Math.abs(first.home_spread) > RULE.maxSpread ? `line past ${RULE.maxSpread}, rule skips`
+      : tooBig(gap, "spread") ? `gap past ${RULE.maxGap.spread}, rule skips` : fires ? `gap ${RULE.spread}+: rule fires` : `below ${RULE.spread}`;
     rows.push(["Spread", `model ${home} ${fmt.line(+(-p.margin).toFixed(1))} vs ${fmt.line(first.home_spread)}`, `${side} ${fmt.line(line)} · gap ${fmt.num(Math.abs(gap))}`, why, fires]);
   }
   if (first.total != null) {
     const gap = p.total - first.total;
-    const fires = Math.abs(gap) >= RULE.total;
-    rows.push(["Total", `model ${fmt.num(p.total)} vs ${first.total}`, `${gap >= 0 ? "Over" : "Under"} ${first.total} · gap ${fmt.num(Math.abs(gap))}`, fires ? `gap ${RULE.total}+: rule fires` : `below ${RULE.total}`, fires]);
+    const fires = Math.abs(gap) >= RULE.total && !tooBig(gap, "total");
+    const why = tooBig(gap, "total") ? `gap past ${RULE.maxGap.total}, rule skips` : fires ? `gap ${RULE.total}+: rule fires` : `below ${RULE.total}`;
+    rows.push(["Total", `model ${fmt.num(p.total)} vs ${first.total}`, `${gap >= 0 ? "Over" : "Under"} ${first.total} · gap ${fmt.num(Math.abs(gap))}`, why, fires]);
   }
   return h("div", { class: "paper-rule", role: "group", "aria-label": "Paper rule" },
     h("strong", {}, h("span", { class: "chip", text: "Paper rule" }),
@@ -225,7 +230,7 @@ export default function render(root, D, params) {
         h("div", { class: "sub", text: `#${H.rank} Power rank · ${H.record} · ${H.conf}${neutral ? "" : " · home"}` }))),
     g ? comparison(gameRows({ ...g, model: { home_line: -p.margin, total: p.total } }, mkt),
       "Projection vs " + (g.close ? "close" : "first seen") + " · absolute errors in points") : null,
-    paperRule(edgeP, g && g.first, home, away, g && g.book),
+    paperRule(D, edgeP, g && g.first, home, away, g && g.book),
     h("div", { class: "wp" },
       h("i", { style: `flex:${1 - winH};background:${css("--series-1")}`, title: `${away} ${fmt.pct(1 - winH)}` }),
       h("i", { style: `flex:${winH};background:${css("--series-2")}`, title: `${home} ${fmt.pct(winH)}` })),

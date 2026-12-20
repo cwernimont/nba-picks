@@ -319,7 +319,8 @@ class Rule:
 
 
 RESEARCH = "lab/findings/2026-12-20-shadow-book.md"
-RAW = {"spread_scale": 1.0, "total_scale": 1.0}  # the raw projection, as `calibrated` reads it
+RAW = {"spread_scale": 1.0, "total_scale": 1.0}
+EDGE_GAP = {"spread": 3.0, "total": 5.0}  # the model rules' minimum gap (set a priori from the NCAAB desk)  # the raw projection, as `calibrated` reads it
 
 # Hypotheses, not findings. Each starts on watch; lab.studies.shadow_replay grades it on every logged
 # season (consensus closes 2019-2023, DraftKings opens and closes 2026-2027) and a rule becomes a
@@ -327,15 +328,15 @@ RAW = {"spread_scale": 1.0, "total_scale": 1.0}  # the raw projection, as `calib
 # forward bar (SHADOW_PROMOTE). Live only by the owner's PR (LIVE_RULES).
 RULES = [
     # the edge projection at our first line ("open" posts only while it is still DraftKings' opener)
-    Rule("edge-spread-open", "Edge model's spread side at the opener, gap 3+", "spread", "open", _edge("spread", 3),
+    Rule("edge-spread-open", "Edge model's spread side at the opener, gap 3+", "spread", "open", _edge("spread", EDGE_GAP["spread"]),
          RESEARCH, "2019-2023", evidence="walk-forward", open_only=True),
     # candidate: walk-forward on 2026-27 DraftKings openers, 54.1% (n=281), +3.2%, CLV +0.56 [+0.23, +0.90]
-    Rule("edge-total-open", "Edge model's total side at the opener, gap 5+", "total", "open", _edge("total", 5),
+    Rule("edge-total-open", "Edge model's total side at the opener, gap 5+", "total", "open", _edge("total", EDGE_GAP["total"]),
          RESEARCH, "2019-2023", status="candidate", evidence="walk-forward", open_only=True),
     Rule("edge-spread-first", "Edge model's spread side at our first line, gap 3+", "spread", "first",
-         _edge("spread", 3), RESEARCH, "2019-2023", evidence="walk-forward"),
+         _edge("spread", EDGE_GAP["spread"]), RESEARCH, "2019-2023", evidence="walk-forward"),
     Rule("edge-total-first", "Edge model's total side at our first line, gap 5+", "total", "first",
-         _edge("total", 5), RESEARCH, "2019-2023", evidence="walk-forward"),
+         _edge("total", EDGE_GAP["total"]), RESEARCH, "2019-2023", evidence="walk-forward"),
     # schedule
     Rule("b2b-fade-open", "Back-to-back vs a team with 2+ days off: back the rested side at the opener",
          "spread", "open", _b2b_fade, RESEARCH, "2019-2023"),

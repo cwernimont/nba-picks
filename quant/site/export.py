@@ -81,9 +81,13 @@ def model_doc(today: date) -> dict:
     the page needs only the coefficients and home court; `web/js/stats.js` `edgeProject` reads
     `sport: "nba"` to pick the NBA formula (the same page serves the NCAAB desk's model.json).
     """
+    from quant.betting import shadow
     from quant.model import edge
     doc = {"sport": C.SPORT, "projection": C.PROJECTION, "asof": today.isoformat(), "hca_eff": C.HCA_EFF,
-           "rest_cap": edge.REST_CAP, "coef": None}
+           "rest_cap": edge.REST_CAP, "coef": None,
+           # the shadow book's model rules, for Matchup's "paper rule" panel
+           "rule": {"spread": shadow.EDGE_GAP["spread"], "total": shadow.EDGE_GAP["total"],
+                    "maxSpread": C.MAX_ABS_SPREAD, "maxGap": C.MAX_RAW_EDGE}}
     if C.PROJECTION == "edge":
         doc["coef"] = {k: list(v) for k, v in edge.PARAMS.items()}
     return doc
