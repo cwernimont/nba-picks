@@ -1,4 +1,11 @@
 {
+ "calibration": {
+  "n_spread": 10,
+  "n_total": 10,
+  "spread_scale": 1.0483,
+  "total_scale": 0.9802
+ },
+ "created": "2026-12-21T15:07:00Z",
  "date": "2026-12-21",
  "games": {
   "401910159": {
@@ -142,6 +149,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 109.99,
+    "home_pts": 110.02,
+    "margin": 0.03,
+    "poss": 97.07,
+    "rest": {
+     "away": 3,
+     "home": 1
+    },
+    "total": 220.01
+   },
+   "ratings": {
+    "away": {
+     "adjde": 112.72,
+     "adjoe": 111.47,
+     "adjt": 100.4,
+     "barthag": 0.4609,
+     "conf": "East",
+     "rank": 20,
+     "record": "19-9",
+     "team": "Philadelphia 76ers"
+    },
+    "home": {
+     "adjde": 112.19,
+     "adjoe": 109.08,
+     "adjt": 97.55,
+     "barthag": 0.4029,
+     "conf": "East",
+     "rank": 23,
+     "record": "9-18",
+     "team": "Charlotte Hornets"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -234,6 +274,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 114.85,
+    "home_pts": 110.35,
+    "margin": -4.5,
+    "poss": 98.76,
+    "rest": {
+     "away": 2,
+     "home": 0
+    },
+    "total": 225.2
+   },
+   "ratings": {
+    "away": {
+     "adjde": 108.51,
+     "adjoe": 111.57,
+     "adjt": 98.37,
+     "barthag": 0.596,
+     "conf": "East",
+     "rank": 7,
+     "record": "15-13",
+     "team": "New York Knicks"
+    },
+    "home": {
+     "adjde": 114.86,
+     "adjoe": 113.34,
+     "adjt": 101.3,
+     "barthag": 0.4534,
+     "conf": "East",
+     "rank": 21,
+     "record": "12-17",
+     "team": "Cleveland Cavaliers"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -398,6 +471,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 105.51,
+    "home_pts": 117.17,
+    "margin": 11.66,
+    "poss": 99.71,
+    "rest": {
+     "away": 0,
+     "home": 1
+    },
+    "total": 222.68
+   },
+   "ratings": {
+    "away": {
+     "adjde": 115.29,
+     "adjoe": 106.86,
+     "adjt": 101.47,
+     "barthag": 0.2567,
+     "conf": "West",
+     "rank": 30,
+     "record": "4-23",
+     "team": "Sacramento Kings"
+    },
+    "home": {
+     "adjde": 110.28,
+     "adjoe": 110.46,
+     "adjt": 99.15,
+     "barthag": 0.5056,
+     "conf": "East",
+     "rank": 16,
+     "record": "14-13",
+     "team": "Orlando Magic"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -517,6 +623,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 116.64,
+    "home_pts": 109.64,
+    "margin": -7.0,
+    "poss": 100.93,
+    "rest": {
+     "away": 1,
+     "home": 0
+    },
+    "total": 226.28
+   },
+   "ratings": {
+    "away": {
+     "adjde": 108.74,
+     "adjoe": 111.24,
+     "adjt": 101.81,
+     "barthag": 0.579,
+     "conf": "West",
+     "rank": 9,
+     "record": "17-11",
+     "team": "Portland Trail Blazers"
+    },
+    "home": {
+     "adjde": 114.88,
+     "adjoe": 109.81,
+     "adjt": 100.03,
+     "barthag": 0.3469,
+     "conf": "East",
+     "rank": 26,
+     "record": "10-18",
+     "team": "Brooklyn Nets"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -636,6 +775,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 117.73,
+    "home_pts": 122.25,
+    "margin": 4.52,
+    "poss": 106.21,
+    "rest": {
+     "away": 1,
+     "home": 0
+    },
+    "total": 239.99
+   },
+   "ratings": {
+    "away": {
+     "adjde": 113.61,
+     "adjoe": 110.64,
+     "adjt": 103.4,
+     "barthag": 0.4082,
+     "conf": "East",
+     "rank": 22,
+     "record": "12-16",
+     "team": "Chicago Bulls"
+    },
+    "home": {
+     "adjde": 111.36,
+     "adjoe": 113.46,
+     "adjt": 103.64,
+     "barthag": 0.5651,
+     "conf": "East",
+     "rank": 11,
+     "record": "19-9",
+     "team": "Miami Heat"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -746,6 +918,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 109.05,
+    "home_pts": 117.99,
+    "margin": 8.94,
+    "poss": 101.27,
+    "rest": {
+     "away": 0,
+     "home": 2
+    },
+    "total": 227.04
+   },
+   "ratings": {
+    "away": {
+     "adjde": 112.47,
+     "adjoe": 112.28,
+     "adjt": 100.1,
+     "barthag": 0.4941,
+     "conf": "West",
+     "rank": 18,
+     "record": "14-14",
+     "team": "Phoenix Suns"
+    },
+    "home": {
+     "adjde": 107.56,
+     "adjoe": 112.45,
+     "adjt": 102.08,
+     "barthag": 0.6507,
+     "conf": "West",
+     "rank": 4,
+     "record": "20-9",
+     "team": "Minnesota Timberwolves"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -892,6 +1097,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 117.76,
+    "home_pts": 112.77,
+    "margin": -4.98,
+    "poss": 102.11,
+    "rest": {
+     "away": 0,
+     "home": 0
+    },
+    "total": 230.53
+   },
+   "ratings": {
+    "away": {
+     "adjde": 110.55,
+     "adjoe": 112.71,
+     "adjt": 100.66,
+     "barthag": 0.5674,
+     "conf": "West",
+     "rank": 10,
+     "record": "19-11",
+     "team": "Memphis Grizzlies"
+    },
+    "home": {
+     "adjde": 114.87,
+     "adjoe": 109.22,
+     "adjt": 102.35,
+     "barthag": 0.3304,
+     "conf": "West",
+     "rank": 27,
+     "record": "8-22",
+     "team": "New Orleans Pelicans"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -1002,6 +1240,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 106.07,
+    "home_pts": 121.4,
+    "margin": 15.33,
+    "poss": 101.21,
+    "rest": {
+     "away": 0,
+     "home": 0
+    },
+    "total": 227.46
+   },
+   "ratings": {
+    "away": {
+     "adjde": 116.65,
+     "adjoe": 109.14,
+     "adjt": 101.66,
+     "barthag": 0.2826,
+     "conf": "East",
+     "rank": 29,
+     "record": "5-25",
+     "team": "Milwaukee Bucks"
+    },
+    "home": {
+     "adjde": 105.95,
+     "adjoe": 113.57,
+     "adjt": 100.45,
+     "barthag": 0.7256,
+     "conf": "West",
+     "rank": 1,
+     "record": "24-7",
+     "team": "San Antonio Spurs"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -1130,6 +1401,39 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 111.34,
+    "home_pts": 120.27,
+    "margin": 8.92,
+    "poss": 101.92,
+    "rest": {
+     "away": 0,
+     "home": 1
+    },
+    "total": 231.61
+   },
+   "ratings": {
+    "away": {
+     "adjde": 112.21,
+     "adjoe": 111.12,
+     "adjt": 101.99,
+     "barthag": 0.466,
+     "conf": "East",
+     "rank": 19,
+     "record": "12-16",
+     "team": "Indiana Pacers"
+    },
+    "home": {
+     "adjde": 110.66,
+     "adjoe": 114.71,
+     "adjt": 100.83,
+     "barthag": 0.6232,
+     "conf": "West",
+     "rank": 5,
+     "record": "22-6",
+     "team": "Los Angeles Lakers"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -1276,11 +1580,55 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 116.68,
+    "home_pts": 112.84,
+    "margin": -3.85,
+    "poss": 100.29,
+    "rest": {
+     "away": 1,
+     "home": 0
+    },
+    "total": 229.52
+   },
+   "ratings": {
+    "away": {
+     "adjde": 113.61,
+     "adjoe": 113.81,
+     "adjt": 100.85,
+     "barthag": 0.5061,
+     "conf": "West",
+     "rank": 15,
+     "record": "14-12",
+     "team": "Denver Nuggets"
+    },
+    "home": {
+     "adjde": 113.15,
+     "adjoe": 109.41,
+     "adjt": 100.34,
+     "barthag": 0.3845,
+     "conf": "West",
+     "rank": 24,
+     "record": "5-22",
+     "team": "LA Clippers"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
    "tipoff": "2026-12-22T03:30Z"
   }
+ },
+ "league": {
+  "eff": 111.502,
+  "tempo": 100.89833333333333
+ },
+ "params": {
+  "hca_eff": 0.005,
+  "model_weight": 0.05,
+  "projection": "edge",
+  "spread_sigma": 14.0,
+  "total_sigma": 18.0
  },
  "season": 2027
 }
