@@ -1230,9 +1230,12 @@
      "team": "Milwaukee Bucks"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 116,
+    "home_score": 101
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-21T01:00Z"
   },
   "401910158": {
