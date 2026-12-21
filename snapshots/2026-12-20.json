@@ -804,9 +804,12 @@
      "team": "Atlanta Hawks"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 120,
+    "home_score": 110
+   },
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-21T00:00Z"
   },
   "401910155": {
@@ -902,9 +905,12 @@
      "team": "New Orleans Pelicans"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 109,
+    "home_score": 96
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-21T00:00Z"
   },
   "401910156": {
