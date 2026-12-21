@@ -230,16 +230,25 @@
       "over_price": -108,
       "total": 235.5,
       "under_price": -112
+     },
+     {
+      "at": "2026-12-21T03:57:00Z",
+      "away_price": -109,
+      "home_price": -111,
+      "home_spread": -8.5,
+      "over_price": -109,
+      "total": 235.5,
+      "under_price": -111
      }
     ],
     "latest": {
-     "at": "2026-12-21T03:47:00Z",
-     "away_price": -108,
-     "home_price": -112,
+     "at": "2026-12-21T03:57:00Z",
+     "away_price": -109,
+     "home_price": -111,
      "home_spread": -8.5,
-     "over_price": -108,
+     "over_price": -109,
      "total": 235.5,
-     "under_price": -112
+     "under_price": -111
     },
     "open": {
      "home_spread": -9.5,
@@ -291,6 +300,53 @@
     "open": {
      "home_spread": -8.5,
      "total": 223.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-22T01:00Z"
+  },
+  "401910165": {
+   "away": "Memphis Grizzlies",
+   "event": null,
+   "home": "New Orleans Pelicans",
+   "id": "401910165",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-21T03:57:00Z",
+     "away_price": -114,
+     "home_price": -106,
+     "home_spread": 3.5,
+     "over_price": -108,
+     "total": 229.5,
+     "under_price": -112
+    },
+    "history": [
+     {
+      "at": "2026-12-21T03:57:00Z",
+      "away_price": -114,
+      "home_price": -106,
+      "home_spread": 3.5,
+      "over_price": -108,
+      "total": 229.5,
+      "under_price": -112
+     }
+    ],
+    "latest": {
+     "at": "2026-12-21T03:57:00Z",
+     "away_price": -114,
+     "home_price": -106,
+     "home_spread": 3.5,
+     "over_price": -108,
+     "total": 229.5,
+     "under_price": -112
+    },
+    "open": {
+     "home_spread": 3.5,
+     "total": 229.5
     }
    },
    "neutral": false,
