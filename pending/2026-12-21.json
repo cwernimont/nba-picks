@@ -7,7 +7,7 @@
    "home": "Charlotte Hornets",
    "id": "401910159",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T00:47:00Z",
      "away_price": -108,
@@ -126,7 +126,7 @@
    "home": "Cleveland Cavaliers",
    "id": "401910160",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T01:57:00Z",
      "away_price": -104,
@@ -200,7 +200,7 @@
    "home": "Orlando Magic",
    "id": "401910161",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T04:27:01Z",
      "away_price": -109,
@@ -310,7 +310,7 @@
    "home": "Brooklyn Nets",
    "id": "401910162",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T03:47:00Z",
      "away_price": -116,
@@ -393,7 +393,7 @@
    "home": "Miami Heat",
    "id": "401910163",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T02:47:00Z",
      "away_price": -117,
@@ -503,7 +503,7 @@
    "home": "Minnesota Timberwolves",
    "id": "401910164",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T03:07:00Z",
      "away_price": -111,
@@ -604,7 +604,7 @@
    "home": "New Orleans Pelicans",
    "id": "401910165",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T03:57:00Z",
      "away_price": -114,
@@ -705,7 +705,7 @@
    "home": "San Antonio Spurs",
    "id": "401910166",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T05:28:06Z",
      "away_price": -111,
@@ -769,13 +769,22 @@
       "over_price": -112,
       "total": 223.5,
       "under_price": -108
+     },
+     {
+      "at": "2026-12-21T10:13:48Z",
+      "away_price": -105,
+      "home_price": -115,
+      "home_spread": -14.5,
+      "over_price": -112,
+      "total": 223.5,
+      "under_price": -108
      }
     ],
     "latest": {
-     "at": "2026-12-21T09:43:06Z",
-     "away_price": -112,
-     "home_price": -108,
-     "home_spread": -15.5,
+     "at": "2026-12-21T10:13:48Z",
+     "away_price": -105,
+     "home_price": -115,
+     "home_spread": -14.5,
      "over_price": -112,
      "total": 223.5,
      "under_price": -108
@@ -797,7 +806,7 @@
    "home": "Los Angeles Lakers",
    "id": "401910167",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T03:27:01Z",
      "away_price": -111,
@@ -889,7 +898,7 @@
    "home": "LA Clippers",
    "id": "401910168",
    "lines": {
-    "book": "Draft Kings",
+    "book": "DraftKings",
     "first": {
      "at": "2026-12-21T04:37:00Z",
      "away_price": -110,
