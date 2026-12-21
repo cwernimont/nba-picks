@@ -103,6 +103,53 @@
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
    "tipoff": "2026-12-22T00:00Z"
+  },
+  "401910163": {
+   "away": "Chicago Bulls",
+   "event": null,
+   "home": "Miami Heat",
+   "id": "401910163",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-21T02:47:00Z",
+     "away_price": -117,
+     "home_price": -104,
+     "home_spread": -9.5,
+     "over_price": -111,
+     "total": 235.5,
+     "under_price": -109
+    },
+    "history": [
+     {
+      "at": "2026-12-21T02:47:00Z",
+      "away_price": -117,
+      "home_price": -104,
+      "home_spread": -9.5,
+      "over_price": -111,
+      "total": 235.5,
+      "under_price": -109
+     }
+    ],
+    "latest": {
+     "at": "2026-12-21T02:47:00Z",
+     "away_price": -117,
+     "home_price": -104,
+     "home_spread": -9.5,
+     "over_price": -111,
+     "total": 235.5,
+     "under_price": -109
+    },
+    "open": {
+     "home_spread": -9.5,
+     "total": 235.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-22T00:30Z"
   }
  },
  "season": 2027
