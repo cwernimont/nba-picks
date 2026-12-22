@@ -17,8 +17,9 @@ DraftKings) and `python -m lab.studies.promotion_bar` (simulation).
 | `playoff-under` | 265-234, 53.1% | +1.4% (506) | -8.0% (85) |
 
 - **`ats-skid-dog` fails** and is blocked: its good 2026-27 follows five seasons that lost overall.
-- `both-b2b-over` and `playoff-under` hold, but those seasons include the ones that found them, so
-  holding proves little. History can only block.
+- **`playoff-under` fails** too: +1.4% overall, but −8.0% on the 85 bets since it was found.
+- `both-b2b-over` holds, but it was found on every season it has, so holding proves little.
+  History can only block.
 - The other nine rules bet openers or the morning line, which exist only for 2026-27: short history.
 
 ## 2. How big should the forward bar be?
@@ -40,6 +41,6 @@ simulated rules, up to 800 bets at -110. Cells: ROI bar alone / ROI and CLV bars
 ## Verdict
 
 - **Implemented** (`shadow.history`, `SHADOW_HISTORY_SEASONS`, `SHADOW_PROMOTE_SHORT`): 3+ replay
-  seasons must be profitable together or the rule can't be promoted; fewer means 120 CLV and 400 ROI bets.
-- **Not done:** requiring profit on the seasons *after* a rule was found (it would block
-  `playoff-under`), and tightening the ROI bar for closing-line rules.
+  seasons must be profitable together, and since the rule was found, or it can't be promoted; fewer means 120 CLV and 400 ROI bets.
+- The since-found check was the owner's call (2026-12-22), made after seeing which rules it blocks.
+- **Not done:** tightening the ROI bar for closing-line rules.
