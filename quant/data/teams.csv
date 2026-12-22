@@ -1,31 +1,31 @@
-team,espn_id,espn_name,abbr,conf,div
-Atlanta Hawks,1,Atlanta Hawks,ATL,East,Southeast
-Boston Celtics,2,Boston Celtics,BOS,East,Atlantic
-Brooklyn Nets,17,Brooklyn Nets,BKN,East,Atlantic
-Charlotte Hornets,30,Charlotte Hornets,CHA,East,Southeast
-Chicago Bulls,4,Chicago Bulls,CHI,East,Central
-Cleveland Cavaliers,5,Cleveland Cavaliers,CLE,East,Central
-Dallas Mavericks,6,Dallas Mavericks,DAL,West,Southwest
-Denver Nuggets,7,Denver Nuggets,DEN,West,Northwest
-Detroit Pistons,8,Detroit Pistons,DET,East,Central
-Golden State Warriors,9,Golden State Warriors,GS,West,Pacific
-Houston Rockets,10,Houston Rockets,HOU,West,Southwest
-Indiana Pacers,11,Indiana Pacers,IND,East,Central
-LA Clippers,12,LA Clippers,LAC,West,Pacific
-Los Angeles Lakers,13,Los Angeles Lakers,LAL,West,Pacific
-Memphis Grizzlies,29,Memphis Grizzlies,MEM,West,Southwest
-Miami Heat,14,Miami Heat,MIA,East,Southeast
-Milwaukee Bucks,15,Milwaukee Bucks,MIL,East,Central
-Minnesota Timberwolves,16,Minnesota Timberwolves,MIN,West,Northwest
-New Orleans Pelicans,3,New Orleans Pelicans,NO,West,Southwest
-New York Knicks,18,New York Knicks,NY,East,Atlantic
-Oklahoma City Thunder,25,Oklahoma City Thunder,OKC,West,Northwest
-Orlando Magic,19,Orlando Magic,ORL,East,Southeast
-Philadelphia 76ers,20,Philadelphia 76ers,PHI,East,Atlantic
-Phoenix Suns,21,Phoenix Suns,PHX,West,Pacific
-Portland Trail Blazers,22,Portland Trail Blazers,POR,West,Northwest
-Sacramento Kings,23,Sacramento Kings,SAC,West,Pacific
-San Antonio Spurs,24,San Antonio Spurs,SA,West,Southwest
-Toronto Raptors,28,Toronto Raptors,TOR,East,Atlantic
-Utah Jazz,26,Utah Jazz,UTAH,West,Northwest
-Washington Wizards,27,Washington Wizards,WSH,East,Southeast
+team,espn_id,espn_name,abbr,conf,div,color,alt
+Atlanta Hawks,1,Atlanta Hawks,ATL,East,Southeast,c8102e,fdb927
+Boston Celtics,2,Boston Celtics,BOS,East,Atlantic,008348,ffffff
+Brooklyn Nets,17,Brooklyn Nets,BKN,East,Atlantic,000000,ffffff
+Charlotte Hornets,30,Charlotte Hornets,CHA,East,Southeast,008ca8,1d1060
+Chicago Bulls,4,Chicago Bulls,CHI,East,Central,ce1141,000000
+Cleveland Cavaliers,5,Cleveland Cavaliers,CLE,East,Central,860038,bc945c
+Dallas Mavericks,6,Dallas Mavericks,DAL,West,Southwest,0064b1,bbc4ca
+Denver Nuggets,7,Denver Nuggets,DEN,West,Northwest,0e2240,fec524
+Detroit Pistons,8,Detroit Pistons,DET,East,Central,1d428a,c8102e
+Golden State Warriors,9,Golden State Warriors,GS,West,Pacific,fdb927,1d428a
+Houston Rockets,10,Houston Rockets,HOU,West,Southwest,ce0e2d,000000
+Indiana Pacers,11,Indiana Pacers,IND,East,Central,0c2340,ffd520
+LA Clippers,12,LA Clippers,LAC,West,Pacific,12173f,c8102e
+Los Angeles Lakers,13,Los Angeles Lakers,LAL,West,Pacific,552583,fdb927
+Memphis Grizzlies,29,Memphis Grizzlies,MEM,West,Southwest,5d76a9,12173f
+Miami Heat,14,Miami Heat,MIA,East,Southeast,98002e,000000
+Milwaukee Bucks,15,Milwaukee Bucks,MIL,East,Central,00471b,eee1c6
+Minnesota Timberwolves,16,Minnesota Timberwolves,MIN,West,Northwest,266092,79bc43
+New Orleans Pelicans,3,New Orleans Pelicans,NO,West,Southwest,0a2240,b4975a
+New York Knicks,18,New York Knicks,NY,East,Atlantic,1d428a,f58426
+Oklahoma City Thunder,25,Oklahoma City Thunder,OKC,West,Northwest,007ac1,ef3b24
+Orlando Magic,19,Orlando Magic,ORL,East,Southeast,0150b5,9ca0a3
+Philadelphia 76ers,20,Philadelphia 76ers,PHI,East,Atlantic,1d428a,e01234
+Phoenix Suns,21,Phoenix Suns,PHX,West,Pacific,29127a,e56020
+Portland Trail Blazers,22,Portland Trail Blazers,POR,West,Northwest,e03a3e,000000
+Sacramento Kings,23,Sacramento Kings,SAC,West,Pacific,5a2d81,6a7a82
+San Antonio Spurs,24,San Antonio Spurs,SA,West,Southwest,000000,c4ced4
+Toronto Raptors,28,Toronto Raptors,TOR,East,Atlantic,d91244,000000
+Utah Jazz,26,Utah Jazz,UTAH,West,Northwest,4e008e,79a3dc
+Washington Wizards,27,Washington Wizards,WSH,East,Southeast,e31837,002b5c

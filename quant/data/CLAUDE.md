@@ -69,7 +69,7 @@ Shapes are in `docs/CONTRACTS.md`.
   `python -m quant desk --dry-run` prints the plan. The desk job's concurrency group `pipeline`
   must hold no other workflow: GitHub keeps only one pending job per group, and a newcomer
   would cancel the queued successor. `desk.py` is kept in step with the NCAAB desk.
-- The league is the 30 teams in `teams.csv` (`team,espn_id,espn_name,abbr,conf,div`; conf is
+- The league is the 30 teams in `teams.csv` (`team,espn_id,espn_name,abbr,conf,div,color,alt`; conf is
   East/West). A game with a team not in it (exhibitions, international clubs) is skipped with a
   warning; if the league adds or renames a team, add or fix its row and commit.
 - Adding a source (odds API, injuries, NET...): put it behind its own module here, add
