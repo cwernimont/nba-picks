@@ -56,7 +56,7 @@ def _state(r: dict, when: str) -> dict:
             "over_price": p(f"{when}_over_price"), "under_price": p(f"{when}_under_price")}
 
 
-def bets(rows_by_season: dict[int, list[dict]], params_by_season: dict, model: str = "edge") -> dict[str, list]:
+def bets(rows_by_season: dict[int, list[dict]], params_by_season: dict, model: str = "edge", rules=None) -> dict[str, list]:
     """rule id -> [bet], each {season, date, month, result, profit, clv, move, vetoed}."""
     out = defaultdict(list)
     for season, rows in sorted(rows_by_season.items()):
@@ -77,7 +77,7 @@ def bets(rows_by_season: dict[int, list[dict]], params_by_season: dict, model: s
                 m = t = None
             opened, close = _state(r, "open"), _state(r, "close")
             h, a = T.context(r["home"]), T.context(r["away"])
-            for rule in shadow.RULES:
+            for rule in rules or shadow.RULES:
                 if rule.entry == "open":  # lab.studies.honest_opener bets these
                     continue
                 entry = {"first": "first"}.get(rule.entry, "close")
@@ -103,7 +103,8 @@ def bets(rows_by_season: dict[int, list[dict]], params_by_season: dict, model: s
                     clv = 0.0
                 mv = shadow.move_against(g, rule.market, side)
                 out[rule.id].append({"season": season, "date": r["date"], "month": int(r["date"][5:7]),
-                                     "result": res, "profit": {"W": markets.payout(price), "L": -1.0}.get(res, 0.0),
+                                     "rule": rule.id, "market": rule.market, "side": side, "line": line, "price": price,
+                                     "game_id": r["game_id"], "m": m, "t": t, "result": res, "profit": {"W": markets.payout(price), "L": -1.0}.get(res, 0.0),
                                      "clv": clv, "move": mv, "vetoed": shadow.vetoed(mv, rule.market)})
     return out
 
