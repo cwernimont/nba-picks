@@ -2,7 +2,7 @@
  "calibration": {
   "n_spread": 10,
   "n_total": 10,
-  "spread_scale": 0.9659,
+  "spread_scale": 0.9601,
   "total_scale": 0.9837
  },
  "created": "2026-12-21T15:07:00Z",
@@ -964,7 +964,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-22T00:30Z"
   },
   "401910163": {
@@ -1197,7 +1197,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-22T00:30Z"
   },
   "401910164": {
@@ -1932,7 +1932,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "tipoff": "2026-12-22T01:00Z"
   },
   "401910167": {
