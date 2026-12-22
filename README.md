@@ -51,7 +51,7 @@ ESPN box scores ─► our ratings ─► edge model ───┼─► shadow b
    DraftKings price, even while picks are paused.
    - The rules cover the model at the opener, back-to-back spots, big and home underdogs,
      ATS skids, playoff unders and opener juice.
-   - The candidate is `edge-total-open`; `edge-luck-total-open` leads the watch list.
+   - No rule is a candidate now; `edge-luck-total-open` leads the watch list.
    - Opener bets are written the moment DraftKings posts, usually the evening before.
 5. **Real picks**: rule-based. Any rule id in `LIVE_RULES` posts real 1u picks at its entry
    line. The list is empty and `PICKS_PAUSED = True`.

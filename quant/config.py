@@ -147,7 +147,8 @@ SHADOW_VETO_MOVE = {"spread": 2.0, "total": 3.0}
 # raw to 52.6% (232) calibrated, 2026-27 (lab/findings/2026-12-20-shadow-book.md).
 SHADOW_CALIBRATED = False
 # Promotion bar, forward shadow bets only (QUANT.md; the same bar on every desk): candidate when
-# the CLV 95% interval clears 0 on clv_n+ bets or ROI > 0 on roi_n+ bets at real prices.
+# the CLV 95% interval clears 0 on clv_n+ bets, and so does what those moves are worth after the cut
+# (lab/findings/2026-12-22-clv-value.md), or ROI > 0 on roi_n+ bets at real prices.
 SHADOW_PROMOTE = {"clv_n": 60, "roi_n": 200}
 # History can block a rule, never promote it (lab/findings/2026-12-22-history-gate.md). A rule whose
 # replay covers this many seasons must be profitable over all of them and over those after it was found; one with fewer faces
@@ -158,6 +159,13 @@ SHADOW_PROMOTE_SHORT = {"clv_n": 120, "roi_n": 400}
 # standard errors: passes 13% of coin flips instead of 49%, and 95% of 55% winners
 # (python -m lab.studies.promotion_bar; lab/findings/2026-12-22-spots.md).
 SHADOW_CLOSE_SE = 1.0
+# Spread of results around the closing line before 2026, in points: turns closing-line value into the
+# profit it is worth (markets.value_at_close). The closing-line half of the bar
+# asks that this clears zero too: a small move is real and still does not pay the cut.
+# WORTH_FAIR: the markets whose close is fair enough after a move to take that number at face value
+# (lab/findings/2026-12-22-clv-value.md). In the others it is a rough guide.
+RESULT_SD = {"spread": 13.1, "total": 18.4}
+WORTH_FAIR = ("total",)
 
 # === Site (quant/site, web/) ===================================================
 SITE = ROOT / "site"  # build output, deployed to GitHub Pages

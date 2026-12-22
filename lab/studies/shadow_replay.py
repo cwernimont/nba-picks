@@ -105,7 +105,8 @@ def bets(rows_by_season: dict[int, list[dict]], params_by_season: dict, model: s
                 out[rule.id].append({"season": season, "date": r["date"], "month": int(r["date"][5:7]),
                                      "rule": rule.id, "market": rule.market, "side": side, "line": line, "price": price,
                                      "game_id": r["game_id"], "m": m, "t": t, "result": res, "profit": {"W": markets.payout(price), "L": -1.0}.get(res, 0.0),
-                                     "clv": clv, "move": mv, "vetoed": shadow.vetoed(mv, rule.market)})
+                                     "clv": clv, "worth": None if cl is None or entry == "close" else
+                                     markets.value_at_close(rule.market, side, line, price, cl, shadow.side_price(close, side)), "move": mv, "vetoed": shadow.vetoed(mv, rule.market)})
     return out
 
 

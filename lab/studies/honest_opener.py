@@ -100,7 +100,8 @@ def bets(rows, params, late, rules, variant, model="edge", luck=None):
                                      "move": 0.0, "vetoed": False,
                                      "eve_game": bool({r["home"], r["away"]} & tonight),
                                      "profit": {"W": markets.payout(price), "L": -1.0}.get(res, 0.0),
-                                     "clv": None if cl is None else cl - n if side == "over" else n - cl})
+                                     "clv": None if cl is None else cl - n if side == "over" else n - cl,
+                                     "worth": None if cl is None else markets.value_at_close(rule.market, side, n, price, cl, shadow.side_price(close, side))})
     return out
 
 
