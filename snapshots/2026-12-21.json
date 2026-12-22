@@ -1443,9 +1443,12 @@
      "team": "Minnesota Timberwolves"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 119,
+    "home_score": 113
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-22T01:00Z"
   },
   "401910165": {
@@ -2222,7 +2225,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_END_PERIOD",
    "tipoff": "2026-12-22T03:00Z"
   },
   "401910168": {
