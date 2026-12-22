@@ -19,12 +19,13 @@ staking: `KELLY_FRACTION`, `MIN/MAX_UNITS`, `BANKROLL_UNITS`, `VOID_AFTER_DAYS`)
   a column only if needed (contract change), and a Site hand-off for display.
 
 ## NBA desk notes
-- Picks are paused from day one. The shadow book (`shadow.py`, 11 rules) paper-trades every lead
-  at DraftKings' price; `edge-total-open` is the one candidate (lab/findings/2026-12-20-shadow-book.md).
+- Picks are paused from day one. The shadow book (`shadow.py`) paper-trades every lead at DraftKings'
+  price; `edge-total-open` is the one candidate and `edge-luck-total-open` the best lead. No NBA rule has a
+  proven edge yet (lab/findings/2026-12-22-honest-opener.md, 2026-12-22-luck-totals.md).
   Real money only through QUANT.md's road: SHADOW_PROMOTE on forward bets, then an owner PR.
 - Replay evidence is thin by necessity: NBA openers and prices exist only from late 2025. Rules
   found on all seasons are `forward-only`.
-- Every model rule's edge is at the opener and gone by a later look; when NBA openers post is
-  not measured yet (the desk records lines every 10-15 minutes, `quant/data/desk.py`).
+- Every model rule's edge is at the opener and gone by a later look. NBA openers post about 8 PM to
+  midnight ET and none of the first 25 lasted to 10:07 AM, so `quant lines` bets them when they appear.
 
 Open work: issues labeled `div:betting`.
