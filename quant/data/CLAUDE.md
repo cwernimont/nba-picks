@@ -48,6 +48,8 @@ Shapes are in `docs/CONTRACTS.md`.
   `<season>.unchecked` and the next `history` run retries them. The history workflow saves each
   season to store as it finishes and has its own concurrency group, so every store writer
   pulls --rebase before pushing.
+- The injury log (`injuries.py`, `data/injuries/<season>.csv`) runs after the quotes in every desk step, so it can't delay an opener bet. ESPN keeps no
+  history: a gap in it can't be filled later. Nothing live reads it.
 - The game log (`gamelog.py`) fetches only days missing from `<season>.days`, in parallel
   (`FETCH_WORKERS`), so the first run of a season backfills it.
 - The opener may be the edge (the NCAAB desk's finding; for the NBA the shadow book's open-only

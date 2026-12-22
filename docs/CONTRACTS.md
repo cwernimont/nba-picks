@@ -215,6 +215,13 @@ the missing ones.
 for the feed checks: their `line_flag` holds the number checks only. `python -m quant history`
 retries them.
 
+## `data/injuries/<season>.csv` (store branch): the injury log
+
+Owned by **Data** (`quant/data/injuries.py`); NBA only (ESPN's college list is empty). Append-only, one row each time a player's
+entry on ESPN's injury list changes, checked at every desk step: `seen_at` (UTC, when we saw it), `player_id`, `player`, `team`, `status` (`Out`,
+`Day-To-Day`; empty = left the list), `injury`, `returns` (ESPN's expected date), `reported_at` (ESPN's own time). The first rows
+are the list as it stood when logging began. Read by the lab only.
+
 ## `quant/data/priors/<season>.csv` (main)
 
 Owned by **Data**. Preseason starting point for `<season>`: the previous season's final ratings,
@@ -234,7 +241,7 @@ documented in its CONTRACTS.md); the NBA desk has no scan yet, so the file is
 |---|---|---|
 | `meta.json` | `{sport, sports, generated, today, picks_paused, params, display_names, looks, preview}`; `sport` = `{id, label, name}` of this desk (`"nba"`), `sports` = `quant/config.py` `SPORTS` (every desk: `{id, label, name, repo, url}`), which the page's sport toggle uses; `params` = `{hca_eff, model_weight, spread_sigma, total_sigma, min_ev, kelly_fraction, max_units, max_plays_per_day, max_raw_edge: {spread, total}}` from `quant/config.py` | every tab (Rubric: the betting rules; Paper trades: sizing on the go-live checklist) |
 | `meta.json` details | `display_names` maps internal team keys to ESPN labels for browser rendering only. `looks` maps each team key to `[abbr, color, alt]` from `quant/data/teams.csv` (ESPN's abbreviation and hex colors without `#`, either color may be empty), for the team crests. `preview` lists tomorrow's scheduled NBA games as `{id,date,tipoff,home,away,neutral,first:{home_spread,total}\|null}` (`first` null until the book posts a spread or total), empty on fetch failure or offline export (`quant export` without `--preview`; the deploy workflow passes it). Excluded from snapshots and grading. | Matchup (game picker, market line) |
-| `games.json` | list of games: snapshot game fields flattened + `date`, `season`, `season_type`, `event` (when present), `hr`/`ar` (ratings incl. record/conf), `first`, `close`, `model: {home_line, total}` (calibrated), `proj_source` (`"edge"` \| `"efficiency"` \| `"unknown"`: which model froze `proj`; the snapshot's `params.projection` when present, else inferred by re-running the efficiency model on the snapshot's ratings and `params.hca_eff`) | Today, Games, Pick history drill-downs, Matchup (frozen projection + its label) |
+| `games_table.json` | list of games as a table, `{cols, rows}` with key names once (`export.as_table`, read by `untable` in `web/js/util.js`; a nested object is a column `[name, cols]`). About 390 bytes a game, so a full NCAAB season is near 2.5 MB. Each game: snapshot game fields flattened + `date`, `season`, `season_type`, `event` (when present), `hr`/`ar` (ratings incl. record/conf), `first`, `close`, `model: {home_line, total}` (calibrated), `proj_source` (`"edge"` \| `"efficiency"` \| `"unknown"`: which model froze `proj`; the snapshot's `params.projection` when present, else inferred by re-running the efficiency model on the snapshot's ratings and `params.hca_eff`) | Today, Games, Pick history drill-downs, Matchup (frozen projection + its label) |
 | `model.json` | NBA: the live projection's inputs, for projecting any two teams in the browser: `{sport: "nba", projection, asof, hca_eff, rest_cap, coef: {margin: [b_eff, b_b2b, b_rest], total: [c_0, c_eff, c_b2b, c_playoffs]} \| null, rule: {spread, total, maxSpread, maxGap: {spread, total}}}` (`coef` = `edge.PARAMS`; `rule` = the shadow book's model-rule gaps `shadow.EDGE_GAP`, `MAX_ABS_SPREAD` and `MAX_RAW_EDGE`, for Matchup's paper-rule panel, which falls back to the NCAAB desk's 3 / 4 / 20 without it; `coef` null when `PROJECTION` isn't `"edge"`, and the tab then shows the efficiency model). `web/js/stats.js` `edgeProject()` reads `sport` to pick the formula (the NCAAB desk's model.json carries team factors instead) and must match `edge.project` to 0.01 points (`python -m quant.site.parity`). | Matchup |
 | `picks.json` | ledger rows + `selection`, `clv` | Today, Performance, Pick history (`rule` labels a rule pick and links to it in Paper trades; its `ev` and `raw_edge` show as "model view") |
 | `teams.json` | copy of `ratings.json` | Matchup, Teams, Rubric |
@@ -243,7 +250,7 @@ documented in its CONTRACTS.md); the NBA desk has no scan yet, so the file is
 | `outliers.json` | copy of `quant/research/outliers.json` (above); `{updated: null, noise: [], rows: []}` when missing or unreadable | Research (Positive outliers board) |
 
 Live scores are not part of this contract. While games are on, the page reads ESPN's public
-scoreboard in the visitor's browser (`web/js/score.js`) for display only; `games.json` results
+scoreboard in the visitor's browser (`web/js/score.js`) for display only; `games_table.json` results
 stay the only source for grading and records, and the page works without the feed.
 
 ## SQL warehouse (`warehouse/quant.db`, published as `site/data/quant.db`)

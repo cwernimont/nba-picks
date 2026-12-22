@@ -17,7 +17,7 @@ prices 2016-2023, nothing 2024-2025, DraftKings open and close with prices from 
 | ATS skid → back the dog | Public and books overweight recent covers | spread | shadow book: `ats-skid-dog` |
 | Playoff unders | Playoff defence tightens and pace drops; lines lean on regular-season scoring | total | shadow book: `playoff-under`; the model carries a playoff term |
 | Lopsided opener juice | DraftKings shades the side it expects the public to take | spread | shadow book: `lopsided-open-juice` (2026 only) |
-| Injuries and rest days (star sits) | The line moves on news we don't have; ESPN's summary lists who played, after the fact | spread | needs a pre-game availability source (Data hand-off) |
+| Injuries and rest days (star sits) | The line moves on news we don't have; ESPN's summary lists who played, after the fact | spread | logged from 2026-12-22: `findings/2026-12-22-absences.md`; the forward test is at the end of this file |
 | 3-in-4 nights, long road trips, time zones | Fatigue and travel compound beyond a single back-to-back | spread, total | dead: `findings/2026-12-22-spots.md` |
 | Tanking and resting in April | Teams with nothing to play for rest starters; ratings average over the season | spread | dead at the close: `findings/2026-12-22-spots.md` |
 | Early season prior weight | Last season's ratings carry over too much or too little; roster turnover is heavy | both | ratings grid (2026-12-20-ratings-baseline.md) |
@@ -114,3 +114,61 @@ part-way lines are snapped to those.
 
 **Done 2026-12-22** (`findings/2026-12-22-clv-value.md`): totals pass the fairness test, spreads fail. No NBA rule pays for the cut;
 the last candidate, `edge-total-open`, is worth -2.8% a bet and is back on watch.
+
+### Bet the predicted move. Pre-registered 2026-12-22 before any run (`lab/studies/predicted_move.py`)
+
+The opener rules bet a fixed gap, whatever the price, and most of their moves don't pay for the cut. The clv-value study
+gave a measure about 70 times steadier than results. So predict each game's move from what is known when the opener
+posts, turn it into expected profit at the real price, and bet only when that is positive.
+
+- **Prediction:** ridge regression (penalty 50, standardized inputs) of the open-to-close move, signed toward home or over. Inputs, all
+  from the evening before: the efficiency model's gap to the opener, what the edge model adds to it (schedule terms, and 3-point luck on offense and defense as two inputs),
+  both again from January on, DraftKings' opening price lean, the line itself, and a constant. One model per market.
+- **Walk-forward:** refit every day on earlier days only (2026, then 2027), starting after 400 games. No game grades a fit it was in.
+- **Bet:** the side whose predicted worth is above zero: our number and price valued at the predicted close at -110, inside the
+  desk's guardrails. **Main test: cut 0.** Cuts of 1%, 2% and 3% are shown, not chosen from.
+- **Pays:** the expected-ROI range (95%, whole days) is above zero in 2026 and in 2027. A market whose close failed the fairness
+  test is reported the same way but is a rough guide.
+- **Beats what we have** if it also makes more expected units a week than today's opener rules for that market together (one bet a game).
+- 2027 is not clean: the line-movement and luck studies have looked at both seasons. So whatever passes joins the paper book on **watch** and
+  only forward bets can raise it. If nothing passes, nothing changes.
+- Expected: totals pay on few bets if at all; spreads probably not. The last study found no fixed rule that pays.
+
+**Done 2026-12-22** (`findings/2026-12-22-predicted-move.md`): dead. The model finds a bet worth the cut in 4% of spreads and 7% of
+totals, and neither set pays. NBA openers move on something our numbers don't hold.
+
+### Who is out: does it explain the NBA line move? Pre-registered 2026-12-22 before any run (`lab/studies/absences.py`)
+
+Our ratings are built from team box scores and don't know who plays. DraftKings does. ESPN's finished box scores name everyone who
+sat, for every 2026 and 2027 game, so the size of the question can be measured before we collect injury news.
+
+- **A player's value:** his minutes a game times (Game Score per minute minus 0.25, roughly a replacement player), not below zero, from
+  this season's earlier games. Rotation players only: 3+ games, 15+ minutes a game, last seen with this team.
+- **A team's shortage in a game:** the summed value of its rotation players who did not play. **News** = that shortage minus the
+  team's average shortage in the games its ratings are built from, since the ratings already carry the usual absences.
+- **Two versions.** *Seen*: who sat in the team's last game before the opener posted, which anyone knows. *Oracle*: who sits in this game,
+  known only afterwards. The oracle is the most a perfect injury feed could give. No bet is ever graded on it.
+- **Tests:**
+  1. Oracle: share of the open-to-close move it explains on top of the predicted-move inputs, both markets. **5 points or more of R-squared in
+     either market means an injury feed is worth collecting.**
+  2. Is it priced by the close? Result minus close on oracle news. Expected: yes, no slope.
+  3. Seen: added to the predicted-move model, same walk-forward, same main cut (0) and the same "pays in both seasons" test.
+  4. The two totals rules on games with little seen news (both teams under 3 points) against the rest.
+- Expected: the oracle explains a lot of spread moves and some of the totals; most of what was seen in the last game is already in
+  the opener, so 3 fails.
+- What passes 3 joins the paper book on **watch**. Nothing else changes a rule.
+
+**Done 2026-12-22** (`findings/2026-12-22-absences.md`): the oracle adds 28.8 points on spreads and 7.2 on totals, so injury news is
+now logged. What was seen in the last game adds nothing.
+
+### Can we bet injury news before DraftKings moves? Pre-registered 2026-12-22, before the log has a row
+
+Data: `data/injuries/2027.csv` against our own quote history (a quote every 10 to 15 minutes). Look once, on or after 2027-02-01, or at 150 events if later.
+
+- **Event:** a player worth 5+ Game Score points above replacement goes to Out, or comes off it, after his team's game has a DraftKings line and
+  before tip. Several players of one team in one step are one event.
+- **Bet, on paper:** in the step that first shows the change, the side the news helps, at the quote on the board in that same step.
+- **Pays** if its expected ROI (`markets.value_at_close`, whole days resampled) is above zero with its whole 95% range. NBA spreads failed the
+  fairness test, so the real ROI must be positive too.
+- Also reported: the share of the move already done at that quote, by minutes since ESPN's own `reported_at`.
+- Expected: most of the move is gone by then. If it is, a faster feed is the only way in, and this one is dead.
