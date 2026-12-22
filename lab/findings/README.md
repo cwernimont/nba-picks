@@ -22,3 +22,4 @@ desk they are hypotheses until NBA games prove them.
 - [2026-12-20 Shadow book](2026-12-20-shadow-book.md): keep watching; edge-total-open is a candidate (54.1%, CLV +0.56, walk-forward); every model rule loses its edge after the open; both-b2b-under dead, its mirror on watch.
 - [2026-12-22 Opener rules with evening-before information](2026-12-22-honest-opener.md): no proven NBA edge; edge-total-open 53.8% (279), +2.6%; spread and home-dog rules retired. None of 25 openers was still there at 10:07 AM; opener bets now post when the quote appears.
 - [2026-12-22 3-point luck and four factors](2026-12-22-luck-totals.md): dead for margins; luck-adjusted totals at the opener 55.4% (316), +5.7%, CLV +0.62 [+0.31, +0.94]: on watch as edge-luck-total-open.
+- [2026-12-22 History as a gate](2026-12-22-history-gate.md): implemented; a rule that lost over 3+ replay seasons is blocked (ats-skid-dog, -5.7% on 430), one with a shorter history needs 120 CLV and 400 ROI bets.
