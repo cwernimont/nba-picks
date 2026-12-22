@@ -343,7 +343,8 @@ RULES = [
     # the edge projection at our first line ("open" posts only while it is still DraftKings' opener)
     Rule("edge-spread-open", "Edge model's spread side at the opener, gap 3+", "spread", "open", _edge("spread", EDGE_GAP["spread"]),
          RESEARCH, "2019-2023", evidence="walk-forward", open_only=True, status="retired"),
-    # candidate: walk-forward on 2026-27 DraftKings openers with evening information, 53.8% (n=279), +2.6%, CLV +0.47 [+0.13, +0.80]
+    # candidate: walk-forward on 2026-27 DraftKings openers with evening information, 53.8% (n=279), +2.6%, CLV +0.47 [+0.13, +0.80].
+    # That move is worth -2.8% [-4.1%, -1.3%] after the cut (lab/findings/2026-12-22-clv-value.md)
     Rule("edge-total-open", "Edge model's total side at the opener, gap 5+", "total", "open", _edge("total", EDGE_GAP["total"]),
          RESEARCH, "2019-2023", status="candidate", evidence="walk-forward", open_only=True),
     # walk-forward, evening information, 2026-27 openers: 55.4% (n=316), +5.7% +-10.6%, CLV +0.62 [+0.31, +0.94]
@@ -425,6 +426,13 @@ class Paper:
         if self.market == "spread" or self.side == "under":
             return self.line - self.close_line
         return self.close_line - self.line
+
+    @property
+    def worth(self) -> float | None:
+        """Expected profit per unit if the close was fair (markets.value_at_close)."""
+        if self.close_line is None:
+            return None
+        return markets.value_at_close(self.market, self.side, self.line, self.price, self.close_line, self.close_price)
 
     @property
     def matchup(self) -> str:
@@ -673,8 +681,8 @@ def post_openers(snap: dict) -> int:
 # --- the report ------------------------------------------------------------------------
 
 def stats(bets: list[dict]) -> dict:
-    """n/w/l/p, units and ROI at the real prices, CLV mean and 95% interval. Each bet:
-    {result: W|L|P, profit, clv}."""
+    """n/w/l/p, units and ROI at the real prices, then CLV and what it was worth (`Paper.worth`), each
+    a mean and 95% interval. Each bet: {result: W|L|P, profit, clv, worth}."""
     g = [b for b in bets if b["result"] in ("W", "L", "P")]
     w = sum(b["result"] == "W" for b in g)
     l = sum(b["result"] == "L" for b in g)
@@ -683,11 +691,16 @@ def stats(bets: list[dict]) -> dict:
     c = [b["clv"] for b in g if b.get("clv") is not None]
     m = st.mean(c) if c else None
     half = 1.96 * st.stdev(c) / math.sqrt(len(c)) if len(c) > 1 else None
+    v = [b["worth"] for b in g if b.get("worth") is not None]
+    vm = st.mean(v) if v else None
+    vh = 1.96 * st.stdev(v) / math.sqrt(len(v)) if len(v) > 1 else None
     r = lambda x, k=3: None if x is None else round(x, k)
     return {"n": len(g), "w": w, "l": l, "p": len(g) - w - l, "units": r(units, 2),
             "roi": r(units / risked) if risked else None, "win": r(w / (w + l)) if w + l else None,
             "clv_n": len(c), "clv_mean": r(m, 2), "clv_lo": r(m - half, 2) if half is not None else None,
-            "clv_hi": r(m + half, 2) if half is not None else None}
+            "clv_hi": r(m + half, 2) if half is not None else None,
+            "worth": r(vm, 4), "worth_lo": r(vm - vh, 4) if vh is not None else None,
+            "worth_hi": r(vm + vh, 4) if vh is not None else None}
 
 
 def history(replay: dict | None) -> str:
@@ -788,7 +801,7 @@ def readiness(rules: list[dict], book: list[Paper], today: date) -> dict:
         out.append({"id": r["id"], "market": r["market"], "entry": r["entry"], "status": r["status"],
                     "listed": r["id"] in C.LIVE_RULES, "posted": len(ps), "pending": pending, "first_posted": first,
                     "per_week": round(rate, 1), "rate_from": source, "n": s["n"], "units": s["units"], "roi": s["roi"], "win": s["win"],
-                    "clv_n": s["clv_n"], "clv_mean": s["clv_mean"], "clv_lo": s["clv_lo"], "clv_hi": s["clv_hi"],
+                    "clv_n": s["clv_n"], "clv_mean": s["clv_mean"], "clv_lo": s["clv_lo"], "clv_hi": s["clv_hi"], "worth": s["worth"], "worth_lo": s["worth_lo"], "worth_hi": s["worth_hi"],
                     "bar": r["bar"], "need": need, "eta": {**etas, "ready": ready},
                     "after_season": ready is None or ready > end.isoformat()})
     return {"asof": today.isoformat(), "picks_paused": C.PICKS_PAUSED, "live_rules": list(C.LIVE_RULES),
@@ -802,7 +815,7 @@ def report() -> dict:
     replay = json.loads(C.SHADOW_REPLAY.read_text()) if C.SHADOW_REPLAY.exists() else {}
     by_rule, late = defaultdict(list), defaultdict(list)
     for p in book:
-        (late if p.late else by_rule)[p.rule].append({"result": p.result, "profit": p.profit, "clv": p.clv, "vetoed": p.vetoed})
+        (late if p.late else by_rule)[p.rule].append({"result": p.result, "profit": p.profit, "clv": p.clv, "worth": p.worth, "vetoed": p.vetoed})
     rules = []
     for r in RULES:
         live = stats(by_rule[r.id])
@@ -829,7 +842,7 @@ def report() -> dict:
     except Exception as e:  # noqa: BLE001 - a preview must not take the record down with it
         print(f"::warning::expected paper bets failed: {e}", flush=True)
         ahead = []
-    return {"updated": updated, "veto_move": C.SHADOW_VETO_MOVE, "promote": C.SHADOW_PROMOTE,
+    return {"updated": updated, "veto_move": C.SHADOW_VETO_MOVE, "worth_fair": list(C.WORTH_FAIR), "promote": C.SHADOW_PROMOTE,
             "promote_short": C.SHADOW_PROMOTE_SHORT, "history_seasons": C.SHADOW_HISTORY_SEASONS,
             "replay_made": replay.get("made"), "rules": rules, "readiness": readiness(rules, book, today),
             "expected": ahead, "picks": picks}
