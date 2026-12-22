@@ -96,6 +96,7 @@ def bets(rows, params, late, rules, variant, model="edge", luck=None):
                 res = markets.grade(rule.market, side, n, (r["total"] + r["margin"]) / 2, (r["total"] - r["margin"]) / 2)
                 cl = shadow.side_line(close, rule.market, side)
                 out[rule.id].append({"season": season, "date": r["date"], "month": int(r["date"][5:7]), "result": res, "side": side,
+                                     "rule": rule.id, "market": rule.market, "line": n, "price": price, "game_id": r["game_id"], "m": m, "t": t,
                                      "move": 0.0, "vetoed": False,
                                      "eve_game": bool({r["home"], r["away"]} & tonight),
                                      "profit": {"W": markets.payout(price), "L": -1.0}.get(res, 0.0),

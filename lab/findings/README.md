@@ -24,3 +24,4 @@ desk they are hypotheses until NBA games prove them.
 - [2026-12-22 3-point luck and four factors](2026-12-22-luck-totals.md): dead for margins; luck-adjusted totals at the opener 55.4% (316), +5.7%, CLV +0.62 [+0.31, +0.94]: on watch as edge-luck-total-open.
 - [2026-12-22 History as a gate](2026-12-22-history-gate.md): implemented; a rule that lost over 3+ replay seasons, or since it was found, is blocked (ats-skid-dog, playoff-under), one with a shorter history needs 120 CLV and 400 ROI bets.
 - [2026-12-22 Schedule, late-season and series spots](2026-12-22-spots.md): dead; 19 pre-registered rules at the close, none passes (best q 0.73). Fatigue and travel are priced, the playoff zig-zag loses. Free-throw weight dead. Closing-line rules now need a profit of one standard error.
+- [2026-12-22 Does the model agreeing matter?](2026-12-22-agreement.md): no; NBA model-free bets did no better with the model on their side. The ledger now records the model's view.
