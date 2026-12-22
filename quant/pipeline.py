@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 from quant import config as C
 from quant import model
 from quant.betting import ledger, picker, shadow
-from quant.data import espn, gamelog, ratings as rt, snapshots as slate, teams, warehouse
+from quant.data import espn, gamelog, injuries, ratings as rt, snapshots as slate, teams, warehouse
 from quant.site import export
 
 
@@ -128,6 +128,7 @@ def run(today: date) -> None:
     ahead = attempt("lines for the days ahead", lambda: record_ahead(
         today, cross, rt.ratings_from_profiles(profiles) if profiles else None)) or {}
 
+    note_injuries(today, cross)
     if profiles:
         book += attempt("openers", post_openers, today, book) or []
 
@@ -209,11 +210,19 @@ def post_openers(today: date, book: list) -> list:
     return picks
 
 
+def note_injuries(today: date, cross: dict[str, str]) -> None:
+    """Log what changed on ESPN's injury list, after the quotes so it can't delay them (research only)."""
+    n = attempt("injury list", injuries.record, today, set(cross.values()))
+    if n:
+        log(f"injuries: {n} changes")
+
+
 def lines_only(today: date, days: int) -> None:
     """`quant lines`: record quotes for today and the next `days` days, and bet the openers among
     them (post_openers). No ratings, grading, warehouse or site."""
     cross = teams.load(C.TEAMS)
     record_ahead(today, cross, saved_ratings(), days, first=0)
+    note_injuries(today, cross)
     book = ledger.load(C.LEDGER)
     new = attempt("openers", post_openers, today, book)
     if new:
