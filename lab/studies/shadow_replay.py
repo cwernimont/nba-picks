@@ -4,7 +4,8 @@ Each game is seen as the live book sees it (`quant.betting.shadow.view`): the en
 book's open, the model's margin and total, and both teams' context built only from games
 before game day (`shadow.Teams`, the same object the live book uses). Entries:
 
-  open     DraftKings' opener (2026-2027 only: older seasons have no opener in ESPN's feed)
+  open     DraftKings' opener, with only what was known the evening before
+           (lab/studies/honest_opener.py; 2026-2027 only: ESPN's feed has no older openers)
   first    a modelled first look half-way from the open to the close (2026-2027)
   pregame / close   the close (consensus 2019-2023, DraftKings 2026-2027; ESPN has no NBA lines
            for 2024-2025)
@@ -77,7 +78,9 @@ def bets(rows_by_season: dict[int, list[dict]], params_by_season: dict, model: s
             opened, close = _state(r, "open"), _state(r, "close")
             h, a = T.context(r["home"]), T.context(r["away"])
             for rule in shadow.RULES:
-                entry = {"open": "open", "first": "first"}.get(rule.entry, "close")
+                if rule.entry == "open":  # lab.studies.honest_opener bets these
+                    continue
+                entry = {"first": "first"}.get(rule.entry, "close")
                 if entry != "close" and season < 2026:
                     continue
                 state = _state(r, entry)
@@ -147,9 +150,15 @@ def main(argv=None) -> None:
         by_season[r["season"]].append(r)
     params = {s: fit([r for r in rows if r["season"] < s]) for s in SEASONS if s > 2019}
     edge_bets, eff_bets = bets(by_season, params, "edge"), bets(by_season, params, "eff")
+    from lab.studies import honest_opener as HO, luck_factors  # both build on this module
+    opens, late, luck = [r for r in shadow.RULES if r.entry == "open"], {}, luck_factors.evening_totals()
+    for s in HO.DK:
+        late.update(HO.evening_proj(s))
+    edge_bets.update(HO.bets(rows, params, late, opens, "evening", luck=luck))
+    eff_bets.update(HO.bets(rows, params, late, opens, "evening", model="eff"))
     model_rules = {"edge-spread-open", "edge-total-open", "edge-spread-first", "edge-total-first"}
     doc = {"made": date.today().isoformat(), "made_by": "python -m lab.studies.shadow_replay --publish",
-           "note": "Consensus closes 2019-2023 (no prices: -110), DraftKings opens/closes 2026-2027; no NBA lines in ESPN's feed for 2024-2025.",
+           "note": "Open entries use only what was known the evening before. Consensus closes 2019-2023 (no prices: -110), DraftKings opens/closes 2026-2027; no NBA lines in ESPN's feed for 2024-2025.",
            "projection": "edge", "rules": {}}
     for rule in shadow.RULES:
         R = replay(edge_bets[rule.id], rule)
