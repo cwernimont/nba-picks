@@ -1694,9 +1694,12 @@
      "team": "New Orleans Pelicans"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 102,
+    "home_score": 90
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-22T01:00Z"
   },
   "401910166": {
@@ -1945,9 +1948,12 @@
      "team": "San Antonio Spurs"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 103,
+    "home_score": 118
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-22T01:00Z"
   },
   "401910167": {
@@ -2505,16 +2511,25 @@
       "over_price": -107,
       "total": 229.5,
       "under_price": -113
+     },
+     {
+      "at": "2026-12-22T03:27:00Z",
+      "away_price": -108,
+      "home_price": -112,
+      "home_spread": 10.5,
+      "over_price": -112,
+      "total": 229.5,
+      "under_price": -108
      }
     ],
     "latest": {
-     "at": "2026-12-22T02:57:00Z",
+     "at": "2026-12-22T03:27:00Z",
      "away_price": -108,
      "home_price": -112,
      "home_spread": 10.5,
-     "over_price": -107,
+     "over_price": -112,
      "total": 229.5,
-     "under_price": -113
+     "under_price": -108
     },
     "open": {
      "home_spread": 8.5,
