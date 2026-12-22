@@ -106,7 +106,7 @@ starts its successor, because GitHub drops most scheduled runs. Each job:
 - runs `quant lines` every 15 minutes in between (every 10, 6 PM to midnight);
 - pushes to `store` after each step.
 
-`.github/workflows/deploy.yml` publishes the site after each full run and on every merge to main.
+`.github/workflows/deploy.yml` publishes the site after each full run, each new bet and every merge to main.
 Backup crons restart a stopped desk; out of season it makes one pass a day.
 
 ## Data you can trust (NBA)
