@@ -190,3 +190,10 @@ posted after 5:00 PM ET the evening before, so the 5 PM report is news a bettor 
   3. The same with the 11:30 PM report, shown only: by then most openers are up and may have moved.
 - What passes 2 joins the paper book on **watch**, which would need the live report wired in. Nothing else changes a rule.
 - Expected: most of the move comes from game-day news. The opener already holds most of what was public at 5 PM, so 2 fails.
+
+**Done 2026-12-22** (`findings/2026-12-22-news-timing.md`): 2 fails in both markets. News public by 5 PM the evening before adds 2.4 points of the
+spread's 29.0; by 5 PM on game day, 15.7. The rest comes out after that.
+
+**Amendment to "Can we bet injury news before DraftKings moves?", 2026-12-22, before any of its data was looked at.** An event's time is the first official
+report (every 15 minutes, archived) that lists the player as Out or Doubtful, or takes him off. ESPN's list is the backup where no report shows it. The bet
+is at our first quote after that time. Everything else stands: look once, on or after 2027-02-01, or at 150 events if later.
