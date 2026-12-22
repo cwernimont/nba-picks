@@ -245,9 +245,12 @@
      "team": "Charlotte Hornets"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 96,
+    "home_score": 107
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-22T00:00Z"
   },
   "401910160": {
@@ -442,9 +445,12 @@
      "team": "Cleveland Cavaliers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 100,
+    "home_score": 107
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-22T00:00Z"
   },
   "401910161": {
@@ -729,9 +735,12 @@
      "team": "Orlando Magic"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 103,
+    "home_score": 136
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-22T00:00Z"
   },
   "401910162": {
@@ -1197,7 +1206,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-22T00:30Z"
   },
   "401910164": {
