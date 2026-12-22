@@ -128,9 +128,9 @@ def run(today: date) -> None:
     ahead = attempt("lines for the days ahead", lambda: record_ahead(
         today, cross, rt.ratings_from_profiles(profiles) if profiles else None)) or {}
 
-    note_injuries(today, cross)
     if profiles:
         book += attempt("openers", post_openers, today, book) or []
+    note_injuries(today, cross)
 
     pending_dates = {p.date for p in book if p.result == "pending"}
     snaps = {d: slate.load(date.fromisoformat(d)) for d in pending_dates}
@@ -211,7 +211,7 @@ def post_openers(today: date, book: list) -> list:
 
 
 def note_injuries(today: date, cross: dict[str, str]) -> None:
-    """Log what changed on ESPN's injury list, after the quotes so it can't delay them (research only)."""
+    """Log what changed on ESPN's injury list, after the opener bets so it can't delay them (research only)."""
     n = attempt("injury list", injuries.record, today, set(cross.values()))
     if n:
         log(f"injuries: {n} changes")
@@ -222,11 +222,11 @@ def lines_only(today: date, days: int) -> None:
     them (post_openers). No ratings, grading, warehouse or site."""
     cross = teams.load(C.TEAMS)
     record_ahead(today, cross, saved_ratings(), days, first=0)
-    note_injuries(today, cross)
     book = ledger.load(C.LEDGER)
     new = attempt("openers", post_openers, today, book)
     if new:
         ledger.save(book + new, C.LEDGER)
+    note_injuries(today, cross)
 
 
 def collect_history(first: int, last: int) -> None:
