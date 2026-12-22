@@ -172,3 +172,21 @@ Data: `data/injuries/2027.csv` against our own quote history (a quote every 10 t
   fairness test, so the real ROI must be positive too.
 - Also reported: the share of the move already done at that quote, by minutes since ESPN's own `reported_at`.
 - Expected: most of the move is gone by then. If it is, a faster feed is the only way in, and this one is dead.
+
+### Was the news public before the opener? Pre-registered 2026-12-22 before any run (`lab/studies/news_timing.py`, #13)
+
+The NBA's official injury reports are archived with their time, back to the start of 2025-26. Every opener we caught since the hourly desk began
+posted after 5:00 PM ET the evening before, so the 5 PM report is news a bettor had before betting. (Files before 2026 are stamped 5:30.)
+
+- **Reports used:** the evening before at 5 PM and 11:30 PM, and game day at 1 PM and 5 PM ET. A player is *out* when listed Out or Doubtful;
+  Questionable is kept apart.
+- **News at a report** = value (as in the absences study) of the team's rotation players listed out, minus its usual shortage. Values and the usual
+  shortage use games before the evening the opener posts. A team that hasn't reported yet (back-to-backs) counts as no news.
+- **Tests:**
+  1. Share of the open-to-close move explained on top of the predicted-move inputs, by report. This splits the oracle's 28.8 points (spreads) and
+     7.2 (totals) by when the news was public.
+  2. **The bet, main test:** 5 PM out-news and questionable-value added to the predicted-move model, same walk-forward, cut 0. It pays if the expected-ROI
+     range is above zero in 2026 and in 2027. NBA spreads failed the fairness test, so on spreads the real ROI must be positive too.
+  3. The same with the 11:30 PM report, shown only: by then most openers are up and may have moved.
+- What passes 2 joins the paper book on **watch**, which would need the live report wired in. Nothing else changes a rule.
+- Expected: most of the move comes from game-day news. The opener already holds most of what was public at 5 PM, so 2 fails.
