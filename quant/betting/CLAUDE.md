@@ -22,7 +22,8 @@ staking: `KELLY_FRACTION`, `MIN/MAX_UNITS`, `BANKROLL_UNITS`, `VOID_AFTER_DAYS`)
 - Picks are paused from day one. The shadow book (`shadow.py`) paper-trades every lead at DraftKings'
   price; `edge-total-open` is the one candidate and `edge-luck-total-open` the best lead. No NBA rule has a
   proven edge yet (lab/findings/2026-12-22-honest-opener.md, 2026-12-22-luck-totals.md).
-  Real money only through QUANT.md's road: SHADOW_PROMOTE on forward bets, then an owner PR.
+  Real money only through QUANT.md's road: the forward bar (`promotion`, doubled for a short history,
+  closed to a rule whose history lost), then an owner PR.
 - Replay evidence is thin by necessity: NBA openers and prices exist only from late 2025. Rules
   found on all seasons are `forward-only`.
 - Every model rule's edge is at the opener and gone by a later look. NBA openers post about 8 PM to
