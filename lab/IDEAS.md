@@ -18,11 +18,11 @@ prices 2016-2023, nothing 2024-2025, DraftKings open and close with prices from 
 | Playoff unders | Playoff defence tightens and pace drops; lines lean on regular-season scoring | total | shadow book: `playoff-under`; the model carries a playoff term |
 | Lopsided opener juice | DraftKings shades the side it expects the public to take | spread | shadow book: `lopsided-open-juice` (2026 only) |
 | Injuries and rest days (star sits) | The line moves on news we don't have; ESPN's summary lists who played, after the fact | spread | needs a pre-game availability source (Data hand-off) |
-| 3-in-4 nights, long road trips, time zones | Fatigue and travel compound beyond a single back-to-back | spread, total | needs travel features in `lab/backtest.py` |
-| Tanking and resting in April | Teams with nothing to play for rest starters; ratings average over the season | spread | needs standings context |
+| 3-in-4 nights, long road trips, time zones | Fatigue and travel compound beyond a single back-to-back | spread, total | dead: `findings/2026-12-22-spots.md` |
+| Tanking and resting in April | Teams with nothing to play for rest starters; ratings average over the season | spread | dead at the close: `findings/2026-12-22-spots.md` |
 | Early season prior weight | Last season's ratings carry over too much or too little; roster turnover is heavy | both | ratings grid (2026-12-20-ratings-baseline.md) |
 | NBA Cup and neutral-site games | Rare, odd venues; home court is zero | spread | too few games |
-| Series dynamics (game 1 vs later games, zig-zag) | The market overreacts to the last playoff result | spread | needs 2026+ playoff lines; consensus closes 2016-2023 for a first look |
+| Series dynamics (game 1 vs later games, zig-zag) | The market overreacts to the last playoff result | spread | dead: `findings/2026-12-22-spots.md`; the reverse (back a 15+ point winner) is a 2027 playoff hypothesis |
 
 ### Schedule, late season and series spots, pre-registered 2026-12-22 before any run (`lab/studies/spots.py`)
 
@@ -58,3 +58,5 @@ bubble and (for travel) neutral sites are dropped; Toronto plays from Tampa in 2
 
 Expected share of free throws that end a possession: 0.44 is the NBA convention, 0.475 the college one. A
 better weight would show as lower projection error on 2019-2023, checked once on 2024-2027.
+
+Results for both sections: `findings/2026-12-22-spots.md`. All dead.
