@@ -1,6 +1,8 @@
 """Write the model's view into a day's snapshot (the hand-off to the Betting desk)."""
+from datetime import date
+
 from quant import config as C
-from quant.data import gamelog
+from quant.data import gamelog, snapshots as slate
 from quant.data.ratings import League, Rating
 from quant.model import edge
 from quant.model.core import Projection, calibrate, project, scaled
@@ -15,14 +17,18 @@ def _season_rows(snap: dict) -> list[dict]:
     return gamelog.load(snap["season"])
 
 
-def annotate(snap: dict) -> None:
+def annotate(snap: dict, fallback: dict | None = None) -> None:
     """Add `proj` to any game that lacks one (projections are frozen once made).
 
     `proj.rest` records each team's days of rest that morning (0 = second night of a
     back-to-back, null = no game yet this season), from the season game log."""
     lg = League(**snap["league"])
     todo = [rec for rec in snap["games"].values() if not rec.get("proj")]
-    last = edge.last_played(_season_rows(snap), snap["date"]) if todo else {}
+    rows = _season_rows(snap) if todo else []
+    last = edge.last_played(rows, snap["date"])
+    for team, day in slate.scheduled(date.fromisoformat(snap["date"])).items():
+        last[team] = max(day, last.get(team, ""))  # the evening before, tonight's games aren't in the log
+    luck = edge.shooting(rows, snap["date"]) if todo and C.PROJECTION == "edge" else None
     for rec in todo:
         h, a = Rating(**rec["ratings"]["home"]), Rating(**rec["ratings"]["away"])
         hr, ar = edge.rest_from(last, h.team, snap["date"]), edge.rest_from(last, a.team, snap["date"])
@@ -33,8 +39,13 @@ def annotate(snap: dict) -> None:
             p = Projection((total + margin) / 2, (total - margin) / 2, p.poss)
         rec["proj"] = {"home_pts": round(p.home_pts, 2), "away_pts": round(p.away_pts, 2),
                        "poss": round(p.poss, 2), "margin": round(p.margin, 2), "total": round(p.total, 2),
-                       "rest": {"home": hr, "away": ar}}
+                       "rest": {"home": hr, "away": ar},
+                       "luck_total": round(edge.luck_total(h, a, lg, rec["neutral"], hr, ar, playoffs, luck), 2) if luck else None}
     snap["calibration"] = slate_calibration(snap)
+    if fallback:  # openers trickle in: until a market has a slate's worth, use the last slate's scale
+        for n, keys in (("n_spread", ("spread_scale", "eff_spread_scale")), ("n_total", ("total_scale", "eff_total_scale"))):
+            if snap["calibration"][n] < C.CALIBRATE_MIN_GAMES:
+                snap["calibration"].update({k: fallback[k] for k in keys if k in fallback})
 
 
 def slate_calibration(snap: dict) -> dict:

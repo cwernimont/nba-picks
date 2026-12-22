@@ -16,16 +16,25 @@ Coefficients were fit on 2019-2023 results only (never on lines); 2024-2027 grad
 """
 from datetime import date
 
-from quant.data.ratings import League, Rating
+from quant import config as C
+from quant.data.ratings import League, Rating, possessions
 from quant.model.core import project as efficiency
 
 REST_CAP = 3
+SHRINK_GAMES, ADJUST_SWEEPS = 5.0, 8  # 3P% shrinkage toward the league, opponent-adjustment passes
 # Fit by `python -m lab.studies.model_edge fit` on 2019-2023, 6,247 games (lab/findings/2026-12-20-model-edge.md):
 # a back-to-back is worth ~2.2 points of margin, each extra day of rest ~0.1; playoff totals run ~7 lower.
 PARAMS = {
     "margin": (0.8741, 2.1907, 0.1275),             # efficiency margin; away b2b - home b2b; capped rest gap
     "total": (40.7495, 0.8303, -0.2034, -7.2509),   # 1; efficiency total; b2b teams; playoffs
 }
+
+
+# The same total with 3-point luck as its own terms, fit on the same games by
+# `python -m lab.studies.luck_factors`: about 80% of the points a team's (and its opponents') 3P%
+# has added above the league's is taken back out. Shadow rule edge-luck-total-open only
+# (lab/findings/2026-12-22-luck-totals.md).
+LUCK_TOTAL = (12.3012, 0.9588, -0.1647, -7.0238, -0.7636, -0.8496)  # PARAMS["total"]'s four; own 3P luck; opponents' 3P luck
 
 
 def rest_days(rows: list[dict], team: str, day: str) -> int | None:
@@ -57,6 +66,50 @@ def features(margin: float, total: float, h_rest: int | None, a_rest: int | None
     ar = REST_CAP if a_rest is None else min(a_rest, REST_CAP)
     hb, ab = float(h_rest == 0), float(a_rest == 0)
     return [margin, ab - hb, float(hr - ar)], [1.0, total, hb + ab, float(playoffs)]
+
+
+def shooting(rows: list[dict], asof: str) -> dict[str, dict] | None:
+    """{team: {"g", "o", "d", "tpa_o", "tpa_d"}}: 3P% above the league's, made and allowed (shrunk
+    SHRINK_GAMES games, opponent-adjusted), and 3PA per possession, from box-score games before
+    `asof`. None until every team has a game."""
+    n = {}
+    for r in rows:
+        if r["date"] >= asof or r.get("h_fga") is None:
+            continue
+        poss = (possessions(r, "h") + possessions(r, "a")) / 2
+        for me, them, s, o in ((r["home"], r["away"], "h", "a"), (r["away"], r["home"], "a", "h")):
+            t = n.setdefault(me, {"m": 0.0, "a": 0.0, "dm": 0.0, "da": 0.0, "poss": 0.0, "opps": []})
+            t["m"] += r[f"{s}_tpm"]
+            t["a"] += r[f"{s}_tpa"]
+            t["dm"] += r[f"{o}_tpm"]
+            t["da"] += r[f"{o}_tpa"]
+            t["poss"] += poss
+            t["opps"].append(them)
+    if len(n) < 30:
+        return None
+    lg = sum(t["m"] for t in n.values()) / sum(t["a"] for t in n.values())
+    shrunk = lambda made, att, g: (made + SHRINK_GAMES * lg * att / g) / (att + SHRINK_GAMES * att / g) - lg  # noqa: E731
+    so = {k: shrunk(t["m"], t["a"], len(t["opps"])) for k, t in n.items()}
+    sd = {k: shrunk(t["dm"], t["da"], len(t["opps"])) for k, t in n.items()}
+    o, d = dict(so), dict(sd)
+    for _ in range(ADJUST_SWEEPS):
+        o, d = ({k: so[k] - sum(d[x] for x in t["opps"]) / len(t["opps"]) for k, t in n.items()},
+                {k: sd[k] - sum(o[x] for x in t["opps"]) / len(t["opps"]) for k, t in n.items()})
+    return {k: {"g": len(t["opps"]), "o": o[k], "d": d[k], "tpa_o": t["a"] / t["poss"], "tpa_d": t["da"] / t["poss"]}
+            for k, t in n.items()}
+
+
+def luck_total(home: Rating, away: Rating, lg: League, neutral: bool, h_rest: int | None, a_rest: int | None,
+               playoffs: bool, shoot: dict[str, dict]) -> float:
+    """The edge total with both teams' 3-point luck taken out (`shoot` = `shooting`)."""
+    p = efficiency(home, away, lg, neutral)
+    own = allowed = 0.0
+    for t in (shoot[home.team], shoot[away.team]):
+        w = 3 * p.poss * t["g"] / (t["g"] + C.PRIOR_GAMES)  # points per point of 3P%, by the season's share of the rating
+        own += w * t["o"] * t["tpa_o"]
+        allowed += w * t["d"] * t["tpa_d"]
+    x = features(p.margin, p.total, h_rest, a_rest, playoffs)[1] + [own, allowed]
+    return sum(b * v for b, v in zip(LUCK_TOTAL, x))
 
 
 def project(home: Rating, away: Rating, lg: League, neutral: bool, h_rest: int | None,

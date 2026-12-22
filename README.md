@@ -28,7 +28,7 @@ in `LIVE_RULES` and lifts `PICKS_PAUSED` ([the road to real money](QUANT.md)).
 ```
 ESPN lines, from the day before ─► line history (first quote = DraftKings opener)
                                                 │
-ESPN box scores ─► our ratings ─► edge model ───┼─► shadow book: 11 rules, 1u paper picks ─► grade + CLV
+ESPN box scores ─► our ratings ─► edge model ───┼─► shadow book: 12 rules, 1u paper picks ─► grade + CLV
    + schedule (rest, back-to-backs, playoffs)   │                     │
                                                 │          promotion bar met + owner PR
                                                 │                     ▼
@@ -47,11 +47,12 @@ ESPN box scores ─► our ratings ─► edge model ───┼─► shadow b
    model on margin and total error, explore and holdout.
 3. **Lines**: the desk records DraftKings quotes for the next two days every 10-15 minutes. A game's first quote is the opener. Every quote passes a guard that rejects
    spreads contradicting the book's own moneyline.
-4. **Shadow book** (`quant/betting/shadow.py`): 11 rules post flat 1u paper picks at the real
+4. **Shadow book** (`quant/betting/shadow.py`): 12 rules (3 retired) post flat 1u paper picks at the real
    DraftKings price, even while picks are paused.
    - The rules cover the model at the opener, back-to-back spots, big and home underdogs,
      ATS skids, playoff unders and opener juice.
-   - The candidate is `edge-total-open`; the rest are on watch.
+   - The candidate is `edge-total-open`; `edge-luck-total-open` leads the watch list.
+   - Opener bets are written the moment DraftKings posts, usually the evening before.
 5. **Real picks**: rule-based. Any rule id in `LIVE_RULES` posts real 1u picks at its entry
    line. The list is empty and `PICKS_PAUSED = True`.
 6. **Grade**: final scores from ESPN. Each pick, real or paper, is compared with the last
