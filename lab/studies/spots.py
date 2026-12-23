@@ -11,6 +11,7 @@ import random
 from collections import defaultdict
 from datetime import date, timedelta
 
+from lab.backtest import market_lines
 from quant.data import gamelog
 
 SEASONS = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2026, 2027]
@@ -45,7 +46,7 @@ def games() -> list[dict]:
     """Every lined game with both teams' schedule, record and series context."""
     out = []
     for season in SEASONS:
-        rows = sorted(gamelog.load(season), key=lambda r: (r["date"], r["game_id"]))
+        rows = sorted(map(market_lines, gamelog.load(season)), key=lambda r: (r["date"], r["game_id"]))
         reg = [r["date"] for r in rows if r["season_type"] == 2]
         # 2027 is still being played: its last week hasn't happened
         end = date.fromisoformat(max(reg)) if season != 2027 else date(2027, 12, 31)

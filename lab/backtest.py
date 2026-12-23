@@ -8,7 +8,8 @@ ratings engine, `quant.data.ratings.compute`, with the season's prior built the 
   eff       the efficiency projection (`quant.model.core.project`): margin and total
   rest      days since each team's previous game (0 = back-to-back), games in the last 4 / 6 days
   form      each team's season-to-date ATS record and last-5 net rating vs its season
-  lines     the logged open and close (home spread, total, prices) and the line_flag
+  lines     the logged open and close (home spread, total, prices) and the line_flag; blank where ESPN
+            kept only another site's model (395 games of 2019: numberFire), which nobody could bet
   result    margin and total
 
     from lab.backtest import table
@@ -34,6 +35,7 @@ from quant.data.ratings import League, Rating
 from quant.model.core import project
 
 OUT = Path(__file__).parent / "out"
+MODEL_SITES = ("numberfire", "teamrankings")
 KNOBS = ("RECENCY", "RECENCY_TEMPO", "PRIOR_GAMES", "PRIOR_REGRESS", "HCA_EFF")
 
 
@@ -79,9 +81,14 @@ def _rest(history: dict[str, list[str]], team: str, day: str) -> dict:
     return {"rest": min(days) - 1, "g4": sum(x <= 3 for x in days), "g6": sum(x <= 5 for x in days)}
 
 
+def market_lines(r: dict) -> dict:
+    """The game-log row, its lines blanked when they are numberFire's or TeamRankings' projections (ncaab-picks#88)."""
+    return {**r, **dict.fromkeys(k for k in gamelog.LINES if k in r)} if r.get("book") in MODEL_SITES else r
+
+
 def season_rows(season: int, rows_by_season: dict[int, list[dict]], knobs: dict) -> list[dict]:
     with settings(**knobs):
-        rows = sorted(rows_by_season[season], key=lambda r: (r["date"], r["game_id"]))
+        rows = sorted(map(market_lines, rows_by_season[season]), key=lambda r: (r["date"], r["game_id"]))
         prior = prior_for(season, rows_by_season)
         out, warm = [], None
         history = defaultdict(list)       # team -> dates played
@@ -137,7 +144,7 @@ def season_rows(season: int, rows_by_season: dict[int, list[dict]], knobs: dict)
 
 def _key(seasons, knobs) -> str:
     base = {k: getattr(C, k) for k in KNOBS}
-    blob = json.dumps({"seasons": list(seasons), "knobs": knobs, "base": base}, sort_keys=True, default=list)
+    blob = json.dumps({"seasons": list(seasons), "knobs": knobs, "base": base, "lines": "markets only"}, sort_keys=True, default=list)
     return hashlib.sha1(blob.encode()).hexdigest()[:10]
 
 
@@ -161,7 +168,7 @@ def table(seasons, cache: bool = True, workers: int = 4, **knobs) -> list[dict]:
 
 
 def close_ok(r: dict) -> bool:
-    return r["close_spread"] is not None and "close_" not in (r["line_flag"] or "")
+    return r["close_spread"] is not None and r.get("book") not in MODEL_SITES and "close_" not in (r["line_flag"] or "")
 
 
 def open_ok(r: dict) -> bool:
