@@ -304,3 +304,11 @@ that day. The setting is the college desk's and was never tested on the live NBA
 - **Yardstick first:** for sides whose moneyline shortened, wins minus the close's chance, both seasons together. If that range leaves out zero, nothing here can pass.
 - Passes if the worth is above zero over its whole range in 2027 on 100+ bets, and above zero on average in 2026.
 - Seen before: the parlay studies' returns by price band on these games. Expected: it fails as college did. The two markets are posted by one machine.
+
+**Are totals set too high in opening week? (#46), pre-registered 2026-12-23 before any run (`lab/studies/opening_week.py`).** Two papers say so of NBA seasons up to 2012 (#37). A seventh test in
+the same session.
+- The under at the close in every regular-season game of a season's first 7 days, one bet a game. Explore 2018-2023 at the consensus close and -110; holdout 2027 at DraftKings' close and prices.
+  ESPN has no lines for the opening weeks of 2016, 2017 and 2024 to 2026.
+- Passes if unders beat 52.38% on explore at one-sided p < 0.05 and make a profit on the holdout. That is about 290 and 52 games, so a pass is only a paper rule on watch for October 2027. The rest
+  of the first month is printed, not chosen from.
+- Expected: nothing left. The papers are old, and books have had years to read them.
