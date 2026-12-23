@@ -221,3 +221,6 @@ records for 2026 and 2027. This season's misses are why the question was asked, 
 - Unlike slate calibration, which moved our totals to the day's lines and hurt the replay, nothing here looks at a line.
 - If Test 1 passes, the paper rules that read our total go on betting the old number, saved next to the new one, so their records stay one rule.
 - Expected: Test 1 passes narrowly. Test 2 fails: fewer false overs, but no edge that pays for DraftKings' cut.
+
+**Done 2026-12-23** (`findings/2026-12-23-league-level.md`): Test 1 passes (squared error -5.3 a game [-7.5, -3.0]; -4.9 without 2027), so the new
+total is live. Test 2 fails: better bets than the old total, but none that pay.
