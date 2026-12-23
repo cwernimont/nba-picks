@@ -283,6 +283,29 @@ carries over, pulled toward average by one fixed share and counted as a fixed nu
 registered, -2.74 [-4.05, -1.54] after repairing a fault in opening week).
 - **Next, before October 2027:** the prior's early weight, on games from 2026-12-23 on. Lead: a smaller prior (7.5 to 15 games) in the first 60 days.
 
+### Does the market remember what it said? Pre-registered 2026-12-23 before any run (`lab/studies/market_memory.py`)
+
+Every study so far compares the line with our box-score ratings, which can't see injuries, lineups or trades. The closing line can. So rate the teams from
+**past closing lines alone** (no scores, no box scores): the market's own last word on each team. If a new opener disagrees with that number, either there
+is news, or the opener is off and will be corrected again.
+
+- **Market number:** ridge ratings from this season's closing spreads (team strength plus home court, none at neutral sites) and closing totals (a level plus a part for each team).
+  Recent games count more, and each season starts from a share of last season's final numbers where we have them. Flagged lines are dropped. A game is numbered only from
+  closes dated before the evening its opener posts, and only once both teams have 3 lined games this season.
+- **Settings** (half-life 10, 20, 40, 80 days or none; shrinkage 0.5, 1, 2 or 4 games; carry-over 0, 0.5 or 0.8), one set per market: lowest squared error predicting
+  the next **closing line** in seasons through 2023. No opener and no result is used, so 2026-27 openers play no part in the choice.
+- **Test A, the opener (main):** the predicted-move study with one more input, the market number's gap to the opener. Same walk-forward ridge, same guardrails, cut 0, with and without the
+  new input on the same games. *Pays* if the expected-ROI range (95%, whole days) is above zero in 2026 and in 2027; where the close failed the fairness test, real ROI must also be
+  above zero in both. *Helps* if the correlation with the real move is higher in both seasons.
+- **Test B, the close:** when the consensus or DraftKings close sits 2, 3, 4 or 6+ points from the market number, does it overreact? Bet back toward the market number at the close, -110 where
+  no price is saved. Threshold and side (back or follow) chosen on seasons through 2021; holdout 2022, 2023, 2026 and 2027 looked at once. *Passes* if explore wins 52.38%+ with one-sided p < 0.05
+  against 50% and the holdout also beats 52.38% on 200+ bets.
+- Shown only: each market's gap alone against the move, by size.
+- **Seen before:** 2026-27 openers and closes have been read by several opener studies, never this input. A pass joins the paper book on **watch**, nothing more.
+- **Expected:** A helps the correlation, more in the NBA (where who plays drives the move) than in college, and probably doesn't pay by itself. B fails.
+
+**Done 2026-12-23** (`findings/2026-12-23-market-memory.md`): dead. A fails in both markets, and on spreads the new input makes the prediction worse. B fails explore.
+
 ### Two studies from the issue queue, pre-registered 2026-12-23 before any run
 
 One session, with four more tests on the college desk: six chances at a lucky pass. Ranges are 95%, whole days resampled. 2027 runs through 2026-12-22.
