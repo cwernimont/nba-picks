@@ -131,6 +131,9 @@ MIN_EV = 0.03  # expected return per unit risked
 MAX_RAW_EDGE = {"spread": 7.0, "total": 10.0}
 MAX_ABS_SPREAD = 20.0  # no spread bets past this (NBA closes past 17 are rare; the cap seldom binds)
 MAX_PLAYS_PER_DAY = 8
+# The card: the few bets one bankroll would follow (shadow.card), at most MAX_PLAYS_PER_DAY a day. Empty: no NBA rule
+# is a candidate, so nothing here is worth following yet (QUANT.md, "The road to real money").
+CARD_RULES: list[str] = []
 DEFAULT_PRICE = -110  # used when the feed has a line but no price
 BANKROLL_UNITS = 100.0
 KELLY_FRACTION = 0.25
