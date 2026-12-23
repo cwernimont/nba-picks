@@ -1,0 +1,241 @@
+{
+ "date": "2026-12-25",
+ "games": {
+  "401909097": {
+   "away": "San Antonio Spurs",
+   "event": null,
+   "home": "New York Knicks",
+   "id": "401909097",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -109,
+     "home_price": -110,
+     "home_spread": 3.5,
+     "over_price": -115,
+     "total": 214.5,
+     "under_price": -106
+    },
+    "history": [
+     {
+      "at": "2026-12-23T05:12:00Z",
+      "away_price": -109,
+      "home_price": -110,
+      "home_spread": 3.5,
+      "over_price": -115,
+      "total": 214.5,
+      "under_price": -106
+     }
+    ],
+    "latest": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -109,
+     "home_price": -110,
+     "home_spread": 3.5,
+     "over_price": -115,
+     "total": 214.5,
+     "under_price": -106
+    },
+    "open": {
+     "home_spread": -1.5,
+     "total": 229.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-25T17:00Z"
+  },
+  "401909098": {
+   "away": "Miami Heat",
+   "event": null,
+   "home": "Boston Celtics",
+   "id": "401909098",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -108,
+     "home_price": -112,
+     "home_spread": -6.5,
+     "over_price": -110,
+     "total": 226.5,
+     "under_price": -110
+    },
+    "history": [
+     {
+      "at": "2026-12-23T05:12:00Z",
+      "away_price": -108,
+      "home_price": -112,
+      "home_spread": -6.5,
+      "over_price": -110,
+      "total": 226.5,
+      "under_price": -110
+     }
+    ],
+    "latest": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -108,
+     "home_price": -112,
+     "home_spread": -6.5,
+     "over_price": -110,
+     "total": 226.5,
+     "under_price": -110
+    },
+    "open": {
+     "home_spread": -5.5,
+     "total": 229.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-25T19:30Z"
+  },
+  "401909099": {
+   "away": "Philadelphia 76ers",
+   "event": null,
+   "home": "Los Angeles Lakers",
+   "id": "401909099",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -107,
+     "home_price": -113,
+     "home_spread": -7.5,
+     "over_price": -114,
+     "total": 226.5,
+     "under_price": -106
+    },
+    "history": [
+     {
+      "at": "2026-12-23T05:12:00Z",
+      "away_price": -107,
+      "home_price": -113,
+      "home_spread": -7.5,
+      "over_price": -114,
+      "total": 226.5,
+      "under_price": -106
+     }
+    ],
+    "latest": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -107,
+     "home_price": -113,
+     "home_spread": -7.5,
+     "over_price": -114,
+     "total": 226.5,
+     "under_price": -106
+    },
+    "open": {
+     "home_spread": -1.5,
+     "total": 234.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-25T22:00Z"
+  },
+  "401909100": {
+   "away": "Oklahoma City Thunder",
+   "event": null,
+   "home": "Minnesota Timberwolves",
+   "id": "401909100",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -106,
+     "home_price": -114,
+     "home_spread": -3.5,
+     "over_price": -110,
+     "total": 226.5,
+     "under_price": -110
+    },
+    "history": [
+     {
+      "at": "2026-12-23T05:12:00Z",
+      "away_price": -106,
+      "home_price": -114,
+      "home_spread": -3.5,
+      "over_price": -110,
+      "total": 226.5,
+      "under_price": -110
+     }
+    ],
+    "latest": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -106,
+     "home_price": -114,
+     "home_spread": -3.5,
+     "over_price": -110,
+     "total": 226.5,
+     "under_price": -110
+    },
+    "open": {
+     "home_spread": 3.5,
+     "total": 231.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-26T01:00Z"
+  },
+  "401909101": {
+   "away": "Denver Nuggets",
+   "event": null,
+   "home": "Golden State Warriors",
+   "id": "401909101",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -104,
+     "home_price": -116,
+     "home_spread": 1.5,
+     "over_price": -115,
+     "total": 234.5,
+     "under_price": -105
+    },
+    "history": [
+     {
+      "at": "2026-12-23T05:12:00Z",
+      "away_price": -104,
+      "home_price": -116,
+      "home_spread": 1.5,
+      "over_price": -115,
+      "total": 234.5,
+      "under_price": -105
+     }
+    ],
+    "latest": {
+     "at": "2026-12-23T05:12:00Z",
+     "away_price": -104,
+     "home_price": -116,
+     "home_spread": 1.5,
+     "over_price": -115,
+     "total": 234.5,
+     "under_price": -105
+    },
+    "open": {
+     "home_spread": 2.5,
+     "total": 233.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-26T03:30Z"
+  }
+ },
+ "season": 2027
+}
