@@ -351,3 +351,13 @@ in 2009-2012 58.2% of first-week games went under. Teams are rusty and the marke
 - **Expected:** fails; the published bias is 15 to 20 years old.
 
 **Done 2026-12-23** (`findings/2026-12-23-early-unders.md`): dead, 53.0% of 387 on explore, p = 0.12.
+
+### Totals by their predicted move, forward only (#48). Registered 2026-12-23 before the fit (`lab/studies/total_move_fit.py`)
+
+Two replays can't settle this ([repeat moves](findings/2026-12-23-repeat-moves.md)): our total changed on the same seasons that would judge it. So one fit is frozen and only new games count.
+
+- **Rule `predicted-move-total-open`, on watch:** predict the opener's move with ridge (the predicted-move study's settings), then bet the side worth more than 0 after the cut at the opener's real number and price.
+- **Inputs, each as the live code makes it the evening before:** our total minus the opener; what 3-point luck takes off the old total; both again from January; the price lean; the opener itself.
+  Teams' recent opener moves stay out: they predicted the move better but failed their test. Two of the study's four parts are merged, because the live snapshot saves only their sum.
+- **The fit** uses every 2026-27 opener through 2026-12-22. The script prints the coefficients and checks that the live rule makes the same decisions; it prints **no** win rate or return, so there is nothing to choose from.
+- **Read** at 120 bets (line value and worth above zero over their whole 99% range) and at 400 (a profit too), on games from 2026-12-24 on. Retire it if the expected return is below zero at 400.
