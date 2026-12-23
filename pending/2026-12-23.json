@@ -270,6 +270,53 @@
    "status": "STATUS_SCHEDULED",
    "tipoff": "2026-12-24T00:30Z"
   },
+  "401910181": {
+   "away": "Minnesota Timberwolves",
+   "event": null,
+   "home": "Milwaukee Bucks",
+   "id": "401910181",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-23T00:57:00Z",
+     "away_price": -108,
+     "home_price": -112,
+     "home_spread": 10.5,
+     "over_price": -106,
+     "total": 230.5,
+     "under_price": -114
+    },
+    "history": [
+     {
+      "at": "2026-12-23T00:57:00Z",
+      "away_price": -108,
+      "home_price": -112,
+      "home_spread": 10.5,
+      "over_price": -106,
+      "total": 230.5,
+      "under_price": -114
+     }
+    ],
+    "latest": {
+     "at": "2026-12-23T00:57:00Z",
+     "away_price": -108,
+     "home_price": -112,
+     "home_spread": 10.5,
+     "over_price": -106,
+     "total": 230.5,
+     "under_price": -114
+    },
+    "open": {
+     "home_spread": 10.5,
+     "total": 230.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-24T01:00Z"
+  },
   "401910183": {
    "away": "Indiana Pacers",
    "event": null,
