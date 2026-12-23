@@ -197,3 +197,27 @@ spread's 29.0; by 5 PM on game day, 15.7. The rest comes out after that.
 **Amendment to "Can we bet injury news before DraftKings moves?", 2026-12-22, before any of its data was looked at.** An event's time is the first official
 report (every 15 minutes, archived) that lists the player as Out or Doubtful, or takes him off. ESPN's list is the backup where no report shows it. The bet
 is at our first quote after that time. Everything else stands: look once, on or after 2027-02-01, or at 150 events if later.
+
+### Do our NBA totals follow the league's scoring? Pre-registered 2026-12-23 before any run (`lab/studies/league_level.py`, #22)
+
+Our totals run high this season. The likely cause is in the formula: `40.7 + 0.83 x efficiency total` pulls every game toward about 240 points,
+whatever the league is scoring this year.
+
+**Already seen, so not proof of anything here:** actual minus our total by season (2024 -2.2, 2025 -0.1, 2026 -0.1, 2027 so far -3.6) and gap-4+
+records for 2026 and 2027. This season's misses are why the question was asked, so the verdict is also shown without 2027.
+
+- **Versions**, all known the morning of the game, none using a betting line:
+  - *Recent misses:* our total plus the average miss of this season's earlier games, weighted by age (half-life 10, 20, 40 or 80 days) and shrunk toward
+    zero (as if 25, 50, 100 or 200 games had missed by nothing). It starts each season at zero.
+  - *League center:* the same formula pulled toward the league's own rated scoring (league efficiency x league pace) instead of a fixed number.
+  - *Both:* recent misses on top of the league center.
+- **Choice:** lowest squared error on 2019-2023, each season graded by coefficients fit on the other four. The live total is in the contest. If it
+  wins, the idea is dead and 2024-2027 is not opened.
+- **Test 1, the projection:** the one chosen version, coefficients fit on 2019-2023, against the live total on 2024-2027 results. It replaces the live total if its squared
+  error is lower over all games, lower in at least 3 of the 4 seasons, and still lower without 2027. The 95% range (whole days resampled) is
+  reported. A bias of 2 points is about 1% of a total's squared error, so the range may well cross zero even if the fix is real.
+- **Test 2, the bet:** DraftKings openers 2026-27, evening-before information, walk-forward fit, gap 5+, next to the live total. It pays if the expected-ROI
+  range (`markets.value_at_close`, whole days resampled) is above zero in both seasons. If so it joins the paper book on **watch**, nothing more.
+- Unlike slate calibration, which moved our totals to the day's lines and hurt the replay, nothing here looks at a line.
+- If Test 1 passes, the paper rules that read our total go on betting the old number, saved next to the new one, so their records stay one rule.
+- Expected: Test 1 passes narrowly. Test 2 fails: fewer false overs, but no edge that pays for DraftKings' cut.
