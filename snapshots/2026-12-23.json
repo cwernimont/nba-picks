@@ -2,8 +2,8 @@
  "calibration": {
   "n_spread": 15,
   "n_total": 15,
-  "spread_scale": 1.1013,
-  "total_scale": 0.9932
+  "spread_scale": 1.0892,
+  "total_scale": 0.9929
  },
  "created": "2026-12-23T15:07:00Z",
  "date": "2026-12-23",
