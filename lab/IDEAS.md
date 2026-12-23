@@ -245,6 +245,9 @@ the book pays extra (boosts). Each is tested. Same tests on both desks, judged p
 - **Not a test, arithmetic:** what a ticket costs by band and legs, the boost needed to break even, and the swings and best stake of parlays against the same legs bet alone.
 - **Expected:** A, B and C fail. Heavy favorites lose least per leg, so they look best and still lose more with every leg added. Boosts are the only plausible profit.
 
+**Done 2026-12-23**: A, B and C fail (`findings/2026-12-23-parlay-{prices,picks,mechanics}.md`). The least bad range, +200 to +299, returned 0.0% (864). Stacking multiplies the book's cut. The one paying case is a
+book's own boost or refund (`findings/2026-12-23-parlay-boosts.md`, checked after the fact): a 30% boost on 3 near-even legs is worth about +10% from the prices, but DraftKings' NBA results alone don't show it yet (-2% [-21%, +18%], 102 tickets).
+
 ### Better power-ranking weights, and what a team's past seasons say. Pre-registered 2026-12-23 before any run (`lab/studies/team_history.py`, `lab/studies/rating_weights.py`)
 
 The owner's idea: where teams finished in past years, and which way they were heading, should help rate them now. Today only last season's final rating
@@ -264,3 +267,7 @@ carries over, pulled toward average by one fixed share and counted as a fixed nu
 - **A pass goes live** in the ratings, on that desk only, with the paper rules' records marked. A better rating is not by itself a bet that pays; that is tested apart.
 - **Seen before:** `findings` on ratings baseline / own ratings, recency and model review: recency and prior size barely matter when moved together. Those grids included some holdout seasons.
 - **Expected:** H helps a little for the first weeks and fades by January, more for colleges than for the NBA (rosters turn over, programs don't). W moves little.
+
+**Done 2026-12-23**: H is dead for the NBA (`findings/2026-12-23-team-history.md`: first 60 days -0.20 [-0.92, +0.51]). W passes and is live (`findings/2026-12-23-rating-weights.md`: margin -2.11 [-3.54, -0.67] as
+registered, -2.74 [-4.05, -1.54] after repairing a fault in opening week).
+- **Next, before October 2027:** the prior's early weight, on games from 2026-12-23 on. Lead: a smaller prior (7.5 to 15 games) in the first 60 days.
