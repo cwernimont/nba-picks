@@ -26,22 +26,23 @@ const { edgeProject } = await import(stats);
 const M = JSON.parse(readFileSync(modelPath)), cases = JSON.parse(readFileSync(casesPath));
 console.log(JSON.stringify(cases.map((c) => {
   const p = edgeProject(c.home, c.away, c.league, c.neutral, M, c.date, false, { rest: c.rest, playoffs: c.playoffs });
-  return p ? [p.margin, p.total] : null;
+  return p ? [p.margin, p.total, p.oldTotal] : null;
 })));
 """
 
 
-def cases(snap: dict) -> list[dict]:
+def cases(snap: dict, miss: float) -> list[dict]:
     lg = League(**snap["league"])
     out = []
     for rec in snap["games"].values():
         h, a = Rating(**rec["ratings"]["home"]), Rating(**rec["ratings"]["away"])
         rest = (rec.get("proj") or {}).get("rest") or {}
         playoffs = rec.get("season_type") == 3
-        m, t = edge.project(h, a, lg, rec["neutral"], rest.get("home"), rest.get("away"), playoffs)
+        m, t = edge.project(h, a, lg, rec["neutral"], rest.get("home"), rest.get("away"), playoffs, miss)
+        old = edge.old_total(h, a, lg, rec["neutral"], rest.get("home"), rest.get("away"), playoffs)
         out.append({"game": f"{a.team} at {h.team}", "home": rec["ratings"]["home"], "away": rec["ratings"]["away"],
                     "neutral": rec["neutral"], "date": snap["date"], "league": snap["league"],
-                    "rest": rest, "playoffs": playoffs, "py": [m, t]})
+                    "rest": rest, "playoffs": playoffs, "py": [m, t, old]})
     return out
 
 
@@ -52,7 +53,7 @@ def main(argv: list[str]) -> int:
     if not path or not path.exists() or not model.exists():
         print("need a snapshot and site/data/model.json (run `python -m quant export`)")
         return 2
-    cs = cases(json.loads(path.read_text()))
+    cs = cases(json.loads(path.read_text()), json.loads(model.read_text()).get("recent_miss", 0.0))
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump(cs, f)
     stats = (C.WEB / "js" / "stats.js").resolve().as_uri()
@@ -63,7 +64,7 @@ def main(argv: list[str]) -> int:
     if any(p is None for p in js):
         print("model.json has no edge coefficients")
         return 1
-    diffs = [(max(abs(j[0] - c["py"][0]), abs(j[1] - c["py"][1])), c["game"]) for j, c in zip(js, cs)]
+    diffs = [(max(abs(x - y) for x, y in zip(j, c["py"])), c["game"]) for j, c in zip(js, cs)]
     worst = max(diffs, default=(0.0, "-"))
     print(f"{path.stem}: {len(cs)} games, max |JS - Python| = {worst[0]:.5f} points ({worst[1]})")
     return 0 if worst[0] < TOL else 1

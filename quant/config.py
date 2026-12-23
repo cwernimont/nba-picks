@@ -80,7 +80,8 @@ PRIOR_REGRESS = 0.4       # last season's final rating is pulled 40% of the way 
 # Which projection annotate writes: "edge" (efficiency + back-to-backs, rest and playoffs;
 # quant/model/edge.py) or "efficiency" (core.project alone). Edge beat efficiency on margin MAE
 # (10.69 vs 10.73 explore 2019-23, 11.23 vs 11.24 holdout 2024-27) and total MAE (14.94 vs 15.16,
-# 14.80 vs 14.87). lab/findings/2026-12-20-model-edge.md
+# 14.80 vs 14.87). lab/findings/2026-12-20-model-edge.md. Totals follow the league's scoring since 2026-12-23
+# (holdout total MAE 14.81 to 14.71; lab/findings/2026-12-23-league-level.md).
 PROJECTION = "edge"
 HCA_EFF = 0.005  # home court: each side's offense/defense nudged by this (~1.1 pts/game; the NCAAB desk's 0.012 left NBA margins 3.6 pts home-heavy; lab/findings/2026-12-20-ratings-baseline.md)
 # Each run fits one scale for margins and one for totals so the model matches the

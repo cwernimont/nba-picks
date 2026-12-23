@@ -43,7 +43,8 @@ ESPN box scores ─► our ratings ─► edge model ───┼─► shadow b
    - Home court is about 1.1 points ([ratings baseline](lab/findings/2026-12-20-ratings-baseline.md)).
 2. **Projection** (`quant/model/edge.py`): the efficiency model plus the schedule. A team on
    the second night of a back-to-back gives up about 2.2 points, rest days count a little, and
-   playoff totals run about 7 points under the regular season. It beats the plain efficiency
+   playoff totals run about 7 points under the regular season. Totals follow what the league is
+   scoring now and how far our recent totals missed ([finding](lab/findings/2026-12-23-league-level.md)). It beats the plain efficiency
    model on margin and total error, explore and holdout.
 3. **Lines**: the desk records DraftKings quotes for the next two days every 10-15 minutes. A game's first quote is the opener. Every quote passes a guard that rejects
    spreads contradicting the book's own moneyline.

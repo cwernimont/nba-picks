@@ -12,7 +12,7 @@ from datetime import date, datetime, timezone
 from quant import config as C
 from quant import research
 from quant.betting.ledger import Pick
-from quant.data import espn
+from quant.data import espn, gamelog
 
 WEB = C.WEB
 # R&D's curated positive-outlier board, committed on main and refreshed by
@@ -77,8 +77,8 @@ def proj_source(snap: dict, g: dict) -> str:
 def model_doc(today: date) -> dict:
     """The live projection's inputs, so the Matchup tab can project any two teams.
 
-    NBA: the edge model is the efficiency model plus rest and playoff terms (`edge.PARAMS`), so
-    the page needs only the coefficients and home court; `web/js/stats.js` `edgeProject` reads
+    NBA: the edge model is the efficiency model plus rest, playoff and league-scoring terms, so the
+    page needs only the coefficients, home court and this morning's recent miss; `web/js/stats.js` `edgeProject` reads
     `sport: "nba"` to pick the NBA formula (the same page serves the NCAAB desk's model.json).
     """
     from quant.betting import shadow
@@ -89,7 +89,10 @@ def model_doc(today: date) -> dict:
            "rule": {"spread": shadow.EDGE_GAP["spread"], "total": shadow.EDGE_GAP["total"],
                     "maxSpread": C.MAX_ABS_SPREAD, "maxGap": C.MAX_RAW_EDGE}}
     if C.PROJECTION == "edge":
-        doc["coef"] = {k: list(v) for k, v in edge.PARAMS.items()}
+        season = gamelog.season_for(today)
+        rows = gamelog.load(season) if gamelog.path(season).exists() else []
+        doc["coef"] = {**{k: list(v) for k, v in edge.PARAMS.items()}, "old_total": list(edge.OLD_TOTAL)}
+        doc["recent_miss"] = round(edge.recent_miss(rows, season, today.isoformat()), 3)
     return doc
 
 

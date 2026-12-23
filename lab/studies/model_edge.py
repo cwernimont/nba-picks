@@ -11,7 +11,7 @@ model carry information the market's line doesn't?
    serves no NBA lines for 2024-2025).
 
     python -m lab.studies.model_edge          # report
-    python -m lab.studies.model_edge fit      # print PARAMS to paste into quant/model/edge.py
+    python -m lab.studies.model_edge fit      # print the margin (PARAMS) and old total (OLD_TOTAL) for quant/model/edge.py
 
 Write-up: lab/findings/2026-12-20-model-edge.md.
 """

@@ -89,3 +89,11 @@ def test_history_blocks_but_never_promotes():
     assert not close(800, 13.6)  # the same profit means less over more bets
     published = json.loads(C.SHADOW_REPLAY.read_text())["rules"]
     assert not [r for r in C.LIVE_RULES if shadow.history(published.get(r)) == "failed"]
+
+
+def test_total_rules_keep_the_total_they_were_tested_on(sandbox, monkeypatch):
+    monkeypatch.setattr("quant.data.snapshots.now", lambda: "2026-12-18T15:00:00Z")
+    snap = _snap()
+    snap["games"]["1"]["proj"].update(total=224.0, old_total=231.0)  # the new total sits on the line, the old one 6.5 over it
+    [(_, rule, g, side, _)] = shadow.fires(snap, [shadow.BY_ID["edge-total-open"]])
+    assert (rule.id, side, g["t"]) == ("edge-total-open", "over", 231.0)
