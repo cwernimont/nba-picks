@@ -65,7 +65,7 @@ Shapes are in `docs/CONTRACTS.md`.
   desk on 2026-12-19/20. The desk:
   - loops for `DESK_MINUTES` in one job, each step in its own process (a crash is a warning,
     and its unsaved data is dropped);
-  - pushes to store after every step and dispatches `deploy.yml` after each full run and any step that wrote a bet;
+  - pushes to store after every step and dispatches `deploy.yml` after each full run, any step that wrote a bet and the first step after 4 AM ET (`SITE_DAY_STARTS`, when the page turns to the new day);
   - refreshes the code from main before each step and dispatches its successor at the end.
 
   Its first job skips when a desk is already running, so the backup crons never stack desks.
