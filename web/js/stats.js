@@ -139,9 +139,18 @@ const dot = (b, x) => b.reduce((s, v, i) => s + v * x[i], 0);
 const isLate = (day) => ["03", "04"].includes(String(day).slice(5, 7));
 
 // For the NBA desk, `extra` is {rest, playoffs} (a what-if matchup: both rested, regular season).
+// College: `oldMargin` and `oldTotal` are the same formula on the ratings its betting rules were tested on (`M.old`).
 export function edgeProject(home, away, lg, neutral, M, day, minorPost = false, extra = {}) {
   if (!hasEdge(M)) return null;
   if (M.sport === "nba") return nbaEdgeProject(home, away, lg, neutral, M, extra.rest, extra.playoffs);
+  const p = ncaabEdgeProject(home, away, lg, neutral, M, day, minorPost);
+  const h0 = M.old && M.old.teams[home.team], a0 = M.old && M.old.teams[away.team];
+  if (!h0 || !a0) return p;
+  const old = ncaabEdgeProject({ ...home, ...h0 }, { ...away, ...a0 }, M.old.league, neutral, { ...M, prior_games: M.old.prior_games }, day, minorPost);
+  return { ...p, oldMargin: old.margin, oldTotal: old.total };
+}
+
+function ncaabEdgeProject(home, away, lg, neutral, M, day, minorPost) {
   const lgf = M.league, c = M.coef, k = neutral ? 0 : M.hca_eff;
   const fh = M.teams[home.team] || leagueTeam(lgf), fa = M.teams[away.team] || leagueTeam(lgf);
   const [loH, ldH] = luck(fh, lgf, M), [loA, ldA] = luck(fa, lgf, M);
