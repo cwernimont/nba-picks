@@ -499,9 +499,12 @@
      "team": "Oklahoma City Thunder"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 127,
+    "home_score": 117
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-23T01:00Z"
   },
   "401910171": {
@@ -761,7 +764,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-23T03:30Z"
   }
  },
