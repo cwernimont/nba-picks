@@ -163,7 +163,7 @@ now logged. What was seen in the last game adds nothing.
 
 ### Can we bet injury news before DraftKings moves? Pre-registered 2026-12-22, before the log has a row
 
-Data: `data/injuries/2027.csv` against our own quote history (a quote every 10 to 15 minutes). Look once, on or after 2027-02-01, or at 150 events if later.
+Data: `data/injuries/2027.csv` against our own quote history (a quote every 10 to 15 minutes, every 3 from 3 PM to 2 AM ET since 2026-12-23). Look once, on or after 2027-02-01, or at 150 events if later.
 
 - **Event:** a player worth 5+ Game Score points above replacement goes to Out, or comes off it, after his team's game has a DraftKings line and
   before tip. Several players of one team in one step are one event.
