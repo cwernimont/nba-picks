@@ -35,8 +35,8 @@ Written by **Data** each run, annotated by **Model**, read by Betting, R&D, Site
       "proj": {"home_pts", "away_pts", "poss", "margin", "total",   // Model: raw, frozen once made
                "rest": {"home", "away"},                 // NBA: days of rest before the game (0 = back-to-back), null if unknown
                "recent_miss",                            // NBA, from 2026-12-23: points this season's totals have been missing by lately, already in `total` (edge.recent_miss)
-               "old_total",                              // NBA, from 2026-12-23: the total before that change (edge.OLD_TOTAL, on ratings with the old weights, edge.old_ratings); edge-total-* rules read it, absent = `total`
-               "luck_total"},                            // NBA: the old total with 3-point luck taken out (edge.luck_total), null early; edge-luck-total-open only
+               "old_total",                              // NBA, from 2026-12-23: the total before that change (edge.OLD_TOTAL, on ratings with the old weights, edge.old_ratings); edge-total-* rules read it, absent = `total`; predicted-move-total-open reads it with `total` and `luck_total`
+               "luck_total"},                            // NBA: the old total with 3-point luck taken out (edge.luck_total), null early; edge-luck-total-open and predicted-move-total-open
       "lines": {                                         // Data
         "book": "DraftKings",                              // one spelling, whatever the feed says (espn.book_name)
         "open":   {"home_spread", "total"},              // book's opening line

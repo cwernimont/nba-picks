@@ -361,3 +361,5 @@ Two replays can't settle this ([repeat moves](findings/2026-12-23-repeat-moves.m
   Teams' recent opener moves stay out: they predicted the move better but failed their test. Two of the study's four parts are merged, because the live snapshot saves only their sum.
 - **The fit** uses every 2026-27 opener through 2026-12-22. The script prints the coefficients and checks that the live rule makes the same decisions; it prints **no** win rate or return, so there is nothing to choose from.
 - **Read** at 120 bets (line value and worth above zero over their whole 99% range) and at 400 (a profit too), on games from 2026-12-24 on. Retire it if the expected return is below zero at 400.
+
+**Fit frozen 2026-12-23** on 1,436 openers: the live rule decides the same on all of them, and the rebuilt totals equal the live desk's saved ones on 2026-12-23's 15 games. Waiting for its first 120 bets, #48.

@@ -139,18 +139,20 @@ def season_teams(season: int, before: str) -> Teams:
 
 def view(*, day: str, game_id: str, home: str, away: str, neutral: bool, entry: dict, opened: dict,
          m: float | None, t: float | None, h: dict, a: dict, h_conf: str, a_conf: str,
-         rubric: dict | None = None, minor_post: bool = False, season_type: int | None = None, t_luck: float | None = None) -> dict:
+         rubric: dict | None = None, minor_post: bool = False, season_type: int | None = None, t_luck: float | None = None,
+         t_now: float | None = None) -> dict:
     """One game as every rule sees it, live or in the replay.
 
     entry / opened: {home_spread, home_price, away_price, total, over_price, under_price}
     (opened = the book's opening line, for moves). m, t: calibrated model margin and total.
     rubric: {"home"|"away": {"score", "rank", "games"}} from that morning's team profiles.
     minor_post: an NIT/CBI/CIT-type game (the Model's `proj.minor_post`); no rule bets those.
-    t_luck: the edge total with 3-point luck taken out of both teams' ratings (`proj.luck_total`)."""
+    t_luck: the edge total with 3-point luck taken out of both teams' ratings (`proj.luck_total`).
+    t_now: the live edge total, where `t` is still the one the older paper rules were tested on (`proj.old_total`)."""
     return {"date": day, "month": int(day[5:7]), "game_id": game_id, "home": home, "away": away,
             "neutral": bool(neutral), "line": entry, "open": opened, "m": m, "t": t, "h": h, "a": a,
             "h_conf": h_conf, "a_conf": a_conf, "rubric": rubric or {}, "minor_post": bool(minor_post),
-            "season_type": season_type, "t_luck": t_luck}
+            "season_type": season_type, "t_luck": t_luck, "t_now": t_now}
 
 
 def side_line(line: dict, market: str, side: str) -> float | None:
@@ -286,6 +288,26 @@ def _luck_total(gap):
     return lambda g: f({**g, "t": g["t_luck"]})
 
 
+# Predicts how far a total will move from the opener, in points: our total's gap to the opener, what 3-point luck takes off
+# the old total (each with how much more it counts from January to June), DraftKings' price lean and the opener itself. Frozen
+# for its forward test (`python -m lab.studies.total_move_fit`); a refit is a new rule id.
+FIT_THROUGH = "2026-12-22"
+MOVE_TOTAL = {"const": -8.64287, "lean": 25.58262, "line": 0.0355, "gap": (0.31191, -0.00474), "luck": (0.12352, 0.09467)}
+
+
+def _predicted_total(g):
+    """The side worth anything at all after the cut if the total closes where MOVE_TOTAL predicts."""
+    n, over, under = (g["line"].get(k) for k in ("total", "over_price", "under_price"))
+    if g["date"] <= FIT_THROUGH or None in (n, g["t"], g["t_luck"], g["t_now"]) or abs(g["t_now"] - n) > C.MAX_RAW_EDGE["total"]:
+        return None
+    k, late = MOVE_TOTAL, g["month"] <= 6
+    move = k["const"] + n * k["line"] + ((markets.implied(over) - markets.implied(under)) * k["lean"] if over and under else 0.0)
+    move += sum(v * (k[f][0] + late * k[f][1]) for f, v in (("gap", g["t_now"] - n), ("luck", g["t_luck"] - g["t"])))
+    worth = {s: markets.value_at_close("total", s, n, side_price(g["line"], s) or C.DEFAULT_PRICE, n + move, C.DEFAULT_PRICE) for s in ("over", "under")}
+    best = max(worth, key=worth.get)
+    return best if worth[best] > 0 else None
+
+
 def _b2b_fade(g):
     """One team on the second night of a back-to-back, the other with 2+ days off: back the rested side."""
     if g["line"].get("home_spread") is None:
@@ -335,6 +357,7 @@ class Rule:
 
 RESEARCH = "lab/findings/2026-12-20-shadow-book.md"
 LUCK = "lab/findings/2026-12-22-luck-totals.md"
+REPEAT = "lab/findings/2026-12-23-repeat-moves.md"
 RAW = {"spread_scale": 1.0, "total_scale": 1.0}
 EDGE_GAP = {"spread": 3.0, "total": 5.0}  # the model rules' minimum gap (set a priori from the NCAAB desk)  # the raw projection, as `calibrated` reads it
 
@@ -353,6 +376,8 @@ RULES = [
     # walk-forward, evening information, 2026-27 openers: 55.4% (n=316), +5.7% +-10.6%, CLV +0.62 [+0.31, +0.94]
     Rule("edge-luck-total-open", "Total side at the opener with 3-point luck taken out of both teams' ratings, gap 5+",
          "total", "open", _luck_total(EDGE_GAP["total"]), LUCK, "2019-2023", evidence="walk-forward", open_only=True),
+    Rule("predicted-move-total-open", "Total we expect to move by more than the cut", "total", "open", _predicted_total, REPEAT, "2026-2027",
+         evidence="forward-only", open_only=True),
     Rule("edge-spread-first", "Edge model's spread side at the morning line, gap 3+", "spread", "first",
          _edge("spread", EDGE_GAP["spread"]), RESEARCH, "2019-2023", evidence="walk-forward", status="retired"),
     Rule("edge-total-first", "Edge model's total side at the morning line, gap 5+", "total", "first",
@@ -571,7 +596,8 @@ def fires(snap: dict, rules: list[Rule], skip=lambda rec, rule: False, teams: Te
                      h_conf=hr.get("conf") or teams.conf.get(rec["home"], ""),
                      a_conf=ar.get("conf") or teams.conf.get(rec["away"], ""),
                      minor_post=(rec.get("proj") or {}).get("minor_post", False),
-                     season_type=rec.get("season_type"), t_luck=(rec.get("proj") or {}).get("luck_total"))
+                     season_type=rec.get("season_type"), t_luck=(rec.get("proj") or {}).get("luck_total"),
+                     t_now=(rec.get("proj") or {}).get("total"))
             side = fire(rule, g)
             if side is not None:
                 yield rec, rule, g, side, opened
