@@ -328,6 +328,9 @@ class Rule:
     # only forward shadow bets count; QUANT.md).
     evidence: str = "replay"
     open_only: bool = False  # entry "open" only when our first line is still the book's opener
+    # How far an opener bet may slip and still be worth taking in every replay season: (points, cents on
+    # the price), one or the other. (0, 0): only the number and price posted. Told in phone alerts.
+    slip: tuple[float, int] = (0.0, 0)
 
 
 RESEARCH = "lab/findings/2026-12-20-shadow-book.md"
