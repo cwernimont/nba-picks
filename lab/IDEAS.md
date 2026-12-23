@@ -12,8 +12,6 @@ register: what was going to be tested, written before the run, and what came of 
 
 - [#36](https://github.com/cwernimont/nba-picks/issues/36) Compare notes: our lab against the NCAAB lab and the live record
 - [#37](https://github.com/cwernimont/nba-picks/issues/37) Scout outside research for new ideas
-- [#38](https://github.com/cwernimont/nba-picks/issues/38) Study: does scaling our numbers to the day's lines help?
-- [#39](https://github.com/cwernimont/nba-picks/issues/39) Study: do NBA opening moneylines disagree with their own spreads?
 - [#40](https://github.com/cwernimont/nba-picks/issues/40) Read the February test: can we bet injury news before DraftKings moves?
 - [#41](https://github.com/cwernimont/nba-picks/issues/41) Read the luck totals at 60 live bets
 - [#42](https://github.com/cwernimont/nba-picks/issues/42) Read the forward test: does the model agreeing make a rule's bet better?
@@ -297,6 +295,7 @@ that day. The setting is the college desk's and was never tested on the live NBA
   setting nobody proved, so it asks for no range; the ranges are reported.
 - A market that fails is switched off through the Model division. The paper rules already read the raw number, so no bet changes.
 - Seen before: margin error against the opener fell from 11.41 to 11.37 on an older formula. Expected: margins help a little, because the market knows who is out. Totals do nothing.
+- **Done 2026-12-23** (`findings/2026-12-23-issue-queue.md`): both markets keep their scale. Error is lower on both sets, but no range clears zero.
 
 **Opening moneylines that disagree with their own spread (#39, `lab/studies/moneylines.py`).** The college study's test B, unchanged but for the sport: its test A waits for an NBA spread rule that pays.
 - DraftKings' opening and closing moneylines, 2026 and 2027. Sides priced -500 to +500 at the opener. A curve from spread (its two prices included) to win chance is fit on 2026's *closing*
@@ -304,6 +303,7 @@ that day. The setting is the college desk's and was never tested on the live NBA
 - **Yardstick first:** for sides whose moneyline shortened, wins minus the close's chance, both seasons together. If that range leaves out zero, nothing here can pass.
 - Passes if the worth is above zero over its whole range in 2027 on 100+ bets, and above zero on average in 2026.
 - Seen before: the parlay studies' returns by price band on these games. Expected: it fails as college did. The two markets are posted by one machine.
+- **Done 2026-12-23** (same finding): dead. 48 bets in 2027 worth -3.0% [-5.8%, -0.1%].
 
 **Are totals set too high in opening week? (#46), pre-registered 2026-12-23 before any run (`lab/studies/opening_week.py`).** Two papers say so of NBA seasons up to 2012 (#37). A seventh test in
 the same session.
@@ -312,9 +312,11 @@ the same session.
 - Passes if unders beat 52.38% on explore at one-sided p < 0.05 and make a profit on the holdout. That is about 290 and 52 games, so a pass is only a paper rule on watch for October 2027. The rest
   of the first month is printed, not chosen from.
 - Expected: nothing left. The papers are old, and books have had years to read them.
+- **Done 2026-12-23** (same finding): dead, 50.9% of 289 on explore. The holdout stayed closed.
 
 **Do unders win when the total is very high? (#47), pre-registered 2026-12-23 before any run (`lab/studies/high_totals.py`).** From a 2021 paper on 2012-13 to 2018-19 (#37). The eighth test of the session.
 - **Very high** = the closing total is in the top tenth of that season's closing totals on earlier days, once there are 100 of them. Bet the under at the close.
 - Explore 2016-2019, consensus close at -110: it overlaps the paper, so passing here shows only that we can see what it saw. Holdout 2020-2023 (consensus) and 2026-2027 (DraftKings, real prices): new games.
 - Passes if unders beat break-even at one-sided p < 0.05 on both. The top twentieth and top fifth are printed, not chosen from.
 - Expected: something on explore, nothing after the paper came out.
+- **Done 2026-12-23** (same finding): dead, 52.2% of 186 on explore. ESPN's NBA totals start in 2018, so explore was two seasons. The holdout stayed closed.
