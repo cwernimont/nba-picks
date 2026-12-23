@@ -7,6 +7,19 @@ NCAAB findings are hypotheses here until NBA games prove them (CLAUDE.md, rule 9
 data limits what can be tested (lab/findings/2026-12-20-history.md): consensus closes without
 prices 2016-2023, nothing 2024-2025, DraftKings open and close with prices from late 2025.
 
+**What's open is on GitHub** (label [`study`](https://github.com/cwernimont/nba-picks/issues?q=is%3Aopen+label%3Astudy)). This file is the
+register: what was going to be tested, written before the run, and what came of it. Filed 2026-12-23 from the ideas and findings here:
+
+- [#36](https://github.com/cwernimont/nba-picks/issues/36) Compare notes: our lab against the NCAAB lab and the live record
+- [#37](https://github.com/cwernimont/nba-picks/issues/37) Scout outside research for new ideas
+- [#38](https://github.com/cwernimont/nba-picks/issues/38) Study: does scaling our numbers to the day's lines help?
+- [#39](https://github.com/cwernimont/nba-picks/issues/39) Study: do NBA opening moneylines disagree with their own spreads?
+- [#40](https://github.com/cwernimont/nba-picks/issues/40) Read the February test: can we bet injury news before DraftKings moves?
+- [#41](https://github.com/cwernimont/nba-picks/issues/41) Read the luck totals at 60 live bets
+- [#42](https://github.com/cwernimont/nba-picks/issues/42) Read the forward test: does the model agreeing make a rule's bet better?
+- [#43](https://github.com/cwernimont/nba-picks/issues/43) 2027 playoffs: back the team that just won by 15 or more
+- [#44](https://github.com/cwernimont/nba-picks/issues/44) Test a smaller preseason prior for the first 60 days
+
 | Idea | Why the market might miss it | Market | Status |
 |---|---|---|---|
 | Edge model side at the DraftKings open | The NCAAB desk's only edge was at the opener; NBA openers may also lag our ratings | spread, total | shadow book: `edge-spread-open`, `edge-total-open` (2026-12-20-shadow-book.md) |
