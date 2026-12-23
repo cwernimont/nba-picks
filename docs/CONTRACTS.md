@@ -38,7 +38,7 @@ Written by **Data** each run, annotated by **Model**, read by Betting, R&D, Site
                "old_total",                              // NBA, from 2026-12-23: the total before that change (edge.OLD_TOTAL); edge-total-* rules read it, absent = `total`
                "luck_total"},                            // NBA: the old total with 3-point luck taken out (edge.luck_total), null early; edge-luck-total-open only
       "lines": {                                         // Data
-        "book": "DraftKings",
+        "book": "DraftKings",                              // one spelling, whatever the feed says (espn.book_name)
         "open":   {"home_spread", "total"},              // book's opening line
         "first":  LineState,                             // first time we saw it (maybe the day before; below)
         "latest": LineState,                             // last pre-tip value = closing line
