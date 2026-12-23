@@ -312,3 +312,9 @@ the same session.
 - Passes if unders beat 52.38% on explore at one-sided p < 0.05 and make a profit on the holdout. That is about 290 and 52 games, so a pass is only a paper rule on watch for October 2027. The rest
   of the first month is printed, not chosen from.
 - Expected: nothing left. The papers are old, and books have had years to read them.
+
+**Do unders win when the total is very high? (#47), pre-registered 2026-12-23 before any run (`lab/studies/high_totals.py`).** From a 2021 paper on 2012-13 to 2018-19 (#37). The eighth test of the session.
+- **Very high** = the closing total is in the top tenth of that season's closing totals on earlier days, once there are 100 of them. Bet the under at the close.
+- Explore 2016-2019, consensus close at -110: it overlaps the paper, so passing here shows only that we can see what it saw. Holdout 2020-2023 (consensus) and 2026-2027 (DraftKings, real prices): new games.
+- Passes if unders beat break-even at one-sided p < 0.05 on both. The top twentieth and top fifth are printed, not chosen from.
+- Expected: something on explore, nothing after the paper came out.
