@@ -109,7 +109,10 @@ function nbaEdgeProject(home, away, lg, neutral, M, rest = {}, playoffs = false)
   const margin = dot(M.coef.margin, [p.margin, ab - hb, cap(rest.home) - cap(rest.away)]);
   const league = (2 * lg.eff * lg.tempo) / 100, x = [hb + ab, playoffs ? 1 : 0];
   const total = league + (M.recent_miss || 0) + dot(M.coef.total, [1, p.total - league, ...x]);
-  const oldTotal = dot(M.coef.old_total, [1, p.total, ...x]);
+  // The paper rules' total was tested on the ratings made with the weights of its day (`M.old`).
+  const old = M.old && M.old.teams[home.team] && M.old.teams[away.team];
+  const before = old ? project(M.old.teams[home.team], M.old.teams[away.team], M.old.league, neutral, M.hca_eff) : p;
+  const oldTotal = dot(M.coef.old_total, [1, before.total, ...x]);
   return { homePts: (total + margin) / 2, awayPts: (total - margin) / 2, poss: p.poss, margin, total, oldTotal };
 }
 

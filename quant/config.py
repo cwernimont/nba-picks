@@ -71,10 +71,25 @@ GAME_MINUTES = 48
 OT_MINUTES = 5
 REGULATION_PERIODS = 4
 # Ratings (quant/data/ratings.py). Tune with evidence from lab/ like any model number.
-# Starting values from lab/findings/2026-12-20-ratings-baseline.md (python -m lab.studies.ratings_backtest).
+# The live weights, from lab/findings/2026-12-23-rating-weights.md (python -m lab.studies.rating_weights). edge.PARAMS was fit
+# on ratings made with these: change both together.
+RATING_WEIGHTS = {
+    "recency": 45.0,           # offense and defense: a game's weight halves every 45 days
+    "recency_tempo": 10.0,     # pace: every 10 days
+    "prior_games": 30.0,       # the preseason prior counts as this many games ...
+    "prior_half_life": 10.0,   # ... halving every 10 games the team has played
+    "prior_games_tempo": 1.25, # the pace prior, which doesn't fade
+    "schedule_power": 0.7,     # opponent adjustment: (league / opponent's rating) to this power
+    "margin_cap": 25.0,        # points per 100 possessions beyond the expected margin that count; the rest is a blowout
+    "opp_three_luck": 0.5,     # share of opponents' 3-point luck taken out of the points a team allowed
+}
+# The weights until 2026-12-23. They still build the preseason prior (python -m quant prior) and the ratings behind the
+# paper rules' totals (edge.OLD_TOTAL, edge.LUCK_TOTAL), which were tested on them. lab/findings/2026-12-20-ratings-baseline.md
 RECENCY = (30, 90, 0.5)        # full weight to 30 days old, sliding to 50% at 90 days and older
 RECENCY_TEMPO = (30, 90, 0.5)  # the same curve, for pace only
 PRIOR_GAMES = 10.0        # the preseason prior counts as this many games
+OLD_RATING_WEIGHTS = {"recency": RECENCY, "recency_tempo": RECENCY_TEMPO, "prior_games": PRIOR_GAMES, "prior_half_life": None,
+                      "prior_games_tempo": PRIOR_GAMES, "schedule_power": 1.0, "margin_cap": None, "opp_three_luck": 0.0}
 PRIOR_REGRESS = 0.4       # last season's final rating is pulled 40% of the way to average
 
 # === Model (quant/model) =======================================================

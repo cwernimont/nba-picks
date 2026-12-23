@@ -68,10 +68,26 @@ The 2019-23 formulas were fit on those same seasons. The openers are set against
 on this holdout before this run. This choice was made without its result. Side by side on 2024-27, live formula: 7.5 games is worth -0.47 [-0.70, -0.23]; both studies get that
 number. With the refit formula it is -0.14 [-0.33, +0.04], and 30 games halving every 10 is -0.43 [-1.02, +0.19]. 7.5 games does no early harm (+0.05 [-0.39, +0.50]) and gains little late (-0.46).
 
-**Verdict:** passes, so it is due to go live under the registration, with one warning: from opening night to about December 20 it is likely to be worse than what we have. This season
-is just past that point. Before next October, test the early weight of the prior again on 2027's later games and 2028; 2024-27 is used up for that question.
+**The early harm was mostly a fault in the study (found while building the live version, after the holdout).** To keep average offense and defense at the league's level, the study set each group of
+teams that had played each other to average, also in seasons with a prior. A team yet to play lost its preseason rating, which misjudged about 30 opening-week games a season. The live code holds one
+level for the whole league and matches the study to 0.005 in every rating after opening week. Same settings, same formula, against the live model:
 
-**Hand-off:** to Data (ratings) and Model (formula).
+| Change in margin squared error [95%] | As studied | Fault fixed |
+|---|---|---|
+| 2024-27, all (4,397) | -2.11 [-3.54, -0.67] | **-2.74 [-4.05, -1.54]** |
+| 2024 / 2025 / 2026 / 2027 so far | -1.9 / -1.8 / -4.4 / +3.0 | -2.1 / -2.9 / -4.1 / -0.2 |
+| 2024-27, first 14 days (421) | +7.98 [+1.43, +15.52] | +1.32 [-1.52, +4.32] |
+| 2024-27, first 60 days (1,642) | +1.92 [-0.10, +4.21] | +0.21 [-1.07, +1.53] |
+| 2020-23, first 60 days (1,738; the settings were chosen here) | -1.13 [-2.96, +0.66] | -1.26 [-2.77, +0.14] |
+| 2024-27, total (4,397) | -5.5 [-8.6, -2.4] | -5.6 [-8.6, -2.6] |
+
+The typical miss goes from 11.22 to 11.16 points on margins and 14.71 to 14.61 on totals. The fix is a repair, not a setting picked for its score, but it was made with the holdout open. Refitting the formula on repaired ratings barely
+moves it (0.9445, 2.2118, 0.1152), so the registered numbers stay.
+
+**Verdict:** promoted (ratings and formula). No better and no worse than before for the first 60 days, clearly better from day 120. Before next October, test the prior's early weight again on 2027's
+later games and 2028; 2024-27 is used up for that question.
+
+**Hand-off:** done in `quant/data/ratings.py` (`config.RATING_WEIGHTS`) and `edge.PARAMS`. The study's `check` and `holdout` compare with the live code of commit 04d129d; run them there.
 - Prior for offense and defense: 30 games x 0.5^(games played / 10). Prior for pace: 1.25 games.
 - Recency: 0.5^(age in days / 45) for offense and defense, 0.5^(age / 10) for pace.
 - Defense: take half of (opponent's 3-pointers made minus attempts x the league's 3P% this season) x 3 out of points allowed. Offense is untouched.
@@ -79,4 +95,4 @@ is just past that point. Before next October, test the early weight of the prior
 - Solve once, cap each game's margin per 100 at 25 beyond what those ratings expected (half off each side), solve again.
 - `PARAMS["margin"] = (0.9472, 2.2301, 0.1057)`, `PARAMS["total"] = (4.1001, 0.832, -0.3323, -7.4926)`. `HCA_EFF` and the recent-miss settings stay.
 - `quant prior` must keep building next season's prior with today's settings: a prior built with the new ones was not tested. The paper rules on `old_total` and `luck_total` read these
-  ratings too, so mark their records at the change.
+  ratings too: they keep the old ratings (`edge.old_ratings`), so each record stays one rule.

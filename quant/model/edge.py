@@ -27,18 +27,18 @@ from quant.model.core import project as efficiency
 
 REST_CAP = 3
 SHRINK_GAMES, ADJUST_SWEEPS = 5.0, 8  # 3P% shrinkage toward the league, opponent-adjustment passes
-# Fit on 2019-2023: the margin by `python -m lab.studies.model_edge fit` (lab/findings/2026-12-20-model-edge.md),
-# the total by `python -m lab.studies.league_level` (lab/findings/2026-12-23-league-level.md). A back-to-back is
+# Fit on 2019-2023 on ratings made with config.RATING_WEIGHTS, by `python -m lab.studies.rating_weights`
+# (lab/findings/2026-12-23-rating-weights.md; the total's shape is 2026-12-23-league-level.md). A back-to-back is
 # worth ~2.2 points of margin, each extra day of rest ~0.1; playoff totals run ~7 lower.
 PARAMS = {
-    "margin": (0.8741, 2.1907, 0.1275),            # efficiency margin; away b2b - home b2b; capped rest gap
-    "total": (3.2502, 0.7953, -0.211, -7.5627),    # 1; efficiency total - league; b2b teams; playoffs
+    "margin": (0.9472, 2.2301, 0.1057),            # efficiency margin; away b2b - home b2b; capped rest gap
+    "total": (4.1001, 0.832, -0.3323, -7.4926),    # 1; efficiency total - league; b2b teams; playoffs
 }
 # The recent miss: this season's misses so far, a game's weight halving every MISS_HALF_LIFE days, shrunk
 # as if MISS_SHRINK more games had missed by nothing. Both chosen on 2019-2023 (same finding).
 MISS_HALF_LIFE, MISS_SHRINK = 10.0, 50.0
 # The total before 2026-12-23, pulled toward a fixed ~240 points. Kept as `proj.old_total` for the paper rules
-# that were tested on it, so each one's record stays one rule.
+# that were tested on it, so each one's record stays one rule. It and LUCK_TOTAL read `old_ratings`, for the same reason.
 OLD_TOTAL = (40.7495, 0.8303, -0.2034, -7.2509)
 
 
@@ -137,6 +137,12 @@ def old_total(home: Rating, away: Rating, lg: League, neutral: bool, h_rest: int
               playoffs: bool = False) -> float:
     p = efficiency(home, away, lg, neutral)
     return sum(b * x for b, x in zip(OLD_TOTAL, features(p.margin, p.total, h_rest, a_rest, playoffs)[1]))
+
+
+def old_ratings(rows: list[dict], season: int, asof: str) -> dict[str, Rating]:
+    """The ratings as the desk made them until 2026-12-23 (`C.OLD_RATING_WEIGHTS`): what the paper rules' totals were tested on."""
+    prof = rt.compute(rows, date.fromisoformat(asof), rt.load_prior(season), weights=C.OLD_RATING_WEIGHTS)
+    return {t: Rating(**{k: p[k] for k in Rating.__dataclass_fields__}) for t, p in prof.items()}
 
 
 def recent_miss(rows: list[dict], season: int, asof: str) -> float:

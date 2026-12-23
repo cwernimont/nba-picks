@@ -78,7 +78,7 @@ def team_profiles(today: date, cross: dict[str, str]) -> dict[str, dict]:
     days rather than stop collecting lines.
     """
     cached = json.loads(C.RATINGS.read_text()) if C.RATINGS.exists() else None
-    if cached and cached.get("date") == today.isoformat():
+    if cached and cached.get("date") == today.isoformat() and cached.get("weights") == C.RATING_WEIGHTS:
         return cached["teams"]
     season = gamelog.season_for(today)
     try:
@@ -95,7 +95,7 @@ def team_profiles(today: date, cross: dict[str, str]) -> dict[str, dict]:
             return cached["teams"]
         raise
     C.RATINGS.write_text(json.dumps(
-        {"date": today.isoformat(), "season": season, "teams": profiles}, indent=1, sort_keys=True))
+        {"date": today.isoformat(), "season": season, "weights": C.RATING_WEIGHTS, "teams": profiles}, indent=1, sort_keys=True))
     played = sum(p["games"] for p in profiles.values()) // 2
     log(f"ratings: {len(profiles)} teams from {played} games (+{added} new)")
     return profiles
@@ -244,8 +244,9 @@ def collect_history(first: int, last: int) -> None:
 
 def last_final(season: int) -> dict[str, dict]:
     """The final ratings of the season before `season`, from its box scores alone: its own prior is
-    left out, so it isn't counted twice (lab/findings/2026-12-18-model-review.md)."""
-    return rt.compute(gamelog.load(season - 1), gamelog.season_days(season - 1)[1] + timedelta(days=1), {})
+    left out, so it isn't counted twice (lab/findings/2026-12-18-model-review.md). Made with the old weights: a prior built
+    with the live ones is untested (lab/findings/2026-12-23-rating-weights.md)."""
+    return rt.compute(gamelog.load(season - 1), gamelog.season_days(season - 1)[1] + timedelta(days=1), {}, weights=C.OLD_RATING_WEIGHTS)
 
 
 def build_prior(season: int) -> None:
