@@ -60,8 +60,8 @@ DESK_FULL_HOURS = (10, 23)        # full `quant run` once an hour, 10 AM through
 SITE_DAY_STARTS = 4               # the page shows last night until 4 AM, then the new day (pipeline.site_today)
 DESK_FULL_MINUTE = 7              # ... at :07, as the old cron did
 DESK_LINES_EVERY = 15             # minutes between `quant lines` passes
-DESK_LINES_EVERY_EVENING = 10     # ... from DESK_EVENING, when the next day's openers post
-DESK_EVENING = (18, 24)           # 6 PM to midnight ET
+DESK_LINES_EVERY_EVENING = 3      # ... inside DESK_EVENING, when openers post: a phone alert is only as fast as our next look
+DESK_EVENING = (15, 26)           # 3 PM to 2 AM ET (hours past 24 are the next morning)
 SEASON_WINDOWS = {2020: ("2019-10-01", "2020-10-15"), 2021: ("2020-12-01", "2021-07-25")}
 # ESPN's season type for an event: 1 preseason, 2 regular season, 3 playoffs, 5 play-in. Only these
 # are collected, rated, projected and bet (preseason and the All-Star game are not).

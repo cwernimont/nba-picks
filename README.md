@@ -46,7 +46,7 @@ ESPN box scores ─► our ratings ─► edge model ───┼─► shadow b
    playoff totals run about 7 points under the regular season. Totals follow what the league is
    scoring now and how far our recent totals missed ([finding](lab/findings/2026-12-23-league-level.md)). It beats the plain efficiency
    model on margin and total error, explore and holdout.
-3. **Lines**: the desk records DraftKings quotes for the next two days every 10-15 minutes. A game's first quote is the opener. Every quote passes a guard that rejects
+3. **Lines**: the desk records DraftKings quotes for the next two days every 3-15 minutes. A game's first quote is the opener. Every quote passes a guard that rejects
    spreads contradicting the book's own moneyline.
 4. **Shadow book** (`quant/betting/shadow.py`): 12 rules (3 retired) post flat 1u paper picks at the real
    DraftKings price, even while picks are paused.
@@ -111,7 +111,7 @@ the `picks.csv` and `shadow.csv` ledgers, `snapshots/<day>.json`, `ratings.json`
   dispatches its successor.
   - Full run at :07 every hour, 10:07 AM to 11:07 PM ET: refreshes ratings, grades results,
     projects the slate, posts paper picks (and real ones, if any rule is live), records line moves.
-  - Lines only (about 30 seconds) every 15 minutes in between, every 10 from 6 PM to midnight ET.
+  - Lines only (about 30 seconds) every 15 minutes in between, every 3 from 3 PM to 2 AM ET.
   - Every step is pushed to `store` as it finishes.
   - Crons every 2 hours restart a desk that stopped; out of season, one pass a day.
 - `.github/workflows/deploy.yml`: rebuilds the site from `store` and publishes it to Pages after

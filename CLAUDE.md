@@ -90,7 +90,7 @@ Cloud sessions for this repo start with R, sqlite3 and the Python stats kit prei
 ```bash
 python -m quant run [--date YYYY-MM-DD]   # whole pipeline, idempotent
 python -m quant lines [--days N]          # lines only: record today's + next N days' quotes (openers)
-python -m quant desk [--dry-run]          # production loop: lines every 10-15 min, run hourly, push store
+python -m quant desk [--dry-run]          # production loop: lines every 3-15 min, run hourly, push store
 python -m quant export [--preview]        # rebuild warehouse + site/ (--preview fetches tomorrow's slate)
 python -m quant prior --season YYYY       # each October: preseason ratings prior from last season
 python -m quant sql lab/sql/edge_buckets.sql   # query the warehouse
@@ -103,7 +103,7 @@ Production is the desk (`.github/workflows/pipeline.yml`, `quant/data/desk.py`),
 NCAAB desk's. In season (October through June), one GitHub job loops for about 5h40m and then
 starts its successor, because GitHub drops most scheduled runs. Each job:
 - runs the full pipeline at :07 every hour from 10:07 AM to 11:07 PM ET;
-- runs `quant lines` every 15 minutes in between (every 10, 6 PM to midnight);
+- runs `quant lines` every 15 minutes in between (every 3, 3 PM to 2 AM, when openers post);
 - pushes to `store` after each step.
 
 `.github/workflows/deploy.yml` publishes the site after each full run, each new bet and every merge to main.
