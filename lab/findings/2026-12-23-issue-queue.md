@@ -29,6 +29,8 @@ show that a setting we already use does no harm.
 
 - First-week unders won 50.9% of 289 in 2018-2023 (return -2.9% [-12.6%, +6.4%]). The finals landed 0.4 points *above* the line. The holdout stayed closed.
 - Week two won 55.5% of 301, p 0.14. That is what one lucky week in four looks like, so it opens no issue.
+- **Not independent:** another session tested the first 14 days of 2018-2021 the same day (`lab/studies/early_unders.py`: 53.0% of 387, p 0.12, fails). The two share games, so count them as one
+  piece of evidence.
 
 ## Do unders win when the total is very high? (#47) Dead
 `python -m lab.studies.high_totals`. From a 2021 paper on 2012-13 to 2018-19.
