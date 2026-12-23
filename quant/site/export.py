@@ -12,7 +12,7 @@ from datetime import date, datetime, timezone
 from quant import config as C
 from quant import model, research
 from quant.betting.ledger import Pick
-from quant.data import espn, gamelog, snapshots as slate
+from quant.data import espn, gamelog, ratings as rt, snapshots as slate
 
 WEB = C.WEB
 # R&D's curated positive-outlier board, committed on main and refreshed by
@@ -111,6 +111,8 @@ def model_doc(today: date) -> dict:
         season = gamelog.season_for(today)
         rows = gamelog.load(season) if gamelog.path(season).exists() else []
         doc["coef"] = {**{k: list(v) for k, v in edge.PARAMS.items()}, "old_total": list(edge.OLD_TOTAL)}
+        old = edge.old_ratings(rows, season, today.isoformat())  # what the paper rules' total reads
+        doc["old"] = {"league": asdict(rt.league(old)), "teams": {t: {k: getattr(r, k) for k in ("adjoe", "adjde", "adjt")} for t, r in old.items()}} if old else None
         doc["recent_miss"] = round(edge.recent_miss(rows, season, today.isoformat()), 3)
     return doc
 

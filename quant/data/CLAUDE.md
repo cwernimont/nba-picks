@@ -22,10 +22,10 @@ Shapes are in `docs/CONTRACTS.md`.
   saved `ratings.json` for up to `STALE_RATINGS_DAYS`.
 - The ratings are ours, the same tempo-free engine as the NCAAB desk's, tuned
   for the NBA: possessions use 0.44 x FTA, pace is per 48 minutes plus 5 per overtime, and the
-  Pythagorean exponent is 14. The method lives in the `ratings.py` docstring. Changing `RECENCY`,
-  `RECENCY_TEMPO`, `PRIOR_GAMES`, `PRIOR_REGRESS` or the formula needs a lab study: the baseline is
-  `lab/findings/2026-12-20-ratings-baseline.md`, the check is
-  `python -m lab.studies.ratings_backtest [--grid]`.
+  Pythagorean exponent is 14. The method lives in the `ratings.py` docstring. Changing `RATING_WEIGHTS`, `PRIOR_REGRESS` or the
+  formula needs a lab study and a refit of `edge.PARAMS` in the same PR: the evidence is `lab/findings/2026-12-23-rating-weights.md`
+  (before it, `2026-12-20-ratings-baseline.md`). `OLD_RATING_WEIGHTS` still make the preseason prior (`pipeline.last_final`) and
+  the ratings the paper totals rules were tested on (`edge.old_ratings`): don't tune them.
 - ESPN's box scores are not equally good in every season (`lab/findings/2026-12-20-history.md`).
   A game with no box, or a corrupt one (`gamelog.box_ok`: under `MIN_TO` turnovers or `MIN_AST`
   assists for a team, as in all of 2017-18), is kept as a *score-only* row: score, lines and

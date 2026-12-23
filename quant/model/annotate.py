@@ -3,7 +3,7 @@ from datetime import date, timedelta
 
 from quant import config as C
 from quant.data import gamelog, snapshots as slate
-from quant.data.ratings import League, Rating, ratings_from_profiles
+from quant.data.ratings import League, Rating, league, ratings_from_profiles
 from quant.model import edge
 from quant.model.core import Projection, calibrate, project, scaled
 
@@ -30,6 +30,8 @@ def annotate(snap: dict, fallback: dict | None = None) -> None:
         last[team] = max(day, last.get(team, ""))  # the evening before, tonight's games aren't in the log
     luck = edge.shooting(rows, snap["date"]) if todo and C.PROJECTION == "edge" else None
     miss = edge.recent_miss(rows, snap["season"], snap["date"]) if todo and C.PROJECTION == "edge" else 0.0
+    old = edge.old_ratings(rows, snap["season"], snap["date"]) if todo else {}
+    old_lg = league(old) if old else lg
     for rec in todo:
         h, a = Rating(**rec["ratings"]["home"]), Rating(**rec["ratings"]["away"])
         hr, ar = edge.rest_from(last, h.team, snap["date"]), edge.rest_from(last, a.team, snap["date"])
@@ -38,11 +40,12 @@ def annotate(snap: dict, fallback: dict | None = None) -> None:
         if C.PROJECTION == "edge":
             margin, total = edge.project(h, a, lg, rec["neutral"], hr, ar, playoffs, miss)
             p = Projection((total + margin) / 2, (total - margin) / 2, p.poss)
+        ho, ao = old.get(h.team, h), old.get(a.team, a)
         rec["proj"] = {"home_pts": round(p.home_pts, 2), "away_pts": round(p.away_pts, 2),
                        "poss": round(p.poss, 2), "margin": round(p.margin, 2), "total": round(p.total, 2),
                        "rest": {"home": hr, "away": ar},
-                       "recent_miss": round(miss, 2), "old_total": round(edge.old_total(h, a, lg, rec["neutral"], hr, ar, playoffs), 2),
-                       "luck_total": round(edge.luck_total(h, a, lg, rec["neutral"], hr, ar, playoffs, luck), 2) if luck else None}
+                       "recent_miss": round(miss, 2), "old_total": round(edge.old_total(ho, ao, old_lg, rec["neutral"], hr, ar, playoffs), 2),
+                       "luck_total": round(edge.luck_total(ho, ao, old_lg, rec["neutral"], hr, ar, playoffs, luck), 2) if luck else None}
     snap["calibration"] = slate_calibration(snap)
     if fallback:  # openers trickle in: until a market has a slate's worth, use the last slate's scale
         for n, keys in (("n_spread", ("spread_scale", "eff_spread_scale")), ("n_total", ("total_scale", "eff_total_scale"))):

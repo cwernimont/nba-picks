@@ -39,7 +39,8 @@ ESPN box scores ─► our ratings ─► edge model ───┼─► shadow b
    SOS and net rating.
    - Computed once a day from every NBA box score of the season (`quant/data/ratings.py`).
    - NBA possessions use 0.44 × FTA, and pace is per 48 minutes.
-   - A preseason prior from last season fades out over the first weeks.
+   - A preseason prior from last season fades out over the first months; blowouts and opponents' hot shooting count less
+     ([rating weights](lab/findings/2026-12-23-rating-weights.md)).
    - Home court is about 1.1 points ([ratings baseline](lab/findings/2026-12-20-ratings-baseline.md)).
 2. **Projection** (`quant/model/edge.py`): the efficiency model plus the schedule. A team on
    the second night of a back-to-back gives up about 2.2 points, rest days count a little, and

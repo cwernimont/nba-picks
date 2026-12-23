@@ -12,6 +12,7 @@ import json
 import subprocess
 import sys
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 
 from quant import config as C
@@ -31,18 +32,20 @@ console.log(JSON.stringify(cases.map((c) => {
 """
 
 
-def cases(snap: dict, miss: float) -> list[dict]:
+def cases(snap: dict, miss: float, old: dict | None) -> list[dict]:
     lg = League(**snap["league"])
+    old_lg = League(**old["league"]) if old else lg
     out = []
     for rec in snap["games"].values():
         h, a = Rating(**rec["ratings"]["home"]), Rating(**rec["ratings"]["away"])
         rest = (rec.get("proj") or {}).get("rest") or {}
         playoffs = rec.get("season_type") == 3
         m, t = edge.project(h, a, lg, rec["neutral"], rest.get("home"), rest.get("away"), playoffs, miss)
-        old = edge.old_total(h, a, lg, rec["neutral"], rest.get("home"), rest.get("away"), playoffs)
+        ho, ao = (replace(r, **old["teams"][r.team]) if old else r for r in (h, a))
+        before = edge.old_total(ho, ao, old_lg, rec["neutral"], rest.get("home"), rest.get("away"), playoffs)
         out.append({"game": f"{a.team} at {h.team}", "home": rec["ratings"]["home"], "away": rec["ratings"]["away"],
                     "neutral": rec["neutral"], "date": snap["date"], "league": snap["league"],
-                    "rest": rest, "playoffs": playoffs, "py": [m, t, old]})
+                    "rest": rest, "playoffs": playoffs, "py": [m, t, before]})
     return out
 
 
@@ -53,7 +56,8 @@ def main(argv: list[str]) -> int:
     if not path or not path.exists() or not model.exists():
         print("need a snapshot and site/data/model.json (run `python -m quant export`)")
         return 2
-    cs = cases(json.loads(path.read_text()), json.loads(model.read_text()).get("recent_miss", 0.0))
+    M = json.loads(model.read_text())
+    cs = cases(json.loads(path.read_text()), M.get("recent_miss", 0.0), M.get("old"))
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump(cs, f)
     stats = (C.WEB / "js" / "stats.js").resolve().as_uri()

@@ -9,12 +9,18 @@ The method is the standard tempo-free one (the NCAAB desk uses the same engine):
    offense scaled by how good each opponent's defense is (league / opp AdjD),
    with home court removed. AdjD and tempo work the same way. Solved by
    iterating until nothing moves.
-3. Recent games count more: full weight for `RECENCY[0]` days, sliding to `RECENCY[2]`
-   at `RECENCY[1]` days (`RECENCY_TEMPO` for pace; they can differ).
-4. Early season, each team starts from a prior (last season's final rating,
-   pulled toward average) worth a few games; it fades as real games pile up.
-5. Barthag (kept as the field name the NCAAB desk uses) = chance of beating an average
+3. Recent games count more: a game's weight halves every 45 days (every 10 for pace).
+4. Each team starts from a prior (last season's final rating, pulled toward average)
+   worth 30 games, which halves every 10 games played (pace: 1.25 games, no fade).
+5. Luck and blowouts count less: half of opponents' 3-point luck comes out of the points
+   a team allowed, and a margin more than 25 per 100 possessions beyond what the ratings
+   expected is cut to 25 (a second solve). Opponents are adjusted for at the power 0.7.
+6. Barthag (kept as the field name the NCAAB desk uses) = chance of beating an average
    team on a neutral floor = AdjO^14 / (AdjO^14 + AdjD^14), the NBA's Pythagorean exponent.
+
+The numbers are `config.RATING_WEIGHTS` (lab/findings/2026-12-23-rating-weights.md). `compute(..., weights=
+C.OLD_RATING_WEIGHTS)` gives the ratings as they were before 2026-12-23: they still build the preseason
+prior and feed the paper rules that were tested on them.
 
 Profiles also carry the four factors and shooting splits (raw season totals),
 strength of schedule, net rating, and the record within the conference (East/West).
@@ -131,8 +137,11 @@ def pace(poss: float, periods: int) -> float:
     return poss * C.GAME_MINUTES / (C.GAME_MINUTES + C.OT_MINUTES * ot)
 
 
-def recency(age_days: int, curve: tuple | None = None) -> float:
-    full, floor_at, floor = curve or C.RECENCY
+def recency(age_days: int, curve: tuple | float) -> float:
+    """A game's weight at this age: `curve` is a half-life in days, or (full weight to, floor from, floor)."""
+    if not isinstance(curve, tuple):
+        return 0.5 ** (age_days / curve)
+    full, floor_at, floor = curve
     if age_days <= full:
         return 1.0
     return max(floor, 1 - (1 - floor) * (age_days - full) / (floor_at - full))
@@ -144,13 +153,13 @@ def barthag(o: float, d: float) -> float:
 
 def compute(rows: list[dict], asof: date, prior: dict[str, dict] | None = None,
             conf_labels: dict[str, str] | None = None,
-            warm: dict[str, dict] | None = None) -> dict[str, dict]:
-    """Team profiles from every game in `rows` played before `asof`.
+            warm: dict[str, dict] | None = None, weights: dict | None = None) -> dict[str, dict]:
+    """Team profiles from every game in `rows` played before `asof`. `weights`: default `C.RATING_WEIGHTS`.
 
     `warm`: optional earlier profiles (e.g. yesterday's) to start the solver from.
     It only changes how fast the answer is found, not the answer (within SOLVE_TOL).
     """
-    prior = prior or {}
+    prior, W = prior or {}, weights or C.RATING_WEIGHTS
     labels = conf_labels or {}
     k = C.HCA_EFF
     games = [r for r in rows if r["date"] < asof.isoformat() and r.get("h_fga") is not None]  # skip score-only rows
@@ -164,7 +173,7 @@ def compute(rows: list[dict], asof: date, prior: dict[str, dict] | None = None,
         poss = (possessions(r, "h") + possessions(r, "a")) / 2
         pace_ = pace(poss, r["periods"])
         age = (asof - date.fromisoformat(r["date"])).days
-        w, wt = recency(age), recency(age, C.RECENCY_TEMPO)
+        w, wt = recency(age, W["recency"]), recency(age, W["recency_tempo"])
         tot_pts += r["h_pts"] + r["a_pts"]
         tot_poss += 2 * poss
         paces.append(pace_)
@@ -187,7 +196,15 @@ def compute(rows: list[dict], asof: date, prior: dict[str, dict] | None = None,
         return {}
 
     teams = set(obs) | set(prior)
-    o, d, tp = _solve(teams, obs, prior, lg_e, lg_t, k, warm or {})
+    if W["opp_three_luck"] and games:
+        made, att = (sum(r["h_" + x] + r["a_" + x] for r in games) for x in ("tpm", "tpa"))
+        for gs in obs.values():
+            for g in gs:  # points opponents scored by shooting threes better than the league does
+                g["de"] -= W["opp_three_luck"] * 300 * (g["them"]["tpm"] - g["them"]["tpa"] * made / att) / g["poss"]
+    o, d, tp = _solve(teams, obs, prior, lg_e, lg_t, k, warm or {}, W)
+    if W["margin_cap"]:
+        _cap_blowouts(obs, o, d, lg_e, k, W["margin_cap"])
+        o, d, tp = _solve(teams, obs, prior, lg_e, lg_t, k, {t: {"adjoe": o[t], "adjde": d[t], "adjt": tp[t]} for t in teams}, W)
 
     bart = {t: barthag(o[t], d[t]) for t in teams}
     order = sorted(teams, key=lambda t: -bart[t])
@@ -216,7 +233,18 @@ SOLVE_TOL = 1e-4   # stop when no rating moves more than this between sweeps
 SOLVE_MAX = 500
 
 
-def _solve(teams, obs, prior, lg_e, lg_t, k, warm):
+def _cap_blowouts(obs, o, d, lg_e, k, cap):
+    """Cut the part of each game's margin more than `cap` per 100 possessions from the expected one, half off each side."""
+    for t, gs in obs.items():
+        for g in gs:
+            x, hf, ha = g["opp"], (1 + k * g["venue"]) ** 2, (1 - k * g["venue"]) ** 2
+            miss = (g["oe"] - g["de"]) - (o[t] * d[x] * hf - o[x] * d[t] * ha) / lg_e
+            extra = (miss - max(-cap, min(cap, miss))) / 2
+            g["oe"] -= extra
+            g["de"] += extra
+
+
+def _solve(teams, obs, prior, lg_e, lg_t, k, warm, W):
     """Fixed point of AdjO / AdjD / tempo given every team's games.
 
     o_t = mean over games of raw offense * league / opponent AdjD (home court removed),
@@ -231,8 +259,11 @@ def _solve(teams, obs, prior, lg_e, lg_t, k, warm):
     Only products AdjO x opponent AdjD enter the equations, so without a prior to anchor
     them, AdjO / c and AdjD * c solve them equally well for any c. Then the level is
     pinned at mean AdjO = mean AdjD (the usual convention), which makes the answer
-    unique and independent of the starting point.
+    unique and independent of the starting point. With a prior that fades, the anchor
+    fades too, and luck taken out of defense alone would shift one level against the
+    other: mean AdjO and mean AdjD are then both held at the league's efficiency.
     """
+    power, hold = W["schedule_power"], bool(W["prior_half_life"] or W["opp_three_luck"])
     names = sorted(teams)
     ix = {t: i for i, t in enumerate(names)}
     n = len(names)
@@ -241,16 +272,17 @@ def _solve(teams, obs, prior, lg_e, lg_t, k, warm):
     for t in names:
         gs = obs.get(t, ())
         pr = prior.get(t)
-        w0 = C.PRIOR_GAMES if pr else 0.0
+        w0 = W["prior_games"] * (0.5 ** (len(gs) / W["prior_half_life"]) if W["prior_half_life"] else 1.0) if pr else 0.0
+        wp = W["prior_games_tempo"] if pr else 0.0
         opp.append([ix[g["opp"]] for g in gs])
-        ao.append([g["w"] * g["oe"] / hf[g["venue"]] * lg_e for g in gs])
-        ad.append([g["w"] * g["de"] / hf[-g["venue"]] * lg_e for g in gs])
+        ao.append([g["w"] * g["oe"] / hf[g["venue"]] * lg_e ** power for g in gs])
+        ad.append([g["w"] * g["de"] / hf[-g["venue"]] * lg_e ** power for g in gs])
         at.append([g["wt"] * g["pace"] * lg_t for g in gs])
         base_o.append(w0 * pr["adjoe"] if pr else 0.0)
         base_d.append(w0 * pr["adjde"] if pr else 0.0)
-        base_t.append(w0 * pr["adjt"] if pr else 0.0)
+        base_t.append(wp * pr["adjt"] if pr else 0.0)
         sw.append(w0 + sum(g["w"] for g in gs))
-        swt.append(w0 + sum(g["wt"] for g in gs))
+        swt.append(wp + sum(g["wt"] for g in gs))
 
     def start(t, key, fallback):
         src = warm.get(t) or prior.get(t)
@@ -261,11 +293,14 @@ def _solve(teams, obs, prior, lg_e, lg_t, k, warm):
     div, sqrt = operator.truediv, math.sqrt
     rng = range(n)
     for _ in range(SOLVE_MAX):
-        og, dg, tg = o.__getitem__, d.__getitem__, tp.__getitem__
+        og, dg, tg = [x ** power for x in o].__getitem__, [x ** power for x in d].__getitem__, tp.__getitem__
         no = [sqrt(o[i] * (base_o[i] + sum(map(div, ao[i], map(dg, opp[i])))) / sw[i]) for i in rng]
         nd = [sqrt(d[i] * (base_d[i] + sum(map(div, ad[i], map(og, opp[i])))) / sw[i]) for i in rng]
         nt = [sqrt(tp[i] * (base_t[i] + sum(map(div, at[i], map(tg, opp[i])))) / swt[i]) for i in rng]
-        if not prior:
+        if hold:
+            co, cd = lg_e * n / sum(no), lg_e * n / sum(nd)
+            no, nd = [x * co for x in no], [x * cd for x in nd]
+        elif not prior:
             c = sqrt(sum(nd) / sum(no))
             no = [x * c for x in no]
             nd = [x / c for x in nd]
