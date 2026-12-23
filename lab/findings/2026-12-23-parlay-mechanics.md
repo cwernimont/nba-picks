@@ -60,7 +60,7 @@ Profit boost needed to break even (even split / power). Every added leg raises i
 | +110 to +149 | 8% / 10% | 11% / 14% | 14% / 19% | 19% / 25% | 28% / 38% | 51% / 70% |
 | +200 to +299 | 6% / 14% | 9% / 22% | 14% / 33% | 18% / 46% | 28% / 75% | 51% / 154% |
 
-DraftKings favorites of -149 to -110 returned -11% (332 legs, give or take 10), worse than either method says. Few games, but don't rely on that half of the range alone.
+DraftKings favorites of -149 to -110 returned -11% (332 legs, give or take 10), worse than either method says. Luck can explain it (2026-12-23-parlay-boosts.md), but three of them with a 30% boost lost, so never build a ticket from favorites only.
 
 What published offers are worth per unit staked on their best same-price ticket, by the worse of the two methods. The terms come from search extracts of the linked pages, which could not be
 opened from here: check them in the app. Many were for other sports or have ended. Three legs reach +400 at about -140 each or longer.
@@ -108,8 +108,10 @@ Exact arithmetic, not results: 480 legs that pay -200, one unit a leg, the same 
 - **A parlay beats singles in three cases:** a boost or refund is offered only on parlays; the book caps each bet and the singles are already at the cap (3 legs worth +5% make +0.150u as
   singles, and a ticket on top adds +0.158u); or money is short and swings don't matter. The last two need legs that win on their own.
 
-**Verdict:** dead for test C. Stacking multiplies what a leg is worth and adds nothing to it. Bet a parlay only for a boost of 30% or more, or a refund on any loss: the fewest legs allowed, each
-about -150 to +150, from different games. Stake the offer's maximum or a quarter of the best stake (about 0.3% of the bankroll for a 30% boost), whichever is less.
+**Verdict:** dead for test C. Stacking multiplies what a leg is worth and adds nothing to it. Bet a parlay only for a boost of 30% or more, or a refund on any loss: the fewest legs allowed (one, if the offer allows it), each
+about -150 to +150, from different games, sides drawn at random and not all favorites, and only where the two sides' implied chances add to 106% or less. Stake the offer's maximum or a quarter of
+the best stake (about 0.3% of the bankroll for a 30% boost), whichever is less. Checked on real results in [boosted parlays](2026-12-23-parlay-boosts.md): at DraftKings alone 3-leg boosts have not
+shown an NBA profit (102 tickets), and three games in that price range came on only 41 of 238 days (107 at -200 to +200).
 
 **Not checked:** most offers' maximum stakes (shown only after login), which offers the owner gets, and prices at any book but DraftKings.
 
