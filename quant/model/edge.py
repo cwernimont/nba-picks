@@ -7,34 +7,46 @@ schedule moves results in ways those season averages can't see, so the edge mode
    the season game log as of the morning. Tired teams score less and allow more; the margin
    and total terms are fit on results (`python -m lab.studies.model_edge fit`).
 2. **Playoffs.** Playoff games run slower and lower-scoring than the regular season.
+3. **The league's scoring.** Totals are pulled toward what the league is scoring now, not a fixed
+   number, and corrected by how far recent totals missed (`recent_miss`).
 
 margin = b_eff * efficiency margin + b_b2b * (away b2b - home b2b) + b_rest * (home rest - away rest, each capped at 3)
-total  = c0 + c_eff * efficiency total + c_b2b * (b2b teams) + c_playoff * playoffs
+total  = league + c0 + c_eff * (efficiency total - league) + c_b2b * (b2b teams) + c_playoff * playoffs + recent miss
+         (league = points in an average game: league efficiency x pace)
 
 Coefficients were fit on 2019-2023 results only (never on lines); 2024-2027 grade them
-(lab/findings/2026-12-20-model-edge.md). Standard library only.
+(lab/findings/2026-12-20-model-edge.md, lab/findings/2026-12-23-league-level.md). Standard library only.
 """
+from collections import defaultdict
 from datetime import date
 
 from quant import config as C
+from quant.data import ratings as rt
 from quant.data.ratings import League, Rating, possessions
 from quant.model.core import project as efficiency
 
 REST_CAP = 3
 SHRINK_GAMES, ADJUST_SWEEPS = 5.0, 8  # 3P% shrinkage toward the league, opponent-adjustment passes
-# Fit by `python -m lab.studies.model_edge fit` on 2019-2023, 6,247 games (lab/findings/2026-12-20-model-edge.md):
-# a back-to-back is worth ~2.2 points of margin, each extra day of rest ~0.1; playoff totals run ~7 lower.
+# Fit on 2019-2023: the margin by `python -m lab.studies.model_edge fit` (lab/findings/2026-12-20-model-edge.md),
+# the total by `python -m lab.studies.league_level` (lab/findings/2026-12-23-league-level.md). A back-to-back is
+# worth ~2.2 points of margin, each extra day of rest ~0.1; playoff totals run ~7 lower.
 PARAMS = {
-    "margin": (0.8741, 2.1907, 0.1275),             # efficiency margin; away b2b - home b2b; capped rest gap
-    "total": (40.7495, 0.8303, -0.2034, -7.2509),   # 1; efficiency total; b2b teams; playoffs
+    "margin": (0.8741, 2.1907, 0.1275),            # efficiency margin; away b2b - home b2b; capped rest gap
+    "total": (3.2502, 0.7953, -0.211, -7.5627),    # 1; efficiency total - league; b2b teams; playoffs
 }
+# The recent miss: this season's misses so far, a game's weight halving every MISS_HALF_LIFE days, shrunk
+# as if MISS_SHRINK more games had missed by nothing. Both chosen on 2019-2023 (same finding).
+MISS_HALF_LIFE, MISS_SHRINK = 10.0, 50.0
+# The total before 2026-12-23, pulled toward a fixed ~240 points. Kept as `proj.old_total` for the paper rules
+# that were tested on it, so each one's record stays one rule.
+OLD_TOTAL = (40.7495, 0.8303, -0.2034, -7.2509)
 
 
-# The same total with 3-point luck as its own terms, fit on the same games by
+# The old total with 3-point luck as its own terms, fit on the same games by
 # `python -m lab.studies.luck_factors`: about 80% of the points a team's (and its opponents') 3P%
 # has added above the league's is taken back out. Shadow rule edge-luck-total-open only
 # (lab/findings/2026-12-22-luck-totals.md).
-LUCK_TOTAL = (12.3012, 0.9588, -0.1647, -7.0238, -0.7636, -0.8496)  # PARAMS["total"]'s four; own 3P luck; opponents' 3P luck
+LUCK_TOTAL = (12.3012, 0.9588, -0.1647, -7.0238, -0.7636, -0.8496)  # OLD_TOTAL's four; own 3P luck; opponents' 3P luck
 
 
 def rest_days(rows: list[dict], team: str, day: str) -> int | None:
@@ -113,9 +125,39 @@ def luck_total(home: Rating, away: Rating, lg: League, neutral: bool, h_rest: in
 
 
 def project(home: Rating, away: Rating, lg: League, neutral: bool, h_rest: int | None,
-            a_rest: int | None, playoffs: bool = False, params: dict | None = None) -> tuple[float, float]:
-    """(margin, total) from the edge model."""
-    params = params or PARAMS
-    p = efficiency(home, away, lg, neutral)
+            a_rest: int | None, playoffs: bool = False, miss: float = 0.0) -> tuple[float, float]:
+    """(margin, total) from the edge model. `miss`: that morning's `recent_miss`."""
+    p, league = efficiency(home, away, lg, neutral), 2 * lg.eff * lg.tempo / 100
     m, t = features(p.margin, p.total, h_rest, a_rest, playoffs)
-    return (sum(b * x for b, x in zip(params["margin"], m)), sum(b * x for b, x in zip(params["total"], t)))
+    t[1] -= league
+    return (sum(b * x for b, x in zip(PARAMS["margin"], m)), league + miss + sum(b * x for b, x in zip(PARAMS["total"], t)))
+
+
+def old_total(home: Rating, away: Rating, lg: League, neutral: bool, h_rest: int | None, a_rest: int | None,
+              playoffs: bool = False) -> float:
+    p = efficiency(home, away, lg, neutral)
+    return sum(b * x for b, x in zip(OLD_TOTAL, features(p.margin, p.total, h_rest, a_rest, playoffs)[1]))
+
+
+def recent_miss(rows: list[dict], season: int, asof: str) -> float:
+    """How many points this season's totals have been missing by lately: actual minus ours over the games
+    before `asof`, each projected again from the ratings of its own morning. 0 when the season starts."""
+    by, last, warm = defaultdict(list), {}, None
+    for r in rows:
+        if r["date"] < asof:
+            by[r["date"]].append(r)
+    prior, today, missed, weight = rt.load_prior(season), date.fromisoformat(asof), 0.0, MISS_SHRINK
+    for day in sorted(by):
+        d = date.fromisoformat(day)
+        warm = rt.compute(rows, d, prior, warm=warm) or warm
+        if warm and len(warm) >= 30:
+            # Not `ratings_from_profiles`: its sanity check is for tonight's games, and one odd October day must not stop a run.
+            teams = {t: Rating(**{k: p[k] for k in Rating.__dataclass_fields__}) for t, p in warm.items()}
+            lg, w = rt.league(teams), 0.5 ** ((today - d).days / MISS_HALF_LIFE)
+            for r in by[day]:
+                if r["home"] in teams and r["away"] in teams:
+                    rest = (rest_from(last, r["home"], day), rest_from(last, r["away"], day))
+                    ours = project(teams[r["home"]], teams[r["away"]], lg, r["neutral"], *rest, r["season_type"] == 3)[1]
+                    missed, weight = missed + w * (r["h_pts"] + r["a_pts"] - ours), weight + w
+        last.update({t: day for r in by[day] for t in (r["home"], r["away"])})
+    return missed / weight

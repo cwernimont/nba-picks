@@ -537,6 +537,8 @@ def fires(snap: dict, rules: list[Rule], skip=lambda rec, rule: False, teams: Te
             continue
         # Rules see the projection they were replayed on: raw unless SHADOW_CALIBRATED.
         proj = (calibrated(rec, cal if C.SHADOW_CALIBRATED else RAW) if rec.get("proj") and cal else None)
+        # Total rules read the total they were tested on (edge.OLD_TOTAL), not the one it was replaced by.
+        old = (rec.get("proj") or {}).get("old_total")
         opened = _state(lines["first"])
         bo = lines.get("open") or {}
         for k in ("home_spread", "total"):  # the book's own opener, when it has one
@@ -560,7 +562,7 @@ def fires(snap: dict, rules: list[Rule], skip=lambda rec, rule: False, teams: Te
                 continue
             g = view(day=snap["date"], game_id=rec["id"], home=rec["home"], away=rec["away"],
                      neutral=rec["neutral"], entry=_state(state), opened=opened,
-                     m=proj.margin if proj else None, t=proj.total if proj else None,
+                     m=proj.margin if proj else None, t=None if not proj else proj.total if old is None or C.SHADOW_CALIBRATED else old,
                      h=teams.context(rec["home"]), a=teams.context(rec["away"]),
                      h_conf=hr.get("conf") or teams.conf.get(rec["home"], ""),
                      a_conf=ar.get("conf") or teams.conf.get(rec["away"], ""),

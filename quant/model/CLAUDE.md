@@ -28,11 +28,15 @@ lab protocol, then land here as code.
 
 ## Known issues
 - Projection is `PROJECTION = "edge"` (`edge.py`): the efficiency model plus back-to-backs,
-  capped rest and a playoff term on totals, fit on 2019-2023 results (`edge.PARAMS`, refit with
-  `python -m lab.studies.model_edge fit`). A back-to-back is worth ~2.2 points; playoff totals
+  capped rest and a playoff term on totals, fit on 2019-2023 results (`edge.PARAMS`; refit the margin with
+  `python -m lab.studies.model_edge fit`, the total with `python -m lab.studies.league_level`). A back-to-back is worth ~2.2 points; playoff totals
   run ~7 under; the raw efficiency margin is ~13% too wide (b_eff 0.87). Rest comes from the
   season game log as of the morning (`edge.last_played`) and is frozen in `proj.rest`.
   `web/js/stats.js` `edgeProject()` mirrors it from `model.json` (`python -m quant.site.parity`).
+- Totals follow the league (from 2026-12-23): pulled toward the league's current scoring, plus how far this
+  season's totals have been missing lately (`edge.recent_miss`, recomputed from the game log, half-life 10 days).
+  They used to be pulled toward a fixed ~240 points and ran 3.8 high this season (2026-12-23-league-level.md).
+  The old total is saved as `proj.old_total`: the paper rules `edge-total-*` were tested on it and keep it.
 - Home court is small in the NBA and shrinking: HCA_EFF 0.005 (~1.1 points). Recent seasons
   still run ~0.3-0.9 points less home-friendly than the model (2026-12-20-ratings-baseline.md).
 - No edge at the close (gap share ~0 at the consensus and DraftKings closes), hence
