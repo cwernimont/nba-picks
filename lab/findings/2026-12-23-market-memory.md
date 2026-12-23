@@ -19,6 +19,6 @@ corrected again. Expected to help the NBA more than college, because who plays d
 - **Test B, betting the close back toward the market number (or against it):** fails explore in both markets (best 53.3% on 227 spreads, p = 0.16). The holdout was not opened.
 
 **Seen on the way, not a test:** the predicted-move totals look better than when that study ran on 2026-12-22 (-1.0% on 72 bets). Our total has changed twice since (league scoring, new rating weights), and
-both changes were checked on these same seasons. It is in `lab/QUEUE.md` as a question to register properly.
+both changes were checked on these same seasons. It is an open `study` issue, to register properly.
 
 **Verdict:** dead. The college desk's spreads passed the same test; that doesn't carry over.

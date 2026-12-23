@@ -9,8 +9,6 @@ model lines, open/first/closing lines, results), the ledger, and `data/ratings.j
 Get it locally with `git fetch origin store && git worktree add data store`.
 **Feeds:** Model and Betting through evidence-backed `handoff` issues; Site through the Research tab.
 
-**What's next:** `QUEUE.md`, the dated tests that are due and the next ideas. Start there, and update it before you finish.
-
 ## The protocol (why most "edges" are noise)
 
 1. **Write the hypothesis first.** Every open idea is a `study` issue: that's the queue. Before you run one,
