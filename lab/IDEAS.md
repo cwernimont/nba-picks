@@ -307,3 +307,47 @@ is news, or the opener is off and will be corrected again.
 - **Expected:** A helps the correlation, more in the NBA (where who plays drives the move) than in college, and probably doesn't pay by itself. B fails.
 
 **Done 2026-12-23** (`findings/2026-12-23-market-memory.md`): dead. A fails in both markets, and on spreads the new input makes the prediction worse. B fails explore.
+
+### Repeat corrections: does DraftKings keep opening the same teams wrong? Pre-registered 2026-12-23 before any run (`lab/studies/repeat_moves.py`)
+
+If a team's last few openers were all bet the same way, the opener may be slow to learn about that team, and the next one may be wrong the same way.
+[The market-memory study](findings/2026-12-23-market-memory.md) asked what past *closes* say; this asks whether the *mistakes* repeat.
+
+- **Input:** each team's average open-to-close move over its last 5 games with a trusted opener and close this season (3 at least), counted only from days before the evening the opener posts.
+  Spreads: moves toward the team, home minus away. Totals: moves toward the over, both teams added.
+- **Test (main), one per market:** the predicted-move study, cut 0, on the same games with and without this input. The market number failed here, so the baseline is the plain predicted-move study.
+- **Passes** only if all three hold: the expected-ROI range (95%, whole days) is above zero in 2026 and in 2027; the correlation with the real move is higher in both seasons; and the expected units it adds
+  over the baseline have a range above zero. The third is new: in market-memory a shuffled input cleared the first bar 1 time in 12. Where the close failed the fairness test, real ROI must also be above zero in both.
+- **Seen before:** these openers and moves have been read by several studies, never as a team's own history. A pass joins the paper book on **watch**, nothing more.
+- **Expected:** a small gain on totals at best. The market number should already hold most of it.
+
+**Done 2026-12-23** (`findings/2026-12-23-repeat-moves.md`): fails. Totals go to a forward-only paper test, #48.
+
+### Referees: is the crew in the closing line? Pre-registered 2026-12-23 before any run (`lab/studies/referees.py`)
+
+The NBA names each game's three referees that morning. Some call more fouls, which means more free throws, and some lean toward the home team. The crew is public
+for hours before tip, but few bettors rate referees, so the close may not hold all of it. ESPN's game summaries name past crews.
+
+- **A referee's lean**, from games before today only, 2019 on (2024 and 2025 included: they have box scores but no lines):
+  *fouls* = both teams' fouls minus what the two teams' own season averages expect; *home lean* = away fouls minus home fouls, minus the same difference the teams' averages expect.
+  Each is a sum over his games divided by (games + 60). A crew's number is the average of its three. A referee with no games counts as zero; team averages need 5 earlier games this season.
+- **Test A, totals:** over at the close for the top fifth of crews by fouls, under for the bottom fifth. **Test B, spreads:** the home side for the top fifth by home lean, the visitor for the bottom fifth.
+- **Explore** 2020-2022 (2019 only warms up the numbers); the fifths are cut there and frozen. **Holdout** 2023, 2026 and 2027, looked at once and only if explore passes. -110 where no price is saved.
+- **Passes** if explore wins 52.38%+ with one-sided p < 0.05 against 50%, and the holdout beats 52.38% on 200+ bets.
+- **Checked first:** does the crew number predict the fouls themselves in 2020-2022? If not, the measure is empty and the tests mean nothing.
+- **Shown only:** correlation of the crew's fouls number with the 2026-27 open-to-close move of the total: does the market react to the crew at all?
+- **Expected:** referees do differ on fouls; the effect on points is about a point or less, and both tests fail.
+
+**Done 2026-12-23** (`findings/2026-12-23-referees.md`): dead. The crew predicts the fouls, not the bets; neither test passed explore.
+
+### Are NBA totals set too high in the first two weeks? Pre-registered 2026-12-23 before any run (`lab/studies/early_unders.py`, scouting round of #37)
+
+Published: totals lines were biased early in each NBA season, and a simple rule against the close won 56.7% ([Baryla, Borghesi, Dare and Dennis 2007](https://ideas.repec.org/a/eee/finlet/v4y2007i3p155-164.html));
+in 2009-2012 58.2% of first-week games went under. Teams are rusty and the market has only last season to go on. It is old and public, so it may be gone.
+
+- **Test (main):** under at the close in every regular-season game of a season's first 14 days. Explore 2018-2021, holdout 2022, 2023 and 2027 (ESPN has no lines for 2024, 2025 or the start of 2026). -110 where no price is saved.
+- **Passes** if explore wins 52.38%+ with one-sided p < 0.05 against 50%, and the holdout beats 52.38% on 200+ bets. The holdout is opened only if explore passes.
+- **Shown only:** result minus total by week for the first eight weeks, explore seasons.
+- **Expected:** fails; the published bias is 15 to 20 years old.
+
+**Done 2026-12-23** (`findings/2026-12-23-early-unders.md`): dead, 53.0% of 387 on explore, p = 0.12.
