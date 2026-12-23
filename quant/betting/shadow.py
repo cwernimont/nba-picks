@@ -291,14 +291,14 @@ def _luck_total(gap):
 # Predicts how far a total will move from the opener, in points: our total's gap to the opener, what 3-point luck takes off
 # the old total (each with how much more it counts from January to June), DraftKings' price lean and the opener itself. Frozen
 # for its forward test (`python -m lab.studies.total_move_fit`); a refit is a new rule id.
-FIT_THROUGH = "2026-12-22"
+COUNTS_FROM = "2026-12-24"  # the fit saw openers through 2026-12-22
 MOVE_TOTAL = {"const": -8.64287, "lean": 25.58262, "line": 0.0355, "gap": (0.31191, -0.00474), "luck": (0.12352, 0.09467)}
 
 
 def _predicted_total(g):
     """The side worth anything at all after the cut if the total closes where MOVE_TOTAL predicts."""
     n, over, under = (g["line"].get(k) for k in ("total", "over_price", "under_price"))
-    if g["date"] <= FIT_THROUGH or None in (n, g["t"], g["t_luck"], g["t_now"]) or abs(g["t_now"] - n) > C.MAX_RAW_EDGE["total"]:
+    if g["date"] < COUNTS_FROM or None in (n, g["t"], g["t_luck"], g["t_now"]) or abs(g["t_now"] - n) > C.MAX_RAW_EDGE["total"]:
         return None
     k, late = MOVE_TOTAL, g["month"] <= 6
     move = k["const"] + n * k["line"] + ((markets.implied(over) - markets.implied(under)) * k["lean"] if over and under else 0.0)

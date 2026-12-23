@@ -19,6 +19,7 @@ from quant.data import gamelog, ratings as rt
 from quant.model import edge
 
 PARTS = ("gap", "luck")
+FIT_THROUGH = "2026-12-22"
 
 
 def evening(job) -> dict[str, tuple[float, float, float]]:
@@ -46,7 +47,7 @@ def evening(job) -> dict[str, tuple[float, float, float]]:
 
 
 def main() -> None:
-    rows = [r for s in (2026, 2027) for r in gamelog.load(s) if r["open_total"] is not None and "open_total" not in (r["line_flag"] or "") and r["date"] <= shadow.FIT_THROUGH]
+    rows = [r for s in (2026, 2027) for r in gamelog.load(s) if r["open_total"] is not None and "open_total" not in (r["line_flag"] or "") and r["date"] <= FIT_THROUGH]
     jobs = []
     for s in (2026, 2027):
         days = sorted({r["date"] for r in rows if gamelog.season_for(date.fromisoformat(r["date"])) == s})
@@ -71,7 +72,7 @@ def main() -> None:
     print(f"{len(y)} openers, {rows[0]['date']} to {max(r['date'] for r in rows)}\nMOVE_TOTAL = {fit}")
     if shadow.MOVE_TOTAL != fit:
         return print("the live rule holds a different fit")
-    rule, same, bets, shadow.FIT_THROUGH = next(r for r in shadow.RULES if r.id == "predicted-move-total-open"), 0, 0, ""
+    rule, same, bets, shadow.COUNTS_FROM = next(r for r in shadow.RULES if r.id == "predicted-move-total-open"), 0, 0, ""
     for r, x, (now, old, luck) in games:
         n, move, want = r["open_total"], fit["const"] + float(x @ b), None
         price = {"over": r["open_over_price"] or C.DEFAULT_PRICE, "under": r["open_under_price"] or C.DEFAULT_PRICE}
