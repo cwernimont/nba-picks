@@ -284,3 +284,23 @@ carries over, pulled toward average by one fixed share and counted as a fixed nu
 **Done 2026-12-23**: H is dead for the NBA (`findings/2026-12-23-team-history.md`: first 60 days -0.20 [-0.92, +0.51]). W passes and is live (`findings/2026-12-23-rating-weights.md`: margin -2.11 [-3.54, -0.67] as
 registered, -2.74 [-4.05, -1.54] after repairing a fault in opening week).
 - **Next, before October 2027:** the prior's early weight, on games from 2026-12-23 on. Lead: a smaller prior (7.5 to 15 games) in the first 60 days.
+
+### Two studies from the issue queue, pre-registered 2026-12-23 before any run
+
+One session, with four more tests on the college desk: six chances at a lucky pass. Ranges are 95%, whole days resampled. 2027 runs through 2026-12-22.
+
+**Does scaling our numbers to the day's lines help? (#38, `lab/studies/slate_scale.py`).** Each run fits one scale for margins and one for totals so ours match the market's typical size
+that day. The setting is the college desk's and was never tested on the live NBA formula.
+- Only slates with 10+ usable lines, where live scales at all (`CALIBRATE_MIN_GAMES`), with live's own function and bounds. Ratings are the live weights as of that morning.
+- Explore 2019-2023 at the consensus close, each season projected by a formula fit on the other four. Holdout 2026-2027 at DraftKings' opener with the live formula, which was fit on 2019-2023.
+- Measured: squared error against the result, scaled minus raw, margins and totals apart. **A market keeps its scale only if the error is lower on both sets.** This is a rule for keeping a
+  setting nobody proved, so it asks for no range; the ranges are reported.
+- A market that fails is switched off through the Model division. The paper rules already read the raw number, so no bet changes.
+- Seen before: margin error against the opener fell from 11.41 to 11.37 on an older formula. Expected: margins help a little, because the market knows who is out. Totals do nothing.
+
+**Opening moneylines that disagree with their own spread (#39, `lab/studies/moneylines.py`).** The college study's test B, unchanged but for the sport: its test A waits for an NBA spread rule that pays.
+- DraftKings' opening and closing moneylines, 2026 and 2027. Sides priced -500 to +500 at the opener. A curve from spread (its two prices included) to win chance is fit on 2026's *closing*
+  pairs. Bet the opening moneyline wherever that curve makes it worth 2%+. The bet is valued at the closing moneyline with the cut taken out by the power method.
+- **Yardstick first:** for sides whose moneyline shortened, wins minus the close's chance, both seasons together. If that range leaves out zero, nothing here can pass.
+- Passes if the worth is above zero over its whole range in 2027 on 100+ bets, and above zero on average in 2026.
+- Seen before: the parlay studies' returns by price band on these games. Expected: it fails as college did. The two markets are posted by one machine.
