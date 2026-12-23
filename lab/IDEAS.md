@@ -292,3 +292,5 @@ is news, or the opener is off and will be corrected again.
 - Shown only: each market's gap alone against the move, by size.
 - **Seen before:** 2026-27 openers and closes have been read by several opener studies, never this input. A pass joins the paper book on **watch**, nothing more.
 - **Expected:** A helps the correlation, more in the NBA (where who plays drives the move) than in college, and probably doesn't pay by itself. B fails.
+
+**Done 2026-12-23** (`findings/2026-12-23-market-memory.md`): dead. A fails in both markets, and on spreads the new input makes the prediction worse. B fails explore.
