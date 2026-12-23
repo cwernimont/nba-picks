@@ -321,6 +321,8 @@ If a team's last few openers were all bet the same way, the opener may be slow t
 - **Seen before:** these openers and moves have been read by several studies, never as a team's own history. A pass joins the paper book on **watch**, nothing more.
 - **Expected:** a small gain on totals at best. The market number should already hold most of it.
 
+**Done 2026-12-23** (`findings/2026-12-23-repeat-moves.md`): fails. Totals go to a forward-only paper test, #48.
+
 ### Referees: is the crew in the closing line? Pre-registered 2026-12-23 before any run (`lab/studies/referees.py`)
 
 The NBA names each game's three referees that morning. Some call more fouls, which means more free throws, and some lean toward the home team. The crew is public
@@ -336,6 +338,8 @@ for hours before tip, but few bettors rate referees, so the close may not hold a
 - **Shown only:** correlation of the crew's fouls number with the 2026-27 open-to-close move of the total: does the market react to the crew at all?
 - **Expected:** referees do differ on fouls; the effect on points is about a point or less, and both tests fail.
 
+**Done 2026-12-23** (`findings/2026-12-23-referees.md`): dead. The crew predicts the fouls, not the bets; neither test passed explore.
+
 ### Are NBA totals set too high in the first two weeks? Pre-registered 2026-12-23 before any run (`lab/studies/early_unders.py`, scouting round of #37)
 
 Published: totals lines were biased early in each NBA season, and a simple rule against the close won 56.7% ([Baryla, Borghesi, Dare and Dennis 2007](https://ideas.repec.org/a/eee/finlet/v4y2007i3p155-164.html));
@@ -345,3 +349,5 @@ in 2009-2012 58.2% of first-week games went under. Teams are rusty and the marke
 - **Passes** if explore wins 52.38%+ with one-sided p < 0.05 against 50%, and the holdout beats 52.38% on 200+ bets. The holdout is opened only if explore passes.
 - **Shown only:** result minus total by week for the first eight weeks, explore seasons.
 - **Expected:** fails; the published bias is 15 to 20 years old.
+
+**Done 2026-12-23** (`findings/2026-12-23-early-unders.md`): dead, 53.0% of 387 on explore, p = 0.12.
