@@ -13,6 +13,7 @@ staking: `KELLY_FRACTION`, `MIN/MAX_UNITS`, `BANKROLL_UNITS`, `VOID_AFTER_DAYS`)
 - The ledger is append-only. A pick is locked at the line and price it was made at,
   never re-priced. Only result fields and `close_line` change.
 - One pick per game per market. Re-running the pipeline must never duplicate or move a pick.
+- The card (`shadow.card`, `CARD_RULES`) is what one bankroll would follow. It is empty here until an NBA rule is a candidate; the book is only a test.
 - Guardrails exist because big gaps usually mean we're missing news; loosen them only with R&D evidence.
 - Judge yourself on closing-line value first and win-loss second; the record is noise for hundreds of bets.
 - Adding a market (moneyline, first half, props): add the grading rule in `markets.grade`,
