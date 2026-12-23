@@ -335,3 +335,13 @@ for hours before tip, but few bettors rate referees, so the close may not hold a
 - **Checked first:** does the crew number predict the fouls themselves in 2020-2022? If not, the measure is empty and the tests mean nothing.
 - **Shown only:** correlation of the crew's fouls number with the 2026-27 open-to-close move of the total: does the market react to the crew at all?
 - **Expected:** referees do differ on fouls; the effect on points is about a point or less, and both tests fail.
+
+### Are NBA totals set too high in the first two weeks? Pre-registered 2026-12-23 before any run (`lab/studies/early_unders.py`, scouting round of #37)
+
+Published: totals lines were biased early in each NBA season, and a simple rule against the close won 56.7% ([Baryla, Borghesi, Dare and Dennis 2007](https://ideas.repec.org/a/eee/finlet/v4y2007i3p155-164.html));
+in 2009-2012 58.2% of first-week games went under. Teams are rusty and the market has only last season to go on. It is old and public, so it may be gone.
+
+- **Test (main):** under at the close in every regular-season game of a season's first 14 days. Explore 2018-2021, holdout 2022, 2023 and 2027 (ESPN has no lines for 2024, 2025 or the start of 2026). -110 where no price is saved.
+- **Passes** if explore wins 52.38%+ with one-sided p < 0.05 against 50%, and the holdout beats 52.38% on 200+ bets. The holdout is opened only if explore passes.
+- **Shown only:** result minus total by week for the first eight weeks, explore seasons.
+- **Expected:** fails; the published bias is 15 to 20 years old.
