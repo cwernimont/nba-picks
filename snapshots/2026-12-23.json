@@ -2169,9 +2169,12 @@
      "team": "Memphis Grizzlies"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 104,
+    "home_score": 141
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T01:00Z"
   },
   "401910181": {
@@ -2396,9 +2399,12 @@
      "team": "Milwaukee Bucks"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 104,
+    "home_score": 96
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T01:00Z"
   },
   "401910182": {
