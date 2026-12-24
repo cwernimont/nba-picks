@@ -62,16 +62,25 @@
       "over_price": -105,
       "total": 215.5,
       "under_price": -115
+     },
+     {
+      "at": "2026-12-24T05:25:16Z",
+      "away_price": -113,
+      "home_price": -107,
+      "home_spread": 3.5,
+      "over_price": -107,
+      "total": 215.5,
+      "under_price": -113
      }
     ],
     "latest": {
-     "at": "2026-12-24T05:10:00Z",
-     "away_price": -111,
-     "home_price": -109,
+     "at": "2026-12-24T05:25:16Z",
+     "away_price": -113,
+     "home_price": -107,
      "home_spread": 3.5,
-     "over_price": -105,
+     "over_price": -107,
      "total": 215.5,
-     "under_price": -115
+     "under_price": -113
     },
     "open": {
      "home_spread": -1.5,
