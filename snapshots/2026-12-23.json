@@ -2374,7 +2374,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "tipoff": "2026-12-24T01:00Z"
   },
   "401910182": {
@@ -2592,7 +2592,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "tipoff": "2026-12-24T01:00Z"
   },
   "401910183": {
@@ -2973,12 +2973,21 @@
       "over_price": -115,
       "total": 232.5,
       "under_price": -105
+     },
+     {
+      "at": "2026-12-24T02:10:00Z",
+      "away_price": -118,
+      "home_price": -102,
+      "home_spread": -3.5,
+      "over_price": -115,
+      "total": 232.5,
+      "under_price": -105
      }
     ],
     "latest": {
-     "at": "2026-12-24T01:40:00Z",
-     "away_price": -109,
-     "home_price": -111,
+     "at": "2026-12-24T02:10:00Z",
+     "away_price": -118,
+     "home_price": -102,
      "home_spread": -3.5,
      "over_price": -115,
      "total": 232.5,
