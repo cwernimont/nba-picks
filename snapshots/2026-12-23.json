@@ -2850,9 +2850,12 @@
      "team": "Phoenix Suns"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 111,
+    "home_score": 82
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T02:00Z"
   },
   "401910184": {
