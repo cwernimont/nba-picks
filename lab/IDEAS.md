@@ -12,8 +12,6 @@ register: what was going to be tested, written before the run, and what came of 
 
 - [#36](https://github.com/cwernimont/nba-picks/issues/36) Compare notes: our lab against the NCAAB lab and the live record
 - [#37](https://github.com/cwernimont/nba-picks/issues/37) Scout outside research for new ideas
-- [#38](https://github.com/cwernimont/nba-picks/issues/38) Study: does scaling our numbers to the day's lines help?
-- [#39](https://github.com/cwernimont/nba-picks/issues/39) Study: do NBA opening moneylines disagree with their own spreads?
 - [#40](https://github.com/cwernimont/nba-picks/issues/40) Read the February test: can we bet injury news before DraftKings moves?
 - [#41](https://github.com/cwernimont/nba-picks/issues/41) Read the luck totals at 60 live bets
 - [#42](https://github.com/cwernimont/nba-picks/issues/42) Read the forward test: does the model agreeing make a rule's bet better?
@@ -351,3 +349,41 @@ in 2009-2012 58.2% of first-week games went under. Teams are rusty and the marke
 - **Expected:** fails; the published bias is 15 to 20 years old.
 
 **Done 2026-12-23** (`findings/2026-12-23-early-unders.md`): dead, 53.0% of 387 on explore, p = 0.12.
+
+### Two studies from the issue queue, pre-registered 2026-12-23 before any run
+
+One session, with four more tests on the college desk: six chances at a lucky pass. Ranges are 95%, whole days resampled. 2027 runs through 2026-12-22.
+
+**Does scaling our numbers to the day's lines help? (#38, `lab/studies/slate_scale.py`).** Each run fits one scale for margins and one for totals so ours match the market's typical size
+that day. The setting is the college desk's and was never tested on the live NBA formula.
+- Only slates with 10+ usable lines, where live scales at all (`CALIBRATE_MIN_GAMES`), with live's own function and bounds. Ratings are the live weights as of that morning.
+- Explore 2019-2023 at the consensus close, each season projected by a formula fit on the other four. Holdout 2026-2027 at DraftKings' opener with the live formula, which was fit on 2019-2023.
+- Measured: squared error against the result, scaled minus raw, margins and totals apart. **A market keeps its scale only if the error is lower on both sets.** This is a rule for keeping a
+  setting nobody proved, so it asks for no range; the ranges are reported.
+- A market that fails is switched off through the Model division. The paper rules already read the raw number, so no bet changes.
+- Seen before: margin error against the opener fell from 11.41 to 11.37 on an older formula. Expected: margins help a little, because the market knows who is out. Totals do nothing.
+- **Done 2026-12-23** (`findings/2026-12-23-issue-queue.md`): both markets keep their scale. Error is lower on both sets, but no range clears zero.
+
+**Opening moneylines that disagree with their own spread (#39, `lab/studies/moneylines.py`).** The college study's test B, unchanged but for the sport: its test A waits for an NBA spread rule that pays.
+- DraftKings' opening and closing moneylines, 2026 and 2027. Sides priced -500 to +500 at the opener. A curve from spread (its two prices included) to win chance is fit on 2026's *closing*
+  pairs. Bet the opening moneyline wherever that curve makes it worth 2%+. The bet is valued at the closing moneyline with the cut taken out by the power method.
+- **Yardstick first:** for sides whose moneyline shortened, wins minus the close's chance, both seasons together. If that range leaves out zero, nothing here can pass.
+- Passes if the worth is above zero over its whole range in 2027 on 100+ bets, and above zero on average in 2026.
+- Seen before: the parlay studies' returns by price band on these games. Expected: it fails as college did. The two markets are posted by one machine.
+- **Done 2026-12-23** (same finding): dead. 48 bets in 2027 worth -3.0% [-5.8%, -0.1%].
+
+**Are totals set too high in opening week? (#46), pre-registered 2026-12-23 before any run (`lab/studies/opening_week.py`).** Two papers say so of NBA seasons up to 2012 (#37). A seventh test in
+the same session.
+- The under at the close in every regular-season game of a season's first 7 days, one bet a game. Explore 2018-2023 at the consensus close and -110; holdout 2027 at DraftKings' close and prices.
+  ESPN has no lines for the opening weeks of 2016, 2017 and 2024 to 2026.
+- Passes if unders beat 52.38% on explore at one-sided p < 0.05 and make a profit on the holdout. That is about 290 and 52 games, so a pass is only a paper rule on watch for October 2027. The rest
+  of the first month is printed, not chosen from.
+- Expected: nothing left. The papers are old, and books have had years to read them.
+- **Done 2026-12-23** (same finding): dead, 50.9% of 289 on explore. The holdout stayed closed.
+
+**Do unders win when the total is very high? (#47), pre-registered 2026-12-23 before any run (`lab/studies/high_totals.py`).** From a 2021 paper on 2012-13 to 2018-19 (#37). The eighth test of the session.
+- **Very high** = the closing total is in the top tenth of that season's closing totals on earlier days, once there are 100 of them. Bet the under at the close.
+- Explore 2016-2019, consensus close at -110: it overlaps the paper, so passing here shows only that we can see what it saw. Holdout 2020-2023 (consensus) and 2026-2027 (DraftKings, real prices): new games.
+- Passes if unders beat break-even at one-sided p < 0.05 on both. The top twentieth and top fifth are printed, not chosen from.
+- Expected: something on explore, nothing after the paper came out.
+- **Done 2026-12-23** (same finding): dead, 52.2% of 186 on explore. ESPN's NBA totals start in 2018, so explore was two seasons. The holdout stayed closed.
