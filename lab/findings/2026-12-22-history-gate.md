@@ -44,3 +44,5 @@ simulated rules, up to 800 bets at -110. Cells: ROI bar alone / ROI and CLV bars
   seasons must be profitable together, and since the rule was found, or it can't be promoted; fewer means 120 CLV and 400 ROI bets.
 - The since-found check was the owner's call (2026-12-22), made after seeing which rules it blocks.
 - **Not done:** tightening the ROI bar for closing-line rules.
+
+**Later (2026-12-23):** 457 of the old closes were other sites' projections and are now left out. New records are in `2026-12-23-site-lines.md`; the same rules are blocked.

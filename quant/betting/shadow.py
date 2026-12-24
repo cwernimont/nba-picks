@@ -370,7 +370,8 @@ RULES = [
     Rule("edge-spread-open", "Edge model's spread side at the opener, gap 3+", "spread", "open", _edge("spread", EDGE_GAP["spread"]),
          RESEARCH, "2019-2023", evidence="walk-forward", open_only=True, status="retired"),
     # walk-forward on 2026-27 DraftKings openers with evening information, 53.8% (n=279), +2.6%, CLV +0.47 [+0.13, +0.80]. A
-    # candidate until 2026-12-22: that move is worth -2.8% [-4.1%, -1.3%] after the cut (lab/findings/2026-12-22-clv-value.md)
+    # candidate until 2026-12-22: that move is worth -2.8% [-4.1%, -1.3%] after the cut (lab/findings/2026-12-22-clv-value.md).
+    # On the ratings of 2026-12-23 it is +1.1% [-0.5%, +2.6%] on 261 (lab/findings/2026-12-23-site-lines.md): still short of zero.
     Rule("edge-total-open", "Edge model's total side at the opener, gap 5+", "total", "open", _edge("total", EDGE_GAP["total"]),
          RESEARCH, "2019-2023", evidence="walk-forward", open_only=True),
     # walk-forward, evening information, 2026-27 openers: 55.4% (n=316), +5.7% +-10.6%, CLV +0.62 [+0.31, +0.94]
