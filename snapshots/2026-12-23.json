@@ -2,7 +2,7 @@
  "calibration": {
   "n_spread": 15,
   "n_total": 15,
-  "spread_scale": 1.1428,
+  "spread_scale": 1.143,
   "total_scale": 0.9941
  },
  "created": "2026-12-23T15:07:00Z",
@@ -3641,7 +3641,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_END_PERIOD",
    "tipoff": "2026-12-24T03:30Z"
   }
  },
