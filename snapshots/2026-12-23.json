@@ -3089,9 +3089,12 @@
      "team": "Los Angeles Lakers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 132,
+    "home_score": 110
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T03:00Z"
   },
   "401910185": {
@@ -3370,9 +3373,12 @@
      "team": "Sacramento Kings"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 117,
+    "home_score": 111
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T03:00Z"
   },
   "401910186": {
@@ -3642,9 +3648,12 @@
      "team": "LA Clippers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 109,
+    "home_score": 114
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T03:30Z"
   }
  },
