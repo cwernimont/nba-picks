@@ -549,7 +549,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-24T00:00Z"
   },
   "401910174": {
@@ -1158,7 +1158,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-24T00:30Z"
   },
   "401910177": {
