@@ -994,7 +994,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-24T00:30Z"
   },
   "401910176": {
@@ -1658,9 +1658,12 @@
      "team": "New York Knicks"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 127,
+    "home_score": 114
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T00:30Z"
   },
   "401910179": {
@@ -2159,7 +2162,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_END_PERIOD",
    "tipoff": "2026-12-24T01:00Z"
   },
   "401910181": {
