@@ -1410,9 +1410,12 @@
      "team": "Miami Heat"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 143,
+    "home_score": 110
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T00:30Z"
   },
   "401910178": {
