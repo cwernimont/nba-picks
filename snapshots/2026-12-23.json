@@ -214,7 +214,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_END_PERIOD",
    "tipoff": "2026-12-24T00:00Z"
   },
   "401910173": {
@@ -776,7 +776,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_END_PERIOD",
    "tipoff": "2026-12-24T00:00Z"
   },
   "401910175": {
@@ -985,7 +985,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-24T00:30Z"
   },
   "401910176": {
@@ -1648,7 +1648,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-24T00:30Z"
   },
   "401910179": {
@@ -1911,7 +1911,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "tipoff": "2026-12-24T00:30Z"
   },
   "401910180": {
