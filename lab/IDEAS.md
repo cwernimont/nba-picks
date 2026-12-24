@@ -387,3 +387,15 @@ the same session.
 - Passes if unders beat break-even at one-sided p < 0.05 on both. The top twentieth and top fifth are printed, not chosen from.
 - Expected: something on explore, nothing after the paper came out.
 - **Done 2026-12-23** (same finding): dead, 52.2% of 186 on explore. ESPN's NBA totals start in 2018, so explore was two seasons. The holdout stayed closed.
+
+### Totals by their predicted move, forward only (#48). Registered 2026-12-23 before the fit (`lab/studies/total_move_fit.py`)
+
+Two replays can't settle this ([repeat moves](findings/2026-12-23-repeat-moves.md)): our total changed on the same seasons that would judge it. So one fit is frozen and only new games count.
+
+- **Rule `predicted-move-total-open`, on watch:** predict the opener's move with ridge (the predicted-move study's settings), then bet the side worth more than 0 after the cut at the opener's real number and price.
+- **Inputs, each as the live code makes it the evening before:** our total minus the opener; what 3-point luck takes off the old total; both again from January; the price lean; the opener itself.
+  Teams' recent opener moves stay out: they predicted the move better but failed their test. Two of the study's four parts are merged, because the live snapshot saves only their sum.
+- **The fit** uses every 2026-27 opener through 2026-12-22. The script prints the coefficients and checks that the live rule makes the same decisions; it prints **no** win rate or return, so there is nothing to choose from.
+- **Read** at 120 bets (line value and worth above zero over their whole 99% range) and at 400 (a profit too), on games from 2026-12-24 on. Retire it if the expected return is below zero at 400.
+
+**Fit frozen 2026-12-23** on 1,436 openers: the live rule decides the same on all of them, and the rebuilt totals equal the live desk's saved ones on 2026-12-23's 15 games. Waiting for its first 120 bets, #48.
