@@ -1927,9 +1927,12 @@
      "team": "Philadelphia 76ers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 124,
+    "home_score": 97
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-24T00:30Z"
   },
   "401910180": {
@@ -2837,7 +2840,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "tipoff": "2026-12-24T02:00Z"
   },
   "401910184": {
@@ -3354,7 +3357,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-24T03:00Z"
   },
   "401910186": {
