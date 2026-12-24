@@ -3088,7 +3088,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_END_PERIOD",
    "tipoff": "2026-12-24T03:00Z"
   },
   "401910185": {
@@ -3369,7 +3369,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-24T03:00Z"
   },
   "401910186": {
@@ -3641,7 +3641,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-24T03:30Z"
   }
  },
