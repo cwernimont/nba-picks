@@ -17,6 +17,7 @@ register: what was going to be tested, written before the run, and what came of 
 - [#42](https://github.com/cwernimont/nba-picks/issues/42) Read the forward test: does the model agreeing make a rule's bet better?
 - [#43](https://github.com/cwernimont/nba-picks/issues/43) 2027 playoffs: back the team that just won by 15 or more
 - [#44](https://github.com/cwernimont/nba-picks/issues/44) Test a smaller preseason prior for the first 60 days
+- [#54](https://github.com/cwernimont/nba-picks/issues/54) Study: which openers go up before we look, and are they worth betting?
 
 | Idea | Why the market might miss it | Market | Status |
 |---|---|---|---|
@@ -399,3 +400,18 @@ Two replays can't settle this ([repeat moves](findings/2026-12-23-repeat-moves.m
 - **Read** at 120 bets (line value and worth above zero over their whole 99% range) and at 400 (a profit too), on games from 2026-12-24 on. Retire it if the expected return is below zero at 400.
 
 **Fit frozen 2026-12-23** on 1,436 openers: the live rule decides the same on all of them, and the rebuilt totals equal the live desk's saved ones on 2026-12-23's 15 games. Waiting for its first 120 bets, #48.
+
+### Openers posted weeks early (#53). Registered 2026-12-25 before any run (`lab/studies/early_openers.py`)
+
+The replay bets the opener with evening-before information. If the number went up weeks earlier, nobody could have made that bet, and the move since then flatters the rule.
+A check of the replay, not a search for a bet.
+
+- **Early openers, named by the schedule and never by the move:** games ESPN tags "NBA Cup", Christmas Day, and a season's first two nights. We can't see when old openers were posted, so this is a guess at which ones.
+- **Seen before registering:** average total moves by night in 2026-27 (Cup nights about 4 points, others about 2), and that 8 of the 12 biggest total moves fell on Cup nights. **Not seen:** any rule's record with or without these games.
+- **Printed:** the average size of the open-to-close move, early against the rest, in each market; then every opener rule on 2026-27, evening information, all games against without the early ones: bets, win rate, line move, expected return
+  after the cut with its 95% range (whole days resampled), real return.
+- **Acts if** leaving them out changes a watch or candidate rule's expected return by 1 point or more, or moves its range across zero: then a `handoff` issue asks Betting to drop these games from the published replay.
+  Otherwise the note stays a note. No rule, fit or status changes here either way.
+- Expected: the totals rules lose some of their line value, and none of them turns out to pay.
+
+**Done 2026-12-25** (`findings/2026-12-25-early-openers.md`): the replay stands, no rule moves by a point. What openers do before our two-day window is waiting on the new log, #54.

@@ -136,6 +136,7 @@ def run(today: date) -> None:
     if profiles:
         book += attempt("openers", post_openers, today, book) or []
     note_injuries(today, cross)
+    attempt("early lines", record_early, today, cross)
 
     pending_dates = {p.date for p in book if p.result == "pending"}
     snaps = {d: slate.load(date.fromisoformat(d)) for d in pending_dates}
@@ -185,6 +186,15 @@ def record_ahead(today: date, cross: dict[str, str], ratings, days: int | None =
         log(f"lines {d}: {held} NBA games with a line ({len(games)} on the scoreboard)")
     slate.prune_pending(today)
     return fetched
+
+
+def record_early(today: date, cross: dict[str, str]) -> None:
+    """Log the quotes already up for the days past `LINES_AHEAD_DAYS` (snapshots.record_early). Nothing bets them."""
+    for k in range(C.LINES_AHEAD_DAYS + 1, C.EARLY_DAYS + 1):
+        d = today + timedelta(days=k)
+        n = slate.record_early(d, espn.fetch_scoreboard(d), cross)
+        if n:
+            log(f"early lines {d}: {n} games")
 
 
 def post_openers(today: date, book: list) -> list:
