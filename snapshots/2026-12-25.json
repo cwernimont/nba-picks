@@ -496,9 +496,12 @@
      "team": "Boston Celtics"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 85,
+    "home_score": 131
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-25T19:30Z"
   },
   "401909099": {
