@@ -1,4 +1,11 @@
 {
+ "calibration": {
+  "n_spread": 5,
+  "n_total": 5,
+  "spread_scale": 1.0,
+  "total_scale": 1.0
+ },
+ "created": "2026-12-25T15:07:00Z",
  "date": "2026-12-25",
  "games": {
   "401909097": {
@@ -286,6 +293,42 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 108.4,
+    "home_pts": 105.22,
+    "luck_total": 216.6,
+    "margin": -3.18,
+    "old_total": 216.31,
+    "poss": 97.03,
+    "recent_miss": -2.47,
+    "rest": {
+     "away": 1,
+     "home": 1
+    },
+    "total": 213.62
+   },
+   "ratings": {
+    "away": {
+     "adjde": 105.48,
+     "adjoe": 112.18,
+     "adjt": 99.41,
+     "barthag": 0.7031,
+     "conf": "West",
+     "rank": 1,
+     "record": "26-7",
+     "team": "San Antonio Spurs"
+    },
+    "home": {
+     "adjde": 109.98,
+     "adjoe": 111.03,
+     "adjt": 98.08,
+     "barthag": 0.5332,
+     "conf": "East",
+     "rank": 15,
+     "record": "15-15",
+     "team": "New York Knicks"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -369,6 +412,42 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 111.18,
+    "home_pts": 118.32,
+    "luck_total": 227.68,
+    "margin": 7.13,
+    "old_total": 228.04,
+    "poss": 103.65,
+    "recent_miss": -2.47,
+    "rest": {
+     "away": 1,
+     "home": 1
+    },
+    "total": 229.5
+   },
+   "ratings": {
+    "away": {
+     "adjde": 110.98,
+     "adjoe": 112.59,
+     "adjt": 103.87,
+     "barthag": 0.5504,
+     "conf": "East",
+     "rank": 12,
+     "record": "20-10",
+     "team": "Miami Heat"
+    },
+    "home": {
+     "adjde": 106.53,
+     "adjoe": 113.15,
+     "adjt": 100.27,
+     "barthag": 0.6993,
+     "conf": "East",
+     "rank": 2,
+     "record": "23-8",
+     "team": "Boston Celtics"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -551,6 +630,42 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 108.25,
+    "home_pts": 116.28,
+    "luck_total": 229.86,
+    "margin": 8.03,
+    "old_total": 228.92,
+    "poss": 99.02,
+    "recent_miss": -2.47,
+    "rest": {
+     "away": 1,
+     "home": 1
+    },
+    "total": 224.53
+   },
+   "ratings": {
+    "away": {
+     "adjde": 112.86,
+     "adjoe": 109.99,
+     "adjt": 99.14,
+     "barthag": 0.411,
+     "conf": "East",
+     "rank": 23,
+     "record": "19-11",
+     "team": "Philadelphia 76ers"
+    },
+    "home": {
+     "adjde": 110.58,
+     "adjoe": 113.99,
+     "adjt": 100.36,
+     "barthag": 0.6048,
+     "conf": "West",
+     "rank": 5,
+     "record": "23-7",
+     "team": "Los Angeles Lakers"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -796,6 +911,42 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 110.26,
+    "home_pts": 112.96,
+    "luck_total": 225.46,
+    "margin": 2.69,
+    "old_total": 226.56,
+    "poss": 99.35,
+    "recent_miss": -2.47,
+    "rest": {
+     "away": 1,
+     "home": 1
+    },
+    "total": 223.22
+   },
+   "ratings": {
+    "away": {
+     "adjde": 110.91,
+     "adjoe": 113.9,
+     "adjt": 98.53,
+     "barthag": 0.5921,
+     "conf": "West",
+     "rank": 7,
+     "record": "16-14",
+     "team": "Oklahoma City Thunder"
+    },
+    "home": {
+     "adjde": 108.44,
+     "adjoe": 112.0,
+     "adjt": 101.32,
+     "barthag": 0.6109,
+     "conf": "West",
+     "rank": 4,
+     "record": "21-10",
+     "team": "Minnesota Timberwolves"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
@@ -960,11 +1111,58 @@
     }
    },
    "neutral": false,
+   "proj": {
+    "away_pts": 117.29,
+    "home_pts": 116.62,
+    "luck_total": 232.11,
+    "margin": -0.68,
+    "old_total": 231.73,
+    "poss": 103.01,
+    "recent_miss": -2.47,
+    "rest": {
+     "away": 1,
+     "home": 1
+    },
+    "total": 233.91
+   },
+   "ratings": {
+    "away": {
+     "adjde": 111.82,
+     "adjoe": 113.98,
+     "adjt": 102.65,
+     "barthag": 0.5665,
+     "conf": "West",
+     "rank": 10,
+     "record": "16-12",
+     "team": "Denver Nuggets"
+    },
+    "home": {
+     "adjde": 112.36,
+     "adjoe": 111.58,
+     "adjt": 100.84,
+     "barthag": 0.4757,
+     "conf": "West",
+     "rank": 21,
+     "record": "15-15",
+     "team": "Golden State Warriors"
+    }
+   },
    "result": null,
    "season_type": 2,
    "status": "STATUS_SCHEDULED",
    "tipoff": "2026-12-26T03:30Z"
   }
+ },
+ "league": {
+  "eff": 111.284,
+  "tempo": 100.48633333333333
+ },
+ "params": {
+  "hca_eff": 0.005,
+  "model_weight": 0.05,
+  "projection": "edge",
+  "spread_sigma": 14.0,
+  "total_sigma": 18.0
  },
  "season": 2027
 }
