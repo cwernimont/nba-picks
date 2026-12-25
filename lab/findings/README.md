@@ -44,3 +44,5 @@ desk they are hypotheses until NBA games prove them.
 - [2026-12-23 Old closes that were never betting lines](2026-12-23-site-lines.md): promoted (plumbing); 457 closes before 2024 were numberFire's or TeamRankings' own numbers. No rule changes status; `both-b2b-over` falls from +4.3% to +1.5%.
 - [2026-12-23 Scouting round 1](2026-12-23-scouting.md): five sources, abstracts only; two new ideas, both tested and dead.
 - [2026-12-23 Compare notes, round 1](2026-12-23-compare-notes.md): nothing new to try from the college lab; too few live bets to judge any rule.
+- [2026-12-25 Does the replay count openers posted weeks early?](2026-12-25-early-openers.md): the replay stands; leaving out NBA Cup, Christmas and opening nights changes no rule's expected return by a point (luck totals +1.3% to +1.2%). Quotes up to 7 days out are now logged.
+- [2026-12-25 Scouting round 2](2026-12-25-scouting.md): one paper read in full (Moskowitz, 18,132 NBA games): recent form moves the line but pays nothing at the opener, and every strategy loses after the cut. No new study.

@@ -17,6 +17,7 @@ register: what was going to be tested, written before the run, and what came of 
 - [#42](https://github.com/cwernimont/nba-picks/issues/42) Read the forward test: does the model agreeing make a rule's bet better?
 - [#43](https://github.com/cwernimont/nba-picks/issues/43) 2027 playoffs: back the team that just won by 15 or more
 - [#44](https://github.com/cwernimont/nba-picks/issues/44) Test a smaller preseason prior for the first 60 days
+- [#54](https://github.com/cwernimont/nba-picks/issues/54) Study: which openers go up before we look, and are they worth betting?
 
 | Idea | Why the market might miss it | Market | Status |
 |---|---|---|---|
@@ -412,3 +413,5 @@ A check of the replay, not a search for a bet.
 - **Acts if** leaving them out changes a watch or candidate rule's expected return by 1 point or more, or moves its range across zero: then a `handoff` issue asks Betting to drop these games from the published replay.
   Otherwise the note stays a note. No rule, fit or status changes here either way.
 - Expected: the totals rules lose some of their line value, and none of them turns out to pay.
+
+**Done 2026-12-25** (`findings/2026-12-25-early-openers.md`): the replay stands, no rule moves by a point. What openers do before our two-day window is waiting on the new log, #54.
