@@ -1402,9 +1402,12 @@
      "team": "Golden State Warriors"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 116,
+    "home_score": 108
+   },
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-26T03:30Z"
   }
  },
