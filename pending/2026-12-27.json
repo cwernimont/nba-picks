@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-27",
+ "games": {
+  "401910195": {
+   "away": "Oklahoma City Thunder",
+   "event": null,
+   "home": "Houston Rockets",
+   "id": "401910195",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-26T22:04:00Z",
+     "away_price": -116,
+     "home_price": -105,
+     "home_spread": -8.5,
+     "over_price": -115,
+     "total": 221.5,
+     "under_price": -105
+    },
+    "history": [
+     {
+      "at": "2026-12-26T22:04:00Z",
+      "away_price": -116,
+      "home_price": -105,
+      "home_spread": -8.5,
+      "over_price": -115,
+      "total": 221.5,
+      "under_price": -105
+     }
+    ],
+    "latest": {
+     "at": "2026-12-26T22:04:00Z",
+     "away_price": -116,
+     "home_price": -105,
+     "home_spread": -8.5,
+     "over_price": -115,
+     "total": 221.5,
+     "under_price": -105
+    },
+    "open": {
+     "home_spread": -8.5,
+     "total": 221.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-27T20:30Z"
+  }
+ },
+ "season": 2027
+}
