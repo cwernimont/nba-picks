@@ -257,9 +257,12 @@
      "team": "Washington Wizards"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 113,
+    "home_score": 123
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-26T18:00Z"
   },
   "401910188": {
