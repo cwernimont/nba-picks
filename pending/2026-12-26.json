@@ -62,16 +62,25 @@
       "over_price": -106,
       "total": 223.5,
       "under_price": -114
+     },
+     {
+      "at": "2026-12-26T05:16:00Z",
+      "away_price": -112,
+      "home_price": -108,
+      "home_spread": 5.5,
+      "over_price": -105,
+      "total": 223.5,
+      "under_price": -115
      }
     ],
     "latest": {
-     "at": "2026-12-26T04:31:01Z",
+     "at": "2026-12-26T05:16:00Z",
      "away_price": -112,
      "home_price": -108,
      "home_spread": 5.5,
-     "over_price": -106,
+     "over_price": -105,
      "total": 223.5,
-     "under_price": -114
+     "under_price": -115
     },
     "open": {
      "home_spread": 5.5,
@@ -154,16 +163,25 @@
       "over_price": -114,
       "total": 214.5,
       "under_price": -106
+     },
+     {
+      "at": "2026-12-26T05:16:00Z",
+      "away_price": -117,
+      "home_price": -103,
+      "home_spread": -5.5,
+      "over_price": -112,
+      "total": 215.5,
+      "under_price": -108
      }
     ],
     "latest": {
-     "at": "2026-12-26T04:31:01Z",
+     "at": "2026-12-26T05:16:00Z",
      "away_price": -117,
      "home_price": -103,
      "home_spread": -5.5,
-     "over_price": -114,
-     "total": 214.5,
-     "under_price": -106
+     "over_price": -112,
+     "total": 215.5,
+     "under_price": -108
     },
     "open": {
      "home_spread": -4.5,
@@ -452,16 +470,25 @@
       "over_price": -106,
       "total": 222.5,
       "under_price": -115
+     },
+     {
+      "at": "2026-12-26T05:16:00Z",
+      "away_price": -112,
+      "home_price": -108,
+      "home_spread": -3.5,
+      "over_price": -115,
+      "total": 221.5,
+      "under_price": -106
      }
     ],
     "latest": {
-     "at": "2026-12-26T05:01:00Z",
+     "at": "2026-12-26T05:16:00Z",
      "away_price": -112,
      "home_price": -108,
      "home_spread": -3.5,
-     "over_price": -106,
-     "total": 222.5,
-     "under_price": -115
+     "over_price": -115,
+     "total": 221.5,
+     "under_price": -106
     },
     "open": {
      "home_spread": -3.5,
