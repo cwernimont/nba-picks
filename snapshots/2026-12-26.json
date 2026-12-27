@@ -1060,9 +1060,12 @@
      "team": "Orlando Magic"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 84,
+    "home_score": 94
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-27T00:00Z"
   },
   "401910192": {
@@ -1498,7 +1501,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-27T01:00Z"
   },
   "401910194": {
