@@ -2,7 +2,7 @@
 
 The college desk's test B (ncaab-picks lab/studies/moneylines.py) on NBA games, with the prices the parlay studies collected:
 
-    python -m lab.studies.parlay_data fetch    # once: the moneylines, kept in lab/out/
+    python -m lab.studies.parlay_data fetch    # only for games newer than the kept copy
     python -m lab.studies.moneylines
 """
 from statistics import NormalDist

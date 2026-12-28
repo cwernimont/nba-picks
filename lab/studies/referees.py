@@ -1,29 +1,27 @@
 """Is the referee crew in the closing line? Pre-registered in lab/IDEAS.md.
 
-    python -m lab.studies.referees      # the first run reads ~9,500 game summaries from ESPN (a few minutes)
+    python -m lab.studies.referees      # asks ESPN only for the games no one has fetched yet (lab/fetched.py)
 """
 import json
 import math
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 import numpy as np
 
-from lab import lines
+from lab import fetched, lines
 from lab.studies.clv_value import boot, pct
 from quant import config as C
 from quant.betting import markets, shadow
 from quant.data import gamelog, net
 
-CREWS = Path(__file__).resolve().parents[1] / "out" / "crews.json"
 URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={}"
 SEASONS, EXPLORE, HOLDOUT = range(2019, 2028), (2020, 2021, 2022), (2023, 2026, 2027)
 SHRINK, MIN_TEAM = 60, 5
 
 
 def crews() -> dict[str, list[str]]:
-    got = json.loads(CREWS.read_text()) if CREWS.exists() else {}
+    got = fetched.load("crews")
     todo = [r["game_id"] for s in SEASONS for r in gamelog.load(s) if r["game_id"] not in got]
 
     def one(gid):
@@ -33,11 +31,10 @@ def crews() -> dict[str, list[str]]:
         except Exception as e:
             print(f"  {gid}: {type(e).__name__}")
             return gid, None
-    CREWS.parent.mkdir(parents=True, exist_ok=True)
     for i in range(0, len(todo), 500):
         with ThreadPoolExecutor(12) as pool:
             got.update({g: c for g, c in pool.map(one, todo[i:i + 500]) if c is not None})
-        CREWS.write_text(json.dumps(got))
+        fetched.save("crews", got)
         print(f"  crews: {min(i + 500, len(todo))} of {len(todo)}", flush=True)
     return got
 

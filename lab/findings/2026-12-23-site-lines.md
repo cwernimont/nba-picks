@@ -34,4 +34,5 @@ graded bets against it. Nobody could have bet those numbers. Found on the colleg
 | `team_history` | the same check on 5,873 games instead of 6,269 moves by 0.01 at most |
 | `early_unders`, `referees` | nothing |
 
-Eleven studies that already checked were rerun too, with the same results. `moneylines` and `parlay_picks` need about 10,000 fetched games to rerun, so only their line check was compared: it decides the same on all 14,646 logged games.
+Eleven studies that already checked were rerun too, with the same results. **`moneylines` and `parlay_picks`** were rerun on 2026-12-28 once their prices could be fetched again (#65): both print the same before and after the change.
+One spot in `parlay_picks` was still unchecked, the totals behind "favorite with a low total"; checked, that explore row goes from -5.3% on 910 legs to -5.4% on 908.
