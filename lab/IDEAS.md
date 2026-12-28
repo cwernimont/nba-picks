@@ -18,6 +18,7 @@ register: what was going to be tested, written before the run, and what came of 
 - [#43](https://github.com/cwernimont/nba-picks/issues/43) 2027 playoffs: back the team that just won by 15 or more
 - [#44](https://github.com/cwernimont/nba-picks/issues/44) Test a smaller preseason prior for the first 60 days
 - [#54](https://github.com/cwernimont/nba-picks/issues/54) Study: which openers go up before we look, and are they worth betting?
+- [#59](https://github.com/cwernimont/nba-picks/issues/59) Study: do NBA winning and losing streaks beat the spread?
 
 | Idea | Why the market might miss it | Market | Status |
 |---|---|---|---|
@@ -415,3 +416,14 @@ A check of the replay, not a search for a bet.
 - Expected: the totals rules lose some of their line value, and none of them turns out to pay.
 
 **Done 2026-12-25** (`findings/2026-12-25-early-openers.md`): the replay stands, no rule moves by a point. What openers do before our two-day window is waiting on the new log, #54.
+
+### Winning and losing streaks (#59). Pre-registered 2026-12-28 before any run (`lab/studies/streaks.py`)
+
+[A 2016 paper](https://thesportjournal.org/article/the-effect-of-momentum-on-the-nba-point-spread-market/) won 56.5% over 2001-2013 by backing teams on a winning streak and fading teams on a losing one. Two older papers found the reverse.
+
+- **Bet (one test), the paper's rule:** at the closing spread, back a team that has won its last four or more games and bet against one that has lost its last four or more. Streaks are counted inside one regular season, from games before that
+  day. A game where the two teams' streaks point at opposite sides is skipped; where they agree it is one bet.
+- **Explore** 2016-2021, **holdout** 2022, 2023, 2026 and 2027, opened once and only if explore passes. Other sites' model numbers and flagged closes are left out. -110 where no price is saved.
+- **Passes** if explore beats 52.38% with one-sided p < 0.05 against 50%, and the holdout beats 52.38% on 200+ bets.
+- **Shown only:** hot teams and cold teams apart, and each season.
+- **Seen before:** these closes by many studies, and streaks against the spread (`ats-skid-dog`); never streaks of wins or losses. **Expected:** fails.
