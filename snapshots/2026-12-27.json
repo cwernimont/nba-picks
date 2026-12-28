@@ -1837,9 +1837,12 @@
      "team": "San Antonio Spurs"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 96,
+    "home_score": 132
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-28T00:00Z"
   },
   "401910203": {
@@ -2057,7 +2060,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "tipoff": "2026-12-28T01:00Z"
   },
   "401910204": {
