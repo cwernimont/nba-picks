@@ -119,6 +119,8 @@ the `picks.csv` and `shadow.csv` ledgers, `snapshots/<day>.json`, `ratings.json`
   each full run and on every merge to main.
 - `.github/workflows/history.yml` (manual): backfills or re-checks past seasons, one season at
   a time, each pushed as it finishes. Default `2016-2026`.
+- `.github/workflows/lab-data.yml` (manual): fetches the referees and moneylines the lab studies need, only for games
+  not kept yet, and saves them to `data/lab/` on the store branch.
 
 ## Run it locally
 

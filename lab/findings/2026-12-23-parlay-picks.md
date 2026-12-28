@@ -79,3 +79,13 @@ tuned partly on seasons used here, which could only flatter rules 1, 2 and 4.
 **Verdict:** dead. No way of picking NBA legs we have beats the price, so no number of them is worth stacking.
 
 **Hand-off:** none.
+
+**Rerun 2026-12-28 (#65), games through 2026-12-27.** Still dead: every rule fails. Rules 3 and 5 match the tables above exactly. Rules 1, 2 and 4 read our ratings, whose weights changed after this was published, so they move:
+
+| Rule | Holdout, single legs | DraftKings alone |
+|---|---|---|
+| 1 | -6.9% [-12.7%, -1.0%], 2,474 legs | -17.9% [-26.8%, -8.6%] |
+| 2 | -6.0% [-17.2%, +5.0%], 153 legs | -10.9% [-26.2%, +3.6%] |
+| 4 | -0.9% [-11.2%, +9.0%], 183 legs; worth -0.3% | the same |
+
+The code as it was on the day of publication gives -5.1% for rule 1 on today's games, so the ratings explain the change, not the line checks. The two plus signs in the first table (rules 2 and 4) are gone.

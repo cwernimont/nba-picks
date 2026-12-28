@@ -54,7 +54,6 @@ same book, weighted to the rule's own mix of bands, days resampled together.
 LUCK. If every game were a coin weighted at its fair closing chance, how often would the best of the 8 readings look as good as it did?
 WHY OR WHY NOT. How much weight results put on our win chance beside the closing price (logistic regression), explore and holdout.
 """
-import json
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -63,7 +62,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from lab import backtest as BT, lines
+from lab import backtest as BT, fetched, lines
 from lab.studies import honest_opener as HO, parlay_data as D, parlay_kit as K
 from lab.studies.model_edge import fit, predict
 from lab.studies.predicted_move import ridge
@@ -101,8 +100,8 @@ def games() -> list[dict]:
         S[s] = spread_of_results([predict(r, P[s])[0] for r in past(s)], [r["margin"] > 0 for r in past(s)])
     with ProcessPoolExecutor(2) as pool:
         late = {k: v for part in pool.map(HO.evening_proj, DK) for k, v in part.items()}
-    ml, out, totals = json.loads(D.CACHE.read_text()), D.games(), defaultdict(list)
-    for r in sorted((r for s in K.EXPLORE + K.HOLDOUT for r in gamelog.load(s)), key=lambda r: r["date"]):
+    ml, out, totals = fetched.load("parlay_lines"), D.games(), defaultdict(list)
+    for r in sorted((r for s in K.EXPLORE + K.HOLDOUT for r in map(lines.clean, gamelog.load(s))), key=lambda r: r["date"]):
         for w in ("open", "close"):
             if r[f"{w}_total"]:
                 totals[r["season"] if "season" in r else gamelog.season_for(date.fromisoformat(r["date"])), w].append((r["date"], r[f"{w}_total"]))

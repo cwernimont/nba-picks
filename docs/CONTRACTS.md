@@ -242,6 +242,12 @@ entry on ESPN's injury list changes, checked at every desk step: `seen_at` (UTC,
 `Day-To-Day`; empty = left the list), `injury`, `returns` (ESPN's expected date), `reported_at` (ESPN's own time). The first rows
 are the list as it stood when logging began. Read by the lab only.
 
+## `data/lab/<name>.json.gz` (store branch): games fetched for studies
+
+Written by the `lab-data` workflow only (run by hand; `python -m lab.fetched`, `lab/fetched.py`), read by the **R&D** lab only. One JSON object by ESPN game id. `crews`: the referees' full names, 2019 on.
+`parlay_lines`: `{book: [home open, away open, home close, away close]}`, American moneylines, null where blank, 2016 on. A game with no answer from ESPN is left out and asked for again next time.
+A study run on its own fetches only the games newer than the copy and keeps those in `lab/out/`.
+
 ## `quant/data/priors/<season>.csv` (main)
 
 Owned by **Data**. Preseason starting point for `<season>`: the previous season's final ratings,
