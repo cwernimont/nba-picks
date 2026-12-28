@@ -6,6 +6,7 @@ import math
 import statistics as st
 from datetime import date
 
+from lab import lines
 from lab.studies.clv_value import boot, pct
 from quant import config as C
 from quant.betting import markets
@@ -16,7 +17,7 @@ EXPLORE, HOLDOUT, DAYS = (2018, 2019, 2020, 2021), (2022, 2023, 2027), 14
 
 def games(seasons):
     for s in seasons:
-        rows = [r for r in gamelog.load(s) if r["season_type"] == 2]
+        rows = [r for r in map(lines.clean, gamelog.load(s)) if r["season_type"] == 2]
         first = date.fromisoformat(min(r["date"] for r in rows))
         for r in rows:
             if r["close_total"] is not None:

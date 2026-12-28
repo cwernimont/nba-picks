@@ -24,3 +24,14 @@ graded bets against it. Nobody could have bet those numbers. Found on the colleg
 - `both-b2b-over` was the best-looking closing rule here, and a third of its profit came from numbers nobody offered.
 
 **Verdict:** promoted (plumbing).
+
+**Followed up 2026-12-28 (#63).** Which lines to trust is now written once, in `lab/lines.py`, and every study and `lab/backtest.py` read it. Five studies had skipped the site-line check. Rerun without those lines, no verdict changes:
+
+| Study | What changes |
+|---|---|
+| `market_memory` | the close test moves by under a point; still dead (corrected there) |
+| `rating_weights` | gap share on 2019-23 totals: -0.12 to +0.01 becomes -0.10 to +0.03, still nothing (corrected there) |
+| `team_history` | the same check on 5,873 games instead of 6,269 moves by 0.01 at most |
+| `early_unders`, `referees` | nothing |
+
+Eleven studies that already checked were rerun too, with the same results. `moneylines` and `parlay_picks` need about 10,000 fetched games to rerun, so only their line check was compared: it decides the same on all 14,646 logged games.

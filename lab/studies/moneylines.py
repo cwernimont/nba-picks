@@ -9,7 +9,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from lab.backtest import close_ok, open_ok
+from lab import lines
 from lab.studies import parlay_data
 from lab.studies.clv_value import boot, pct
 from quant import config as C
@@ -49,7 +49,7 @@ def center(spread, home_price, away_price) -> float:
 def curve(G) -> np.ndarray:
     """Win chance (as a z-score) from the margin a spread points to, fit on 2026's closing pairs."""
     m = np.array([[center(g["close_spread"], g["close_home_price"], g["close_away_price"]), N.inv_cdf(fair(g["close"]["home"], g["close"]["away"]))]
-                  for g in G if g["season"] == 2026 and close_ok(g)])
+                  for g in G if g["season"] == 2026 and g["close_spread"] is not None and lines.close_ok(g)])
     X = np.column_stack([m[:, 0], m[:, 0] * np.abs(m[:, 0])])
     b, *_ = np.linalg.lstsq(X, m[:, 1], rcond=None)
     off = [abs(N.cdf(x) - N.cdf(y)) for x, y in zip(X @ b, m[:, 1])]
@@ -79,7 +79,7 @@ def main() -> None:
     print("The test: opening moneylines their own spread calls 2%+ too long")
     b, picks = curve(G), []
     for g in G:
-        if open_ok(g):
+        if g["open_spread"] is not None and lines.open_ok(g):
             m = center(g["open_spread"], g["open_home_price"], g["open_away_price"])
             home = N.cdf(b[0] * m + b[1] * m * abs(m))
             picks += [side(g, s) for s, p in (("home", home), ("away", 1 - home)) if abs(g["open"][s]) <= PRICED and worth(p, g["open"][s]) >= CURVE_EDGE]

@@ -19,7 +19,7 @@ import math
 import statistics as st
 import sys
 
-from lab.backtest import close_ok, open_ok, table
+from lab.backtest import table
 from quant.betting.markets import payout
 from quant.model import edge
 
@@ -94,15 +94,14 @@ def market(rows, params, which: str, line: str):
                 continue
             pm, pt = predict(r, params) if which == "edge" else (r["eff_margin"], r["eff_total"])
             if mkt == "spread":
-                ok = close_ok(r) if line == "close" else open_ok(r)
                 L = r[f"{line}_spread"]
-                if not ok or L is None:
+                if L is None:
                     continue
                 gap, miss = pm + L, r["margin"] + L
                 prices = (r[f"{line}_home_price"], r[f"{line}_away_price"])
             else:
                 L = r[f"{line}_total"]
-                if L is None or (line == "open" and "open_total" in (r["line_flag"] or "")):
+                if L is None:
                     continue
                 gap, miss = pt - L, r["total"] - L
                 prices = (r[f"{line}_over_price"], r[f"{line}_under_price"])
@@ -144,10 +143,8 @@ def main(argv) -> None:
     print("\nResults around the line (SD, for SPREAD_SIGMA / TOTAL_SIGMA):")
     for label, part, line in (("consensus close 19-23", explore, "close"), ("DK close 26-27", [r for r in rows if r["season"] in DK], "close"),
                               ("DK open 26-27", [r for r in rows if r["season"] in DK], "open")):
-        ok = close_ok if line == "close" else open_ok
-        sp = [r["margin"] + r[f"{line}_spread"] for r in part if r[f"{line}_spread"] is not None and ok(r)]
-        tt = [r["total"] - r[f"{line}_total"] for r in part if r[f"{line}_total"] is not None
-              and not (line == "open" and "open_total" in (r["line_flag"] or ""))]
+        sp = [r["margin"] + r[f"{line}_spread"] for r in part if r[f"{line}_spread"] is not None]
+        tt = [r["total"] - r[f"{line}_total"] for r in part if r[f"{line}_total"] is not None]
         if sp and tt:
             print(f"  {label:<22} spread SD {st.pstdev(sp):.2f} (n={len(sp)}, MAE {st.mean(abs(x) for x in sp):.2f})  "
                   f"total SD {st.pstdev(tt):.2f} (n={len(tt)}, MAE {st.mean(abs(x) for x in tt):.2f})")

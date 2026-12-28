@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+from lab import lines
 from lab.studies.clv_value import boot, pct
 from quant import config as C
 from quant.betting import markets, shadow
@@ -46,7 +47,7 @@ def table() -> list[dict]:
     who, refs, out = crews(), defaultdict(lambda: [0, 0.0, 0.0]), []
     for s in SEASONS:
         teams, days = defaultdict(lambda: [0, 0.0, 0.0]), defaultdict(list)  # games, own fouls, fouls drawn
-        for r in gamelog.load(s):
+        for r in map(lines.clean, gamelog.load(s)):
             days[r["date"]].append(r)
         for d in sorted(days):
             done = []
@@ -76,8 +77,6 @@ def bets(rows, market, key, lo, hi) -> list[dict]:
     for r in rows:
         v = r[key]
         if lo < v < hi or r["close_total" if market == "total" else "close_spread"] is None:
-            continue
-        if market == "spread" and "close_" in (r["line_flag"] or ""):
             continue
         side = ("over", "under")[int(v <= lo)] if market == "total" else ("home", "away")[int(v <= lo)]
         line = {"home_spread": r["close_spread"], "total": r["close_total"], "home_price": r["close_home_price"], "away_price": r["close_away_price"],
@@ -116,8 +115,7 @@ def main() -> None:
             p, _, n = record(b)
             by = "  ".join(f"{s} {record([x for x in b if x['season'] == s])[0]:.1%} ({record([x for x in b if x['season'] == s])[2]})" for s in HOLDOUT)
             print(f"  holdout {p:.1%} ({n}), ROI {pct(boot(b, lambda r: r['pay']))}   {by}   {'PASSES' if p > .5238 and n >= 200 else 'FAILS'}")
-    mv = [(r["crew_fouls"], r["close_total"] - r["open_total"]) for r in rows if r["season"] in (2026, 2027) and None not in (r["open_total"], r["close_total"])
-          and "open_total" not in (r["line_flag"] or "")]
+    mv = [(r["crew_fouls"], r["close_total"] - r["open_total"]) for r in rows if r["season"] in (2026, 2027) and None not in (r["open_total"], r["close_total"])]
     print(f"SHOWN: crew fouls against the 2026-27 move of the total: correlation {np.corrcoef(*zip(*mv))[0, 1]:+.3f} ({len(mv)} games)")
 
 

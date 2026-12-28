@@ -6,7 +6,7 @@ import math
 from datetime import date
 from statistics import NormalDist
 
-from lab.backtest import market_lines
+from lab import lines
 from lab.studies.clv_value import boot, pct
 from quant import config as C
 from quant.betting import markets
@@ -16,7 +16,7 @@ EXPLORE, HOLDOUT, THROUGH = range(2018, 2024), (2027,), "2026-12-22"
 
 
 def unders(season: int) -> list[dict]:
-    R = [market_lines(r) for r in gamelog.load(season) if r["season_type"] == 2 and r["date"] <= THROUGH]
+    R = [lines.clean(r) for r in gamelog.load(season) if r["season_type"] == 2 and r["date"] <= THROUGH]
     first, out = min(date.fromisoformat(r["date"]) for r in R), []
     for r in R:
         day = (date.fromisoformat(r["date"]) - first).days

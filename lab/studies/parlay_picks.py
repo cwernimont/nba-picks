@@ -63,7 +63,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from lab import backtest as BT
+from lab import backtest as BT, lines
 from lab.studies import honest_opener as HO, parlay_data as D, parlay_kit as K
 from lab.studies.model_edge import fit, predict
 from lab.studies.predicted_move import ridge
@@ -137,7 +137,7 @@ def shorten(G: list[dict]) -> None:
     """g["rise"][side]: how many points of chance we expect the opener's fair chance to gain by the close (rule 4)."""
     rows = []
     for g in G:
-        if g["open"] and "open" in g["ours"] and g["open_spread"] is not None and BT.open_ok(g):
+        if g["open"] and "open" in g["ours"] and g["open_spread"] is not None and lines.open_ok(g):
             m, eff, s = g["ours"]["open"]
             p = K.fair(g["open"]["home"], g["open"]["away"])
             z = N.inv_cdf(p)
@@ -163,7 +163,7 @@ def leg(g: dict, s: str, when: str) -> dict:
 
 
 def ours_ok(g: dict, when: str) -> bool:
-    ok = when in g["ours"] and not g["bubble"] and g[f"{when}_spread"] is not None and (BT.open_ok if when == "open" else BT.close_ok)(g)
+    ok = when in g["ours"] and not g["bubble"] and g[f"{when}_spread"] is not None and (lines.open_ok if when == "open" else lines.close_ok)(g)
     return ok and abs(g["ours"][when][0] + g[f"{when}_spread"]) <= C.MAX_RAW_EDGE["spread"]
 
 

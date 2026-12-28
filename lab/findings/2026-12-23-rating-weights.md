@@ -47,11 +47,12 @@ Only the prior and the blowout cap clear zero when added; only the prior does al
 
 | Line | Spreads | Totals |
 |---|---|---|
-| Consensus close 2019-23 (6,113) | +0.04 to +0.09 [-0.00, +0.19] | -0.12 to +0.01 [-0.11, +0.13] |
+| Consensus close 2019-23 (5,717) | +0.04 to +0.09 [-0.00, +0.19] | -0.10 to +0.03 [-0.10, +0.15]* |
 | DraftKings close 2026-27 (1,505) | -0.11 to -0.08 [-0.27, +0.12] | -0.01 to -0.02 [-0.24, +0.20] |
 | DraftKings open 2026-27 (1,479 and 1,461) | +0.03 to +0.12 [-0.10, +0.35] | +0.20 to +0.30 [+0.05, +0.54] |
 
 The 2019-23 formulas were fit on those same seasons. The openers are set against that morning's ratings, which can know a night of games the opener couldn't. No bet follows from this.
+\* Corrected 2026-12-28: it read -0.12 to +0.01 on 6,113 games, 396 of them other sites' projections and not closes ([why](2026-12-23-site-lines.md)).
 
 **Made after the first run, before the holdout:**
 - In 2019, which has no prior, games count only once both teams have played 10. Before that, 31 games between teams with 0 to 2 games behind them decided two steps: that version

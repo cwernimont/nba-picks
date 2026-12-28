@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from math import sqrt
 
-from lab.backtest import close_ok, market_lines, open_ok
+from lab import lines
 from lab.studies.clv_value import boot
 from lab.studies.league_level import corrections
 from lab.studies.model_edge import solve
@@ -25,7 +25,7 @@ EXPLORE, HOLDOUT, THROUGH = range(2019, 2024), (2026, 2027), "2026-12-22"
 
 def season_rows(season: int) -> list[dict]:
     """Every rated game with the live features of its own morning (as edge.recent_miss builds them)."""
-    rows = [market_lines(r) for r in sorted(gamelog.load(season), key=lambda r: (r["date"], r["game_id"])) if r["date"] <= THROUGH]
+    rows = [lines.clean(r) for r in sorted(gamelog.load(season), key=lambda r: (r["date"], r["game_id"])) if r["date"] <= THROUGH]
     prior, by, last, warm, played, out = rt.load_prior(season), defaultdict(list), {}, None, defaultdict(int), []
     for r in rows:
         by[r["date"]].append(r)
@@ -66,8 +66,7 @@ def pairs(rows: list[dict], when: str) -> dict[str, list[dict]]:
     for r in rows:
         by[r["date"]].append(r)
     for d, rs in by.items():
-        S = [r for r in rs if (close_ok(r) if when == "close" else open_ok(r) and r["book"] == "DraftKings")]
-        T = [r for r in rs if r[f"{when}_total"] is not None and (when == "close" or r["book"] == "DraftKings" and "open_total" not in (r["line_flag"] or ""))]
+        S, T = ([r for r in rs if r[f"{when}_{k}"] is not None and (when == "close" or r["book"] == "DraftKings")] for k in ("spread", "total"))
         k = calibrate([(r["pm"], -r[f"{when}_spread"]) for r in S], [(r["pt"], r[f"{when}_total"]) for r in T])
         for name, R, p, s in (("margin", S, "pm", k["spread_scale"]), ("total", T, "pt", k["total_scale"])):
             if len(R) >= C.CALIBRATE_MIN_GAMES:
