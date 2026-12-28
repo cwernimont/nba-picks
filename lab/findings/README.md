@@ -46,3 +46,5 @@ desk they are hypotheses until NBA games prove them.
 - [2026-12-23 Compare notes, round 1](2026-12-23-compare-notes.md): nothing new to try from the college lab; too few live bets to judge any rule.
 - [2026-12-25 Does the replay count openers posted weeks early?](2026-12-25-early-openers.md): the replay stands; leaving out NBA Cup, Christmas and opening nights changes no rule's expected return by a point (luck totals +1.3% to +1.2%). Quotes up to 7 days out are now logged.
 - [2026-12-25 Scouting round 2](2026-12-25-scouting.md): two papers read in full. Recent form moves the line but pays nothing at the opener, every strategy loses after the cut (18,132 games), and the famous big home underdogs were 50 games. No new study.
+- [2026-12-28 Do winning and losing streaks beat the spread?](2026-12-28-streaks.md): dead; a paper's 56.5% rule (back 4+ wins, fade 4+ losses) won 48.2% of 1,925 closes in 2016-2021, below break-even every season. The other side doesn't pay either.
+- [2026-12-28 Scouting round 3](2026-12-28-scouting.md): three sources, one read in full; one new idea, streaks (#59), tested and dead.

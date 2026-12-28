@@ -427,3 +427,5 @@ A check of the replay, not a search for a bet.
 - **Passes** if explore beats 52.38% with one-sided p < 0.05 against 50%, and the holdout beats 52.38% on 200+ bets.
 - **Shown only:** hot teams and cold teams apart, and each season.
 - **Seen before:** these closes by many studies, and streaks against the spread (`ats-skid-dog`); never streaks of wins or losses. **Expected:** fails.
+
+**Done 2026-12-28** (`findings/2026-12-28-streaks.md`): dead, 48.2% of 1,925 on explore, holdout not opened.
