@@ -50,7 +50,7 @@ def load(when: str = "close") -> list[dict]:
     for s in SEASONS:
         for r in csv.DictReader(open(ROOT / f"data/games/{s}.csv")):
             v = ml.get(r["game_id"], {}).get("DraftKings" if s >= 2026 else "consensus")
-            if not v:
+            if not v or not r["close_spread"]:
                 continue
             h, a = v[:2] if when == "open" else v[2:]
             if not h or not a or not 1 <= 1 / dec(h) + 1 / dec(a) <= 1.15:
