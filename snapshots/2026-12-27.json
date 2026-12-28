@@ -2593,9 +2593,12 @@
      "team": "LA Clippers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 119,
+    "home_score": 117
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-28T02:00Z"
   },
   "401910206": {
@@ -2802,9 +2805,12 @@
      "team": "Los Angeles Lakers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 98,
+    "home_score": 110
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-28T02:00Z"
   }
  },
