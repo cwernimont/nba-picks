@@ -18,7 +18,6 @@ register: what was going to be tested, written before the run, and what came of 
 - [#43](https://github.com/cwernimont/nba-picks/issues/43) 2027 playoffs: back the team that just won by 15 or more
 - [#44](https://github.com/cwernimont/nba-picks/issues/44) Test a smaller preseason prior for the first 60 days
 - [#54](https://github.com/cwernimont/nba-picks/issues/54) Study: which openers go up before we look, and are they worth betting?
-- [#59](https://github.com/cwernimont/nba-picks/issues/59) Study: do NBA winning and losing streaks beat the spread?
 
 | Idea | Why the market might miss it | Market | Status |
 |---|---|---|---|
