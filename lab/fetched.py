@@ -7,7 +7,8 @@
     python -m lab.fetched              # fetch what's missing in every set and write the kept copies, data/lab/<name>.json.gz
 
 Only the lab-data workflow (Actions -> lab-data -> Run workflow) pushes the kept copies. A game with an empty answer is
-left out of them, so it is asked for again. Another set: give it a line in SETS.
+left out of them, so it is asked for again. Another set: give it a line in SETS, the only part that differs
+between the desks.
 """
 import gzip
 import importlib

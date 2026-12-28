@@ -36,7 +36,7 @@ def fetch(workers: int = 16) -> None:
     net.UA = "Python-urllib/3"
     have = fetched.load("parlay_lines")
     todo = [r["game_id"] for s in SEASONS for r in gamelog.load(s)
-            if r["close_spread"] is not None and r["game_id"] not in have]
+            if (r["close_spread"] is not None or r["book"] == "DraftKings") and r["game_id"] not in have]
     failed, lock = 0, threading.Lock()
 
     def one(gid):
@@ -58,7 +58,7 @@ def fetch(workers: int = 16) -> None:
 
 
 def games(book: str | None = None) -> list[dict]:
-    """Finished games with a closing moneyline pair, oldest first. `book` None = DraftKings from 2026, consensus before.
+    """Finished games with a closing spread and moneyline pair, oldest first. `book` None = DraftKings from 2026, consensus before.
 
     `open`/`close` = {home, away} American odds (`open` None unless DraftKings), `won` = home|away, plus the log's row."""
     ml, out = fetched.load("parlay_lines"), []
@@ -66,7 +66,7 @@ def games(book: str | None = None) -> list[dict]:
         want = book or ("DraftKings" if s >= 2026 else "consensus")
         for r in gamelog.load(s):
             v = (ml.get(r["game_id"]) or {}).get(want)
-            if not v or not v[2] or not v[3]:
+            if not v or not v[2] or not v[3] or r["close_spread"] is None:
                 continue
             both = markets.implied(v[2]) + markets.implied(v[3])
             if not 1.0 <= both <= 1.15:  # a pair no book would post: a feed error
