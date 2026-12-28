@@ -10,7 +10,7 @@ from datetime import date
 
 import numpy as np
 
-from lab import backtest as BT
+from lab import backtest as BT, lines
 from lab.studies.honest_opener import eve
 from lab.studies.predicted_move import ridge
 from quant import config as C
@@ -47,7 +47,7 @@ def evening(job) -> dict[str, tuple[float, float, float]]:
 
 
 def main() -> None:
-    rows = [r for s in (2026, 2027) for r in gamelog.load(s) if r["open_total"] is not None and "open_total" not in (r["line_flag"] or "") and r["date"] <= FIT_THROUGH]
+    rows = [r for s in (2026, 2027) for r in map(lines.clean, gamelog.load(s)) if r["open_total"] is not None and r["date"] <= FIT_THROUGH]
     jobs = []
     for s in (2026, 2027):
         days = sorted({r["date"] for r in rows if gamelog.season_for(date.fromisoformat(r["date"])) == s})

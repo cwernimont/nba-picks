@@ -5,27 +5,27 @@
 import math
 from collections import defaultdict
 
+from lab import lines
 from lab.studies.clv_value import boot, pct
 from quant import config as C
 from quant.betting import markets
 from quant.data import gamelog
 
 EXPLORE, HOLDOUT, RUN = (2016, 2017, 2018, 2019, 2020, 2021), (2022, 2023, 2026, 2027), 4
-MODEL_SITES = ("numberfire", "teamrankings")
 
 
 def bets(seasons) -> list[dict]:
     out = []
     for s in seasons:
         streak, days = defaultdict(int), defaultdict(list)  # +n wins in a row, -n losses
-        for r in gamelog.load(s):
+        for r in map(lines.clean, gamelog.load(s)):
             if r["season_type"] == 2:
                 days[r["date"]].append(r)
         for d in sorted(days):
             for r in days[d]:
                 h, a = streak[r["home"]], streak[r["away"]]
                 want = {side for n, side in ((h, "home"), (-h, "away"), (a, "away"), (-a, "home")) if n >= RUN}
-                if len(want) != 1 or r["close_spread"] is None or r["book"] in MODEL_SITES or "close_" in (r["line_flag"] or ""):
+                if len(want) != 1 or r["close_spread"] is None:
                     continue
                 side = want.pop()
                 res = markets.grade("spread", side, r["close_spread"] if side == "home" else -r["close_spread"], r["h_pts"], r["a_pts"])

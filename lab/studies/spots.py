@@ -11,7 +11,7 @@ import random
 from collections import defaultdict
 from datetime import date, timedelta
 
-from lab.backtest import market_lines
+from lab import lines
 from quant.data import gamelog
 
 SEASONS = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2026, 2027]
@@ -46,7 +46,7 @@ def games() -> list[dict]:
     """Every lined game with both teams' schedule, record and series context."""
     out = []
     for season in SEASONS:
-        rows = sorted(map(market_lines, gamelog.load(season)), key=lambda r: (r["date"], r["game_id"]))
+        rows = sorted(map(lines.clean, gamelog.load(season)), key=lambda r: (r["date"], r["game_id"]))
         reg = [r["date"] for r in rows if r["season_type"] == 2]
         # 2027 is still being played: its last week hasn't happened
         end = date.fromisoformat(max(reg)) if season != 2027 else date(2027, 12, 31)
@@ -56,7 +56,7 @@ def games() -> list[dict]:
             here = None if r["neutral"] or BUBBLE[0] <= r["date"] <= BUBBLE[1] else site(h, season)
             g = {"season": season, "date": r["date"], "neutral": r["neutral"], "type": r["season_type"], "home": h, "away": a,
                  "margin": r["h_pts"] - r["a_pts"], "total": r["h_pts"] + r["a_pts"],
-                 "spread": None if "close_" in (r["line_flag"] or "") else r["close_spread"], "ou": r["close_total"],
+                 "spread": r["close_spread"], "ou": r["close_total"],
                  "final_week": r["season_type"] == 2 and (end - day).days < 7}
             for s, team, at_home in (("h", h, True), ("a", a, False)):
                 P = past[team]

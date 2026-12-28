@@ -5,7 +5,7 @@
 from bisect import bisect_left, insort
 from itertools import groupby
 
-from lab.backtest import market_lines
+from lab import lines
 from lab.studies.opening_week import THROUGH, show
 from quant import config as C
 from quant.betting import markets
@@ -15,7 +15,7 @@ EXPLORE, HOLDOUT, SEEN = range(2016, 2020), (2020, 2021, 2022, 2023, 2026, 2027)
 
 
 def unders(season: int) -> list[dict]:
-    R = sorted((r for r in map(market_lines, gamelog.load(season)) if r["close_total"] is not None and r["date"] <= THROUGH), key=lambda r: r["date"])
+    R = sorted((r for r in map(lines.clean, gamelog.load(season)) if r["close_total"] is not None and r["date"] <= THROUGH), key=lambda r: r["date"])
     past, out = [], []
     for _, day in groupby(R, key=lambda r: r["date"]):
         day = list(day)

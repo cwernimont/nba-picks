@@ -25,7 +25,8 @@ import json
 from collections import defaultdict
 from datetime import date
 
-from lab.backtest import close_ok, open_ok, table
+from lab import lines
+from lab.backtest import table
 from lab.studies.model_edge import fit, predict
 from quant import config as C
 from quant.betting import markets, shadow
@@ -47,12 +48,11 @@ def _state(r: dict, when: str) -> dict:
         return {"home_spread": mid(o["home_spread"], c["home_spread"]), "total": mid(o["total"], c["total"]),
                 "home_price": o["home_price"], "away_price": o["away_price"],
                 "over_price": o["over_price"], "under_price": o["under_price"]}
-    ok = close_ok(r) if when == "close" else open_ok(r)
-    tot_ok = r[f"{when}_total"] is not None and not (when == "open" and "open_total" in (r["line_flag"] or ""))
+    r = lines.clean(r)
     p = lambda k: (int(r[k]) if r.get(k) is not None else None)  # noqa: E731
-    return {"home_spread": r[f"{when}_spread"] if ok else None,
-            "home_price": p(f"{when}_home_price") if ok else None, "away_price": p(f"{when}_away_price") if ok else None,
-            "total": r[f"{when}_total"] if tot_ok else None,
+    return {"home_spread": r[f"{when}_spread"],
+            "home_price": p(f"{when}_home_price"), "away_price": p(f"{when}_away_price"),
+            "total": r[f"{when}_total"],
             "over_price": p(f"{when}_over_price"), "under_price": p(f"{when}_under_price")}
 
 

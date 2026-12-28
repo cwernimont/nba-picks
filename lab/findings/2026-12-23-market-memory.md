@@ -22,3 +22,6 @@ corrected again. Expected to help the NBA more than college, because who plays d
 both changes were checked on these same seasons. It is an open `study` issue, to register properly.
 
 **Verdict:** dead. The college desk's spreads passed the same test; that doesn't carry over.
+
+**Corrected 2026-12-28.** The study read 457 closes that were other sites' projections ([why that is wrong](2026-12-23-site-lines.md)). Rerun without them, on 9,273 spreads and 6,852 totals: the settings and test A don't change. Test B's best
+spread is now 51.1% of 2,675 (p = 0.12; betting back 6+ points off, 53.9% of 219), and still fails explore. **Still dead.**

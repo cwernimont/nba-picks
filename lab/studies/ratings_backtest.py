@@ -15,7 +15,7 @@ import argparse
 import itertools
 import statistics as st
 
-from lab.backtest import close_ok, table
+from lab.backtest import table
 from quant import config as C
 
 EXPLORE = range(2019, 2024)   # 2019 has no prior: ESPN's 2017-18 box scores are unusable (lab/findings/2026-12-20-history.md)
@@ -30,7 +30,7 @@ def grade(rows: list[dict], warmup: int = 0) -> dict:
     t = st.mean(abs(r["total"] - r["eff_total"]) for r in g)
     wins = [(r["eff_margin"] > 0) == (r["margin"] > 0) for r in g if r["eff_margin"]]
     bias = st.mean(r["margin"] - r["eff_margin"] for r in g if not r["neutral"])
-    lined = [r for r in g if close_ok(r)]
+    lined = [r for r in g if r["close_spread"] is not None]
     line_m = st.mean(abs(r["margin"] + r["close_spread"]) for r in lined) if lined else None
     model_m = st.mean(abs(r["margin"] - r["eff_margin"]) for r in lined) if lined else None
     tl = [r for r in g if r["close_total"] is not None]

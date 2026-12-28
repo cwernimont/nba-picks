@@ -68,6 +68,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from lab import lines
 from quant import config as C
 from quant.data import gamelog, ratings as rt
 from quant.model import edge
@@ -550,10 +551,8 @@ def market():
                 for s in S:
                     g, p = season(s), res[s][what == "total"]
                     for i, r in enumerate(log(s)):
-                        f, L = r["line_flag"] or "", r[f"{which}_{mk}"]
-                        bad = {"close": "close_" in f if mk == "spread" else False,
-                               "open": ("open_side" in f or "open_flip" in f) if mk == "spread" else "open_total" in f}[which]
-                        if L is None or bad or (early and not g["early"][i]):
+                        L = lines.clean(r)[f"{which}_{mk}"]
+                        if L is None or (early and not g["early"][i]):
                             continue
                         L = -L if mk == "spread" else L
                         X.append((p[0, i] - L, p[1, i] - L, p[1, i] - p[0, i], g[what][i] - L, L - p[0, i]))

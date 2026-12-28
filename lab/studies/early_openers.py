@@ -49,9 +49,9 @@ def main() -> None:
           + ", ".join(f"{k} {sum(v == k for v in early.values())}" for k in ("Cup", "Christmas", "opening nights")))
 
     print("\n1. AVERAGE SIZE OF THE OPEN-TO-CLOSE MOVE, points")
-    for key, ok in (("spread", BT.open_ok), ("total", lambda r: "open_total" not in (r["line_flag"] or ""))):
+    for key in ("spread", "total"):
         moved = [{"date": r["date"], "early": r["game_id"] in early, "m": abs(r[f"close_{key}"] - r[f"open_{key}"])}
-                 for r in dk if r[f"open_{key}"] is not None and r[f"close_{key}"] is not None and ok(r)]
+                 for r in dk if r[f"open_{key}"] is not None and r[f"close_{key}"] is not None]
         for name, flag in (("early", True), ("the rest", False)):
             b = [r for r in moved if r["early"] is flag]
             m, lo, hi = boot(b, lambda r: r["m"])
