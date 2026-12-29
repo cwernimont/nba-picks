@@ -2,6 +2,8 @@
 
     python -m lab.studies.public_money --coverage     # what matched and how many bets each rule makes, no results
     python -m lab.studies.public_money
+    python -m lab.studies.public_money --after        # what the one pass rests on, looked at after it passed
+    python -m lab.studies.public_money --elsewhere    # the same model without the shares, on seasons it never saw (own entry in lab/IDEAS.md)
 
 Data: "MGM Grand NBA betting data" by Casey Durfee, Kaggle, CC BY-SA 4.0
 (https://www.kaggle.com/datasets/caseydurfee/mgm-grand-nba-betting-data): BetMGM's closing lines and prices with the share
@@ -19,10 +21,12 @@ from pathlib import Path
 
 import numpy as np
 
+from lab import lines
 from lab.backtest import table
 from lab.studies.clv_value import boot, pct
 from lab.studies.model_edge import fit, predict
 from lab.studies.predicted_move import ridge
+from lab.studies.spots import BUBBLE
 from quant import config as C
 from quant.betting import markets, shadow
 from quant.data import gamelog
@@ -34,6 +38,7 @@ FADE = {"spread": 30.0, "total": 12.0}    # back a side with at most this share 
 SHARP = {"spread": 10.0, "total": 5.0}    # back a side whose share of the money beats its share of the bets by this much
 WORTH = .03                               # the combined model bets only where it expects this much a unit after the cut
 P_BAR = .05 / 6                           # three rules, two markets
+SHARE_KEYS = [f"{m}_{s}_{k}" for m, ss in (("spread", ("home", "away")), ("total", ("over", "under")), ("money", ("home", "away"))) for s in ss for k in ("wager", "stake")]
 SIDES = {"spread": ("home", "away"), "total": ("over", "under")}
 
 
@@ -55,10 +60,8 @@ def games() -> list[dict]:
     got = {}
     for o in odds():
         n = lambda k: float(o[k]) if o[k] else None  # noqa: E731
-        share = {k: n(f"{k}_percentage") for m, ss in (("spread", ("home", "away")), ("total", ("over", "under")), ("money", ("home", "away")))
-                 for s in ss for k in (f"{m}_{s}_wager", f"{m}_{s}_stake")}
         got[o["game_date"][:10], o["home_team"], o["away_team"]] = {
-            **share, "spread": n("spread_home_points"), "total": n("total_over_points"),
+            **{k: n(f"{k}_percentage") for k in SHARE_KEYS}, "spread": n("spread_home_points"), "total": n("total_over_points"),
             **{f"{m}_{s}_price": int(n(f"{m}_{s}_odds") or C.DEFAULT_PRICE) for m, ss in SIDES.items() for s in ss}}
     cities = {h for _, h, _ in got}
     short = lambda t: "LA Lakers" if t == "Los Angeles Lakers" else next(c for c in cities if t.startswith(c))  # noqa: E731
@@ -111,10 +114,12 @@ def inputs(g, market) -> list[float]:
            g["m"] + g["spread"], g["t"] - g["total"], g["spread"], abs(g["spread"]), g["total"], float(g["post"]), g["rest"][0] - g["rest"][1], g["rest"][0] + g["rest"][1]]
     for k in CONTEXT:
         out += [num(h.get(k)) - num(w.get(k)), num(h.get(k)) + num(w.get(k))]
-    return out
+    return [x for i, x in enumerate(out) if (i < SHARES) in KEEP]
 
 
 CONTEXT: tuple = ()
+SHARES = 7            # the first inputs are the bet and money shares
+KEEP = (True, False)  # which to use: the shares, everything else
 
 
 def combined(rows, market, season) -> list[dict]:
@@ -153,11 +158,75 @@ def show(name, b):
     return p, pv, w + l, r[0]
 
 
+def after(rows) -> None:
+    """Seasons already seen, so none of this is a test: which inputs carry the totals model."""
+    global KEEP
+    seasons = (2023, 2024, 2025, 2026)
+    sets = {"everything": (True, False), "without bet and money shares": (False,), "bet and money shares only": (True,)}
+    for name, KEEP in sets.items():
+        b = [bet(g, "total", s) for g, s in picks(rows, "everything combined", "total", seasons)]
+        print(f"total, {name}")
+        show("all four seasons", b)
+        for s in seasons:
+            show(f"  {s}", [x for x in b if x["season"] == s])
+        for s in SIDES["total"]:
+            show(f"  {s}s", [x for x in b if x["side"] == s])
+    KEEP = sets["everything"]
+    need = np.mean([markets.implied(g[f"total_{s}_price"]) for g in rows for s in SIDES["total"]])
+    print(f"a total needs {need:.1%} wins to break even at BetMGM's prices")
+
+
+def untouched() -> list[dict]:
+    """2020, 2021 (consensus closes, no prices) and 2027 so far (DraftKings' closes), shaped like games(), no shares."""
+    rows = table(range(2019, 2028))
+    out = []
+    for s in (2020, 2021, 2027):
+        params = fit([r for r in rows if r["season"] < s])
+        proj = {str(r["game_id"]): (*predict(r, params), r["h_rest"], r["a_rest"]) for r in rows if r["season"] == s and "eff_margin" in r}
+        T, waiting, day = shadow.Teams(), [], None
+        for r in sorted(map(lines.clean, gamelog.load(s)), key=lambda r: (r["date"], r["game_id"])):
+            if r["date"] != day:
+                for w in waiting:
+                    T.add(w)
+                waiting, day = [], r["date"]
+            waiting.append(r)
+            p = proj.get(str(r["game_id"]))
+            if p is None or r["close_spread"] is None or r["close_total"] is None or BUBBLE[0] <= r["date"] <= BUBBLE[1]:
+                continue
+            out.append({**dict.fromkeys(SHARE_KEYS, 0.0), "season": s, "date": r["date"], "spread": r["close_spread"], "total": r["close_total"],
+                        **{f"{m}_{x}_price": int(r[f"close_{x}_price"] or C.DEFAULT_PRICE) for m, ss in SIDES.items() for x in ss},
+                        "h_pts": r["h_pts"], "a_pts": r["a_pts"], "m": p[0], "t": p[1], "rest": tuple(min(x if x is not None else 4, 4) for x in p[2:]),
+                        "h": T.context(r["home"]), "a": T.context(r["away"]), "post": r["season_type"] == 3})
+    return out
+
+
+def elsewhere(rows, count_only: bool) -> None:
+    global KEEP
+    KEEP = (False,)
+    new = untouched()
+    # season 9999 = every season already used is the past
+    b = [(g, s) for g, s in combined(rows + [{**g, "season": 9999, "real": g["season"]} for g in new], "total", 9999)]
+    print("games", {s: sum(g["season"] == s for g in new) for s in (2020, 2021, 2027)}, "| bets", {s: sum(g["real"] == s for g, _ in b) for s in (2020, 2021, 2027)})
+    if count_only:
+        return
+    g = [{**bet(g, "total", s), "season": g["real"]} for g, s in b]
+    p, pv, n, r = show("2020, 2021 and 2027", g)
+    for s in (2020, 2021, 2027):
+        show(f"  {s}", [x for x in g if x["season"] == s])
+    for s in SIDES["total"]:
+        show(f"  {s}s", [x for x in g if x["side"] == s])
+    print("    PASSES" if p > .5238 and pv < .025 and r > 0 else "    FAILS")
+
+
 def main(argv) -> None:
     global CONTEXT
     rows = games()
     CONTEXT = tuple(sorted(k for k, v in rows[-1]["h"].items() if isinstance(v, (int, float)) and not isinstance(v, bool)))
     names = (*RULES, "everything combined")
+    if "--after" in argv:
+        return after(rows)
+    if "--elsewhere" in argv:
+        return elsewhere(rows, "--count" in argv)
     if "--coverage" in argv:
         n = defaultdict(int)
         for g in rows:
