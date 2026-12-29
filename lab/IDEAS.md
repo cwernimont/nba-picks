@@ -483,3 +483,6 @@ The owner's direction: drop weak picks, and keep a record of the higher-confiden
 - **No look back.** #48 says two replays can't settle this fit, so trying a new cut on the same games would be a second go at a failed test. The record starts at 0-0 and the site says nothing here is proven yet.
 - Spreads have no such bets: our prediction of their moves failed (`2026-12-22-predicted-move.md`, `2026-12-23-repeat-moves.md`).
 - 2% is the cut the college desk registered. **Read** with #48, at 120 bets of the rule. **Expected:** two to four bets a week.
+
+**Done 2026-12-29:** 4 rules dropped. Higher confidence is only counted on new games, from 2026-12-29. `lab/findings/2026-12-29-confidence.md`
+- **Amendment to #42 (agreement test), written before any read:** rules dropped here stop posting, so from 2026-12-29 their bets in that test come from the replay (`lab/studies/agreement.py` `forward_bets`). Its bar and read date don't change.

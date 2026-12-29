@@ -295,8 +295,8 @@ COUNTS_FROM = "2026-12-24"  # the fit saw openers through 2026-12-22
 MOVE_TOTAL = {"const": -8.64287, "lean": 25.58262, "line": 0.0355, "gap": (0.31191, -0.00474), "luck": (0.12352, 0.09467)}
 
 
-def _predicted_total(g):
-    """The side worth anything at all after the cut if the total closes where MOVE_TOTAL predicts."""
+def _best_total(g):
+    """(better side, what it is worth a unit after the cut) if the total closes where MOVE_TOTAL predicts."""
     n, over, under = (g["line"].get(k) for k in ("total", "over_price", "under_price"))
     if g["date"] < COUNTS_FROM or None in (n, g["t"], g["t_luck"], g["t_now"]) or abs(g["t_now"] - n) > C.MAX_RAW_EDGE["total"]:
         return None
@@ -305,7 +305,16 @@ def _predicted_total(g):
     move += sum(v * (k[f][0] + late * k[f][1]) for f, v in (("gap", g["t_now"] - n), ("luck", g["t_luck"] - g["t"])))
     worth = {s: markets.value_at_close("total", s, n, side_price(g["line"], s) or C.DEFAULT_PRICE, n + move, C.DEFAULT_PRICE) for s in ("over", "under")}
     best = max(worth, key=worth.get)
-    return best if worth[best] > 0 else None
+    return best, worth[best]
+
+
+def _predicted_total(g):
+    """The side worth anything at all after the cut if the total closes where MOVE_TOTAL predicts."""
+    found = _best_total(g)
+    return found[0] if found and found[1] > 0 else None
+
+
+_predicted_total.best = _best_total  # what the bet is worth goes in the ledger (`predicted`)
 
 
 def _b2b_fade(g):
@@ -343,7 +352,7 @@ class Rule:
     # watch | candidate | live. Declared candidate = met the replay bar on a clean holdout
     # (the NCAAB desk's lab/findings/2026-12-19-shadow-book.md; QUANT.md, "The road to real money"); live only by a PR. Forward results can raise
     # watch to candidate in report(), never to live.
-    # retired = lost on hundreds of replay bets: posts nothing new, its record stays on the board.
+    # retired = hundreds of replay bets say it doesn't pay: posts nothing new, its record stays on the board (lab/findings/2026-12-29-confidence.md).
     status: str = "watch"
     # What backs it: "replay" (a replay holdout), "walk-forward" (R&D's walk-forward grade), or
     # "forward-only" (every replay number is its own fit season or the season that picked it, so
@@ -382,7 +391,7 @@ RULES = [
     Rule("edge-spread-first", "Edge model's spread side at the morning line, gap 3+", "spread", "first",
          _edge("spread", EDGE_GAP["spread"]), RESEARCH, "2019-2023", evidence="walk-forward", status="retired"),
     Rule("edge-total-first", "Edge model's total side at the morning line, gap 5+", "total", "first",
-         _edge("total", EDGE_GAP["total"]), RESEARCH, "2019-2023", evidence="walk-forward"),
+         _edge("total", EDGE_GAP["total"]), RESEARCH, "2019-2023", evidence="walk-forward", status="retired"),
     # schedule
     Rule("b2b-fade-open", "Back-to-back vs a team with 2+ days off: back the rested side at the opener",
          "spread", "open", _b2b_fade, RESEARCH, "2019-2023"),
@@ -392,13 +401,13 @@ RULES = [
          _both_b2b_over, RESEARCH, "2019-2027", evidence="forward-only"),
     # line shapes (the NCAAB desk's leads, re-tested on NBA lines)
     Rule("dog-10-open", "Underdog of 10+ at the opener", "spread", "open",
-         lambda g: dog(g) if abs(g["line"].get("home_spread") or 0) >= 10 else None, RESEARCH, "2019-2023"),
+         lambda g: dog(g) if abs(g["line"].get("home_spread") or 0) >= 10 else None, RESEARCH, "2019-2023", status="retired"),
     Rule("home-dog-open", "Home underdog at the opener", "spread", "open", _home_dog, RESEARCH, "2019-2023", status="retired"),
     Rule("lopsided-open-juice", "Opening juice -120 or worse vs -105 or better: back the dear side",
          "spread", "open", _lopsided, RESEARCH, "2026"),
-    Rule("ats-skid-dog", "Underdog on 4+ straight non-covers", "spread", "pregame", _ats_skid_dog, RESEARCH, "2019-2023"),
+    Rule("ats-skid-dog", "Underdog on 4+ straight non-covers", "spread", "pregame", _ats_skid_dog, RESEARCH, "2019-2023", status="retired"),
     Rule("playoff-under", "Playoff game: under", "total", "pregame",
-         _when(lambda g: _total_known(g) and g.get("season_type") == 3, "under"), RESEARCH, "2019-2023"),
+         _when(lambda g: _total_known(g) and g.get("season_type") == 3, "under"), RESEARCH, "2019-2023", status="retired"),
 ]
 BY_ID = {r.id: r for r in RULES}
 
@@ -447,6 +456,7 @@ class Paper:
     close_line: float | None = None
     close_price: int | None = None
     model_edge: float | None = None  # points the calibrated model sat toward `side` when posted; blank before 2026-12-23
+    predicted: float | None = None  # return after the cut we expected when posted, for rules that predict the move; blank before 2026-12-29
 
     @property
     def clv(self) -> float | None:
@@ -474,6 +484,11 @@ class Paper:
         record that promotes a rule."""
         return bool(self.entry_at) and _ts(self.posted_at) - _ts(self.entry_at) > C.OPEN_POST_MINUTES * 60
 
+    @property
+    def confident(self) -> bool:
+        """Higher confidence: an opener bet we expected to return more than CONFIDENT_CUT, written while its quote stood."""
+        return self.rule in C.CONFIDENT_RULES and self.predicted is not None and self.predicted > C.CONFIDENT_CUT and not self.late
+
     def settle(self, result: str, home_score=None, away_score=None) -> None:
         self.result = result
         self.home_score, self.away_score = home_score, away_score
@@ -483,7 +498,7 @@ class Paper:
 FIELDS = [f.name for f in fields(Paper)]
 _CAST = {"neutral": lambda s: s == "True", "vetoed": lambda s: s == "True", "line": float, "price": int,
          "open_line": float, "move": float, "units": float, "away_score": int, "home_score": int,
-         "profit": float, "close_line": float, "close_price": int, "model_edge": float}
+         "profit": float, "close_line": float, "close_price": int, "model_edge": float, "predicted": float}
 
 
 def load(path=None) -> list[Paper]:
@@ -614,6 +629,12 @@ def model_edge(snap: dict, rec: dict, market: str, side: str, line: float) -> fl
     return round({"home": line + p.margin, "away": line - p.margin, "over": p.total - line, "under": line - p.total}[side], 2)
 
 
+def predicted(rule: Rule, g: dict, side: str) -> float | None:
+    """The return after the cut `rule` expects from this bet, if it is one that predicts the line move."""
+    best = getattr(rule.pick, "best", lambda _: None)(g)
+    return round(best[1], 4) if best and best[0] == side else None
+
+
 def post(snap: dict, book: list[Paper], teams: Teams | None = None, at: str | None = None,
          profiles: dict | None = None) -> list[Paper]:
     """New paper picks for today's slate: every rule in RULES that fires (`fires`), once per game."""
@@ -632,7 +653,8 @@ def post(snap: dict, book: list[Paper], teams: Teams | None = None, at: str | No
             market=rule.market, side=side, entry=rule.entry, line=side_line(g["line"], rule.market, side),
             price=side_price(g["line"], side) or C.DEFAULT_PRICE, book=(rec.get("lines") or {}).get("book", ""),
             open_line=side_line(opened, rule.market, side), move=mv, vetoed=vetoed(mv, rule.market),
-            model_edge=model_edge(snap, rec, rule.market, side, side_line(g["line"], rule.market, side))))
+            model_edge=model_edge(snap, rec, rule.market, side, side_line(g["line"], rule.market, side)),
+            predicted=predicted(rule, g, side)))
     return new
 
 
@@ -832,6 +854,15 @@ def desk_sharp(book: list[Paper]) -> dict:
     return {"min": C.SHARP_MIN, "all": stats([b for _, b in bets]), **{m: stats([b for x, b in bets if x == m]) for m in ("spread", "total")}}
 
 
+def confidence(book: list[Paper]) -> dict:
+    """The record of the bets we trust most (`Paper.confident`), and what the same definition did in past seasons
+    (`python -m lab.studies.confidence --publish`; null where nothing has been shown to work yet)."""
+    bets = [(p.market, {"result": p.result, "profit": p.profit, "clv": p.clv, "worth": p.worth}) for p in book if p.confident]
+    past = json.loads(C.CONFIDENT_PAST.read_text()) if C.CONFIDENT_PAST.exists() else None
+    return {"cut": C.CONFIDENT_CUT, "rules": list(C.CONFIDENT_RULES), "since": C.CONFIDENT_SINCE, "min": C.SHARP_MIN, "past": past,
+            "all": stats([b for _, b in bets]), **{m: stats([b for x, b in bets if x == m]) for m in ("spread", "total")}}
+
+
 def opener_share(today: date, days: int = 7) -> dict:
     """How often our first look was still DraftKings' opener over the last `days` slates: the
     open_only rules can only fire on those games, so this is what opener capture (#28) moves."""
@@ -926,7 +957,7 @@ def report() -> dict:
               "side": p.side, "entry": p.entry, "line": p.line, "price": p.price, "posted_at": p.posted_at,
               "entry_at": p.entry_at, "late": p.late,
               "tipoff": p.tipoff, "open_line": p.open_line, "move": p.move, "vetoed": p.vetoed,
-              "close_line": p.close_line, "close_price": p.close_price, "model_edge": p.model_edge,
+              "close_line": p.close_line, "close_price": p.close_price, "model_edge": p.model_edge, "predicted": p.predicted, "confident": p.confident,
               "clv": None if p.clv is None else round(p.clv, 2), "worth": None if p.worth is None else round(p.worth, 4),
               "result": p.result, "profit": p.profit}
              for p in sorted(book, key=lambda p: (p.date, p.tipoff, p.shadow_id), reverse=True)]
@@ -939,6 +970,6 @@ def report() -> dict:
         ahead = []
     return {"updated": updated, "veto_move": C.SHADOW_VETO_MOVE, "worth_fair": list(C.WORTH_FAIR), "promote": C.SHADOW_PROMOTE,
             "promote_short": C.SHADOW_PROMOTE_SHORT, "history_seasons": C.SHADOW_HISTORY_SEASONS,
-            "replay_made": replay.get("made"), "sharp": desk_sharp(book), "rules": rules, "readiness": readiness(rules, book, today),
+            "replay_made": replay.get("made"), "sharp": desk_sharp(book), "confidence": confidence(book), "rules": rules, "readiness": readiness(rules, book, today),
             "card": {"rules": list(C.CARD_RULES), "per_day": C.MAX_PLAYS_PER_DAY},
             "expected": ahead, "picks": picks}
