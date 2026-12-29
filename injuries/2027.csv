@@ -589,3 +589,6 @@ seen_at,player_id,player,team,status,injury,returns,reported_at
 2026-12-29T18:37:01Z,3102531,Kristaps Porzingis,Golden State Warriors,,,,
 2026-12-29T18:37:01Z,4432171,Moses Moody,Golden State Warriors,,,,
 2026-12-29T18:37:01Z,6589,Draymond Green,Golden State Warriors,,,,
+2026-12-29T18:52:01Z,6583,Anthony Davis,Golden State Warriors,Day-To-Day,Not Injury Related,2026-12-30,2026-12-29T18:41Z
+2026-12-29T18:52:01Z,4432171,Moses Moody,Washington Wizards,Out,Knee,2027-01-15,2026-12-29T18:35Z
+2026-12-29T18:52:01Z,6589,Draymond Green,Washington Wizards,Day-To-Day,Not Injury Related,2026-12-30,2026-12-29T18:30Z
