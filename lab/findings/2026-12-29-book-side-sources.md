@@ -23,5 +23,5 @@ ESPN's own feed, which we already use, carries DraftKings' prices but no percent
 - [Karl Whelan, October 2026](https://finemarginskarlwhelan.substack.com/p/does-shading-the-public-on-point): books do shade against strong favorites in 24,672 college and 22,118 NBA games, but by less than the cut. The strongest NBA favorites covered 48.9%; fading them needs 52.4%.
 - Big winning records for "money against tickets" come from sites selling splits. We found none tested on games picked in advance.
 
-**Verdict:** the MGM file is free, licensed and big enough to test on now, NBA only (#77). Nothing free and allowed gives **today's** percentages, so a rule that passed would still need a paid feed to run live; the best is Playbook. College has no free past record.
+**Verdict:** the MGM file is free, licensed and big enough to test, NBA only. Tested the same day (NBA #77, #79): the percentages find no NBA bet that pays at the close, so no feed is worth buying for that. College has no free past record (NCAAB #135).
 **Hand-off:** NBA #77, NCAAB #135.
