@@ -57,6 +57,7 @@ SEASON_LAST_DAY = (6, 30)
 # going, because GitHub drops most scheduled runs (the NCAAB desk saw 5 of ~18 pipeline and 8 of
 # ~35 lines runs fire 2026-12-19 12:00 to 2026-12-20 16:20 UTC). Times are ET. Kept in step
 # with the NCAAB desk.
+PARTIAL = 3  # exit code of a step that saved its work though part of it broke (quant/pipeline.py)
 DESK_MINUTES = 340                # one desk job's loop; GitHub ends a job at 6 hours
 DESK_FULL_HOURS = (10, 23)        # full `quant run` once an hour, 10 AM through the 11 PM hour
 SITE_DAY_STARTS = 4               # the page shows last night until 4 AM, then the new day (pipeline.site_today)
