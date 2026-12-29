@@ -196,8 +196,8 @@ CONFIDENT_PAST = ROOT / "quant" / "betting" / "confidence_past.json"  # python -
 EVALUATOR = {
     "version": 1, "keep": .95, "drop": .05,   # chance that the rule's true return after the cut is above zero
     "min": 30, "alone": 60,                   # bets needed at all; bets needed this season without past seasons
-    "noise": .10,                             # SD of one bet's return against the close (lab.studies.evaluator fit)
-    "prior": {"open": {"mean": -.045, "spread": .015, "drift": .01}, "close": {"mean": -.045, "spread": .015, "drift": .01}},  # random rules, 2025-26 only
+    "noise": .113,                             # SD of one bet's return against the close (lab.studies.evaluator fit)
+    "prior": {"open": {"mean": -.0455, "spread": .01, "drift": .0148}, "close": {"mean": -.0457, "spread": .01, "drift": .0377}},  # random rules, 2025-26 only
     "no_edge": -.045, "real_edge": .03,       # the made-up rules it must get right, and how often it may be wrong:
     "max_fooled": .05, "max_missed": .05,
 }
