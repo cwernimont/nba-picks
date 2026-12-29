@@ -1,0 +1,15 @@
+date,version,id,n,worth,chance,verdict
+2026-12-29,3,edge-spread-open,461,-0.0405,0.009,drop
+2026-12-29,3,edge-total-open,277,-0.0328,0.012,watch
+2026-12-29,3,edge-luck-total-open,324,-0.0294,0.022,watch
+2026-12-29,3,predicted-move-total-open,1,-0.0482,0.003,early
+2026-12-29,3,edge-spread-first,461,-0.0482,0.002,drop
+2026-12-29,3,edge-total-first,278,-0.0471,0.0,drop
+2026-12-29,3,b2b-fade-open,79,-0.043,0.004,watch
+2026-12-29,3,both-b2b-over,309,-0.0502,0.098,watch
+2026-12-29,3,dog-10-open,345,-0.0466,0.002,drop
+2026-12-29,3,home-dog-open,616,-0.0437,0.004,drop
+2026-12-29,3,lopsided-open-juice,23,-0.0429,0.007,early
+2026-12-29,3,ats-skid-dog,405,-0.0435,0.131,watch
+2026-12-29,3,playoff-under,505,-0.0441,0.129,watch
+2026-12-29,3,confident,0,-0.0455,0.005,early

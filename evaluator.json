@@ -1,0 +1,224 @@
+{
+ "date": "2026-12-29",
+ "version": 3,
+ "keep": 0.95,
+ "drop": 0.05,
+ "verdicts": {
+  "edge-spread-open": {
+   "verdict": "drop",
+   "chance": 0.009,
+   "likely": -0.0405,
+   "n": 461,
+   "live_n": 0
+  },
+  "edge-total-open": {
+   "verdict": "watch",
+   "chance": 0.012,
+   "likely": -0.0328,
+   "n": 277,
+   "live_n": 16
+  },
+  "edge-luck-total-open": {
+   "verdict": "watch",
+   "chance": 0.022,
+   "likely": -0.0294,
+   "n": 324,
+   "live_n": 16
+  },
+  "predicted-move-total-open": {
+   "verdict": "early",
+   "chance": 0.003,
+   "likely": -0.0482,
+   "n": 1,
+   "live_n": 1
+  },
+  "edge-spread-first": {
+   "verdict": "drop",
+   "chance": 0.002,
+   "likely": -0.0482,
+   "n": 461,
+   "live_n": 3
+  },
+  "edge-total-first": {
+   "verdict": "drop",
+   "chance": 0.0,
+   "likely": -0.0471,
+   "n": 278,
+   "live_n": 21
+  },
+  "b2b-fade-open": {
+   "verdict": "watch",
+   "chance": 0.004,
+   "likely": -0.043,
+   "n": 79,
+   "live_n": 5
+  },
+  "both-b2b-over": {
+   "verdict": "watch",
+   "chance": 0.098,
+   "likely": -0.0502,
+   "n": 309,
+   "live_n": 4
+  },
+  "dog-10-open": {
+   "verdict": "drop",
+   "chance": 0.002,
+   "likely": -0.0466,
+   "n": 345,
+   "live_n": 6
+  },
+  "home-dog-open": {
+   "verdict": "drop",
+   "chance": 0.004,
+   "likely": -0.0437,
+   "n": 616,
+   "live_n": 2
+  },
+  "lopsided-open-juice": {
+   "verdict": "early",
+   "chance": 0.007,
+   "likely": -0.0429,
+   "n": 23,
+   "live_n": 0
+  },
+  "ats-skid-dog": {
+   "verdict": "watch",
+   "chance": 0.131,
+   "likely": -0.0435,
+   "n": 405,
+   "live_n": 8
+  },
+  "playoff-under": {
+   "verdict": "watch",
+   "chance": 0.129,
+   "likely": -0.0441,
+   "n": 505,
+   "live_n": 0
+  },
+  "confident": {
+   "verdict": "early",
+   "chance": 0.005,
+   "likely": -0.0455,
+   "n": 0,
+   "live_n": 0
+  }
+ },
+ "check": {
+  "open": {
+   "fooled": 0.0,
+   "even": 0.0193,
+   "missed": 0.0,
+   "found": 0.9993,
+   "needs": 160,
+   "bets": 400,
+   "ok": true
+  },
+  "close": {
+   "fooled": 0.0,
+   "even": 0.0,
+   "missed": 0.0017,
+   "found": 0.0,
+   "needs": null,
+   "bets": 400,
+   "ok": true
+  }
+ },
+ "outcomes": {
+  "keep": {
+   "n": 0,
+   "worth": null,
+   "lo": null,
+   "hi": null
+  },
+  "watch": {
+   "n": 0,
+   "worth": null,
+   "lo": null,
+   "hi": null
+  },
+  "drop": {
+   "n": 0,
+   "worth": null,
+   "lo": null,
+   "hi": null
+  }
+ },
+ "tests": {
+  "made": "2026-12-27",
+  "rules": 2000,
+  "fakes": {
+   "open-0": {
+    "fooled": 0.0,
+    "even": 0.0125,
+    "missed": 0.0,
+    "found": 0.9972,
+    "needs": 160,
+    "bets": 400,
+    "ok": true
+   },
+   "open-500": {
+    "fooled": 0.0,
+    "even": 0.019,
+    "missed": 0.0,
+    "found": 0.9992,
+    "needs": 120,
+    "bets": 400,
+    "ok": true
+   },
+   "close-0": {
+    "fooled": 0.0,
+    "even": 0.0,
+    "missed": 0.01,
+    "found": 0.0003,
+    "needs": 300,
+    "bets": 400,
+    "ok": true
+   },
+   "close-500": {
+    "fooled": 0.0,
+    "even": 0.0,
+    "missed": 0.001,
+    "found": 0.0003,
+    "needs": 320,
+    "bets": 400,
+    "ok": true
+   }
+  },
+  "groups": {
+   "drop": {
+    "rules": 2000,
+    "said": 0.005,
+    "paid": 0.012,
+    "worth": -0.0452,
+    "lo": -0.0456,
+    "hi": -0.0448
+   }
+  },
+  "profit": {
+   "spread": {
+    "slope": 1.47,
+    "lo": 1.02,
+    "hi": 1.85,
+    "ok": true
+   },
+   "total": {
+    "slope": 1.11,
+    "lo": 0.73,
+    "hi": 1.49,
+    "ok": true
+   }
+  },
+  "own": {
+   "drop": {
+    "rules": 8,
+    "n": 807,
+    "worth": -0.0284,
+    "paid": 1
+   }
+  },
+  "version": 1,
+  "fakes_version": 3
+ },
+ "slipping": [],
+ "since": "2026-12-29"
+}

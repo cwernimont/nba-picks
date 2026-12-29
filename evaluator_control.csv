@@ -1,0 +1,3 @@
+shadow_id,rule,date,posted_at,entry_at,tipoff,game_id,away,home,neutral,market,side,entry,line,price,book,open_line,move,vetoed,units,result,away_score,home_score,profit,close_line,close_price,model_edge,predicted
+401910214-edge-spread-first,edge-spread-first,2026-12-29,2026-12-29T15:07:03Z,2026-12-29T15:07:03Z,2026-12-30T01:00Z,401910214,Miami Heat,Dallas Mavericks,False,spread,home,first,1.5,-111,DraftKings,1.5,0.0,False,1.0,pending,,,,1.5,-111,6.08,
+401910218-edge-spread-first,edge-spread-first,2026-12-29,2026-12-29T15:07:03Z,2026-12-29T15:07:03Z,2026-12-30T03:00Z,401910218,Philadelphia 76ers,Sacramento Kings,False,spread,home,first,9.5,-106,DraftKings,8.5,1.0,False,1.0,pending,,,,9.5,-106,3.38,
