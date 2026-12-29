@@ -44,5 +44,14 @@
    "hi": 1.49,
    "ok": true
   }
- }
+ },
+ "own": {
+  "drop": {
+   "rules": 8,
+   "n": 807,
+   "worth": -0.0284,
+   "paid": 1
+  }
+ },
+ "version": 1
 }
