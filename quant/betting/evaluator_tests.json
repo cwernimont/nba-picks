@@ -2,21 +2,39 @@
  "made": "2026-12-27",
  "rules": 2000,
  "fakes": {
-  "0": {
+  "open-0": {
    "fooled": 0.0,
    "even": 0.0125,
-   "missed": 0.0147,
+   "missed": 0.0,
    "found": 0.9972,
    "needs": 160,
    "bets": 400,
    "ok": true
   },
-  "500": {
+  "open-500": {
    "fooled": 0.0,
    "even": 0.019,
-   "missed": 0.0208,
+   "missed": 0.0,
    "found": 0.9992,
    "needs": 120,
+   "bets": 400,
+   "ok": true
+  },
+  "close-0": {
+   "fooled": 0.0,
+   "even": 0.0,
+   "missed": 0.01,
+   "found": 0.0003,
+   "needs": 300,
+   "bets": 400,
+   "ok": true
+  },
+  "close-500": {
+   "fooled": 0.0,
+   "even": 0.0,
+   "missed": 0.001,
+   "found": 0.0003,
+   "needs": 320,
    "bets": 400,
    "ok": true
   }
@@ -53,5 +71,6 @@
    "paid": 1
   }
  },
- "version": 1
+ "version": 1,
+ "fakes_version": 2
 }
