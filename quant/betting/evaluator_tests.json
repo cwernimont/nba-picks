@@ -1,0 +1,48 @@
+{
+ "made": "2026-12-27",
+ "rules": 2000,
+ "fakes": {
+  "0": {
+   "fooled": 0.0,
+   "even": 0.0125,
+   "missed": 0.0147,
+   "found": 0.9972,
+   "needs": 160,
+   "bets": 400,
+   "ok": true
+  },
+  "500": {
+   "fooled": 0.0,
+   "even": 0.019,
+   "missed": 0.0208,
+   "found": 0.9992,
+   "needs": 120,
+   "bets": 400,
+   "ok": true
+  }
+ },
+ "groups": {
+  "drop": {
+   "rules": 2000,
+   "said": 0.005,
+   "paid": 0.012,
+   "worth": -0.0452,
+   "lo": -0.0456,
+   "hi": -0.0448
+  }
+ },
+ "profit": {
+  "spread": {
+   "slope": 1.47,
+   "lo": 1.02,
+   "hi": 1.85,
+   "ok": true
+  },
+  "total": {
+   "slope": 1.11,
+   "lo": 0.73,
+   "hi": 1.49,
+   "ok": true
+  }
+ }
+}
