@@ -442,3 +442,30 @@ The owner wants us betting against the public. Past bet and money percentages ar
 - **What a fail means:** this stand-in doesn't pay. It can't say what real bet percentages would do. **Expected:** fails.
 
 **Done 2026-12-29** (`findings/2026-12-29-tv-fade.md`): dead in both markets on explore, holdout not opened. Real bet percentages wait for a source, #77.
+
+### Spots from real public bets and money (#77). Pre-registered 2026-12-29 before any run (`lab/studies/public_money.py`)
+
+The owner's direction: a straight public fade is no good; take in far more data and find the spots. A free, licensed file has BetMGM's share of bets and of money for 5,631 NBA games we can match.
+
+- **Three rules, each on spreads and totals: six tests.** Bets are at BetMGM's closing number and price, graded from our own results.
+  1. *Fade the crowd* (the baseline he expects to fail): back a spread side with 30% of the bets or fewer; the under when 12% or fewer are on it (four totals bets in five are overs, so 30% would be nearly every game).
+  2. *Follow the big money:* back a side whose share of the money beats its share of the bets by 10 points or more on spreads, 5 on totals.
+  3. *Everything combined:* ridge regression (the predicted-move settings) on 50 or so inputs: bet and money shares in all three markets, the price lean, our walk-forward number's gap to the line, the line itself, rest, the playoffs,
+     and both teams' form, pace, shooting and record against the line. Fit on earlier seasons only; bets where it expects 3% or more after the cut.
+- **Explore** 2022-2024 (the combined model can only bet 2023 and 2024). **Holdout** 2025 and 2026 to 2026-02-12, opened once and only for a rule that passes explore.
+- **Passes** if explore beats 52.38% with one-sided p < 0.0083 against 50% (0.05 shared by six tests), and the holdout beats 52.38% on 200+ bets and makes money. A pass is a paper rule on watch, and needs a live source of percentages first.
+- **Shown only:** each season, and each rule's bets split by whether our number agrees. Not a seventh test: a split that looks good is a lead, not a pass.
+- **Seen before:** how the shares are spread and how many bets each rule makes, no results. ESPN closes for 2022, 2023 and 2026 by many studies; 2024-2025 closes never, because ESPN has none. We don't know the minute the percentages were read, only that the lines are closes.
+- **Expected:** 1 fails; 2 and 3 are near break-even.
+
+**Done 2026-12-29** (`findings/2026-12-29-public-money.md`): five of six fail. Totals from everything combined passed both sets (holdout 54.4% of 1,097, +1.9%), but owes nothing to the shares: see the next entry.
+
+### The all-inputs totals model without the public's money (#79). Pre-registered 2026-12-29 before the run (`python -m lab.studies.public_money --elsewhere`)
+
+One of #77's six tests passed: totals from everything combined, 53.6% of 1,436 on explore and 54.4% of 1,097 on the holdout. Looked at afterwards, it wins the same 53.9% with the bet and money shares taken out.
+
+- **Test:** the same ridge model with the shares left out, fit once on all of #77's games (2022 to February 2026) and frozen; the same 3% cut; bets at the close on 2020 and 2021 (consensus lines at -110, bubble left out) and 2027 so far (DraftKings). 936 bets.
+- **Passes** if it beats 52.38% with one-sided p < 0.025 against 50% and makes money. A pass is a paper rule on watch. A fail means no paper rule.
+- **Seen before:** the split that suggested it, and the count of bets. These closes were used by earlier studies, never by this model. Our number's own settings were partly fit on 2020 and 2021, which can only flatter the result.
+
+**Done 2026-12-29** (`findings/2026-12-29-public-money.md`): dead, 50.1% of 929 (-4.5%). No paper rule from either entry.
