@@ -48,3 +48,5 @@ desk they are hypotheses until NBA games prove them.
 - [2026-12-25 Scouting round 2](2026-12-25-scouting.md): two papers read in full. Recent form moves the line but pays nothing at the opener, every strategy loses after the cut (18,132 games), and the famous big home underdogs were 50 games. No new study.
 - [2026-12-28 Do winning and losing streaks beat the spread?](2026-12-28-streaks.md): dead; a paper's 56.5% rule (back 4+ wins, fade 4+ losses) won 48.2% of 1,925 closes in 2016-2021, below break-even every season. The other side doesn't pay either.
 - [2026-12-28 Scouting round 3](2026-12-28-scouting.md): three sources, one read in full; one new idea, streaks (#59), tested and dead.
+- [2026-12-29 Fading the crowd in national TV games](2026-12-29-tv-fade.md): dead; underdogs in national TV games won 49.5% (884) and unders 52.5% (608, p = 0.112), short of the bar.
+- [2026-12-29 Where can we get the book's side of the market?](2026-12-29-book-side-sources.md): nothing both free and clearly allowed; Playbook ($39.99 a month) is the best buy, the MGM file the best free try. Kalshi and DraftKings forbid collecting.
