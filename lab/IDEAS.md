@@ -18,6 +18,7 @@ register: what was going to be tested, written before the run, and what came of 
 - [#43](https://github.com/cwernimont/nba-picks/issues/43) 2027 playoffs: back the team that just won by 15 or more
 - [#44](https://github.com/cwernimont/nba-picks/issues/44) Test a smaller preseason prior for the first 60 days
 - [#54](https://github.com/cwernimont/nba-picks/issues/54) Study: which openers go up before we look, and are they worth betting?
+- [#94](https://github.com/cwernimont/nba-picks/issues/94) Study: how long does a higher-confidence number last? Waits for 60 such bets
 
 | Idea | Why the market might miss it | Market | Status |
 |---|---|---|---|
