@@ -469,3 +469,20 @@ One of #77's six tests passed: totals from everything combined, 53.6% of 1,436 o
 - **Seen before:** the split that suggested it, and the count of bets. These closes were used by earlier studies, never by this model. Our number's own settings were partly fit on 2020 and 2021, which can only flatter the result.
 
 **Done 2026-12-29** (`findings/2026-12-29-public-money.md`): dead, 50.1% of 929 (-4.5%). No paper rule from either entry.
+
+### Drop the weak rules, and a record for the bets we trust most (#90). Registered 2026-12-29 before any run (`lab/studies/confidence.py`)
+
+The owner's direction: drop weak picks, and keep a record of the higher-confidence ones.
+
+**1. Which rules stop betting.** Read off the published replay, never off a rule's live record:
+- a rule that bets the opener or the morning line stops if, over 100+ replay bets, its expected return after the cut has its whole 95% range below zero;
+- a rule that bets near the close (no later line to judge it by) stops if past seasons show no profit: its history already bars it from promotion, or 100+ bets lost money overall or in the seasons after it was found.
+- Dropped means `retired`: no new bets, and its past bets stay in the full record.
+
+**2. Higher confidence, on new games only.** A total bet at DraftKings' opener that we expect to return **more than 2% after the cut**, at the number and price on the board, by the frozen fit behind `predicted-move-total-open` (#48).
+- **No look back.** #48 says two replays can't settle this fit, so trying a new cut on the same games would be a second go at a failed test. The record starts at 0-0 and the site says nothing here is proven yet.
+- Spreads have no such bets: our prediction of their moves failed (`2026-12-22-predicted-move.md`, `2026-12-23-repeat-moves.md`).
+- 2% is the cut the college desk registered. **Read** with #48, at 120 bets of the rule. **Expected:** two to four bets a week.
+
+**Done 2026-12-29:** 4 rules dropped. Higher confidence is only counted on new games, from 2026-12-29. `lab/findings/2026-12-29-confidence.md`
+- **Amendment to #42 (agreement test), written before any read:** rules dropped here stop posting, so from 2026-12-29 their bets in that test come from the replay (`lab/studies/agreement.py` `forward_bets`). Its bar and read date don't change.
