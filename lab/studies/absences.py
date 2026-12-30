@@ -4,70 +4,79 @@ ESPN's finished box scores list who sat, so what injury news is worth can be mea
 2027 before any is collected. Seen = who sat in the team's last game before the opener posted.
 Oracle = who sits in this game, known only afterwards: an upper bound, never a bet.
 
-    python -m lab.studies.absences      # fetches the player boxes once (lab/out/players, about 2 minutes)
+    python -m lab.studies.absences      # player boxes come from lab/fetched.py, a season to a file; only newer games are fetched
 """
 import json
 import random
 import statistics as st
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 import numpy as np
 
+from lab import fetched
 from lab.studies import predicted_move as PM
 from lab.studies.clv_value import boot, pct
 from lab.studies.honest_opener import DK, eve
 from quant.data import espn, gamelog, net
 
-OUT = Path(__file__).resolve().parents[1] / "out" / "players"
+SEASONS = tuple(DK)
+STATS = ["MIN", "PTS", "FG", "3PT", "FT", "REB", "AST", "TO", "STL", "BLK", "OREB", "DREB", "PF", "+/-"]  # a box line, in ESPN's order
 REPLACEMENT, MIN_GAMES, MIN_MINUTES, LITTLE = .25, 3, 15.0, 3.0
 
 
-def fetch(gid: str) -> None:
-    f = OUT / f"{gid}.json"
-    if f.exists():
-        return
+def _fetch(gid: str):
+    """{team: [[athlete id, name, starter, why he sat (None = he played, or ESPN gave no reason), box line in STATS order], ...]}"""
     try:
-        box = json.loads(net.get(espn.SUMMARY.format(id=gid)))["boxscore"]["players"]
-        s = [t["statistics"][0] for t in box]
-        f.write_text(json.dumps({"names": s[0]["names"], "teams": {
-            t["team"]["displayName"]: [[a["athlete"]["id"], a["athlete"]["displayName"], bool(a.get("starter")),
-                                        a.get("reason") if a.get("didNotPlay") else None, a.get("stats") or []] for a in x["athletes"]]
-            for t, x in zip(box, s)}}))
-    except Exception as e:  # left out of the study, tried again next run
+        teams = json.loads(net.get(espn.SUMMARY.format(id=gid)))["boxscore"]["players"]
+        out = {}
+        for t in teams:
+            x = t["statistics"][0]
+            if x["names"] != STATS:
+                raise ValueError(f"box columns are {x['names']}")
+            out[t["team"]["displayName"]] = [[a["athlete"]["id"], a["athlete"]["displayName"], bool(a.get("starter")),
+                                              a.get("reason") if a.get("didNotPlay") else None, a.get("stats") or []] for a in x["athletes"]]
+        if len(out) != 2:
+            raise ValueError(f"{len(out)} teams")
+        return gid, out
+    except Exception as e:  # not saved, so it is tried again next run
         print(f"no player box for {gid}: {e}")
+        return gid, None
 
 
-def boxes(rows: list[dict]) -> dict[str, dict[str, dict]]:
+def fetch(seasons=SEASONS) -> None:
+    for s in seasons:
+        have = fetched.load(f"players_{s}")
+        todo = [r["game_id"] for r in gamelog.load(s) if r["game_id"] not in have]
+        if todo:
+            with ThreadPoolExecutor(8) as ex:
+                have.update((g, p) for g, p in ex.map(_fetch, todo) if p)
+            fetched.save(f"players_{s}", have)
+
+
+def boxes(season: int) -> dict[str, dict[str, dict]]:
     """{game_id: {team: {player: (minutes, game score)}}}, played only."""
-    OUT.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(8) as ex:
-        list(ex.map(fetch, [r["game_id"] for r in rows]))
+    fetch((season,))
     out = {}
-    for r in rows:
-        f = OUT / f"{r['game_id']}.json"
-        if not f.exists():
-            continue
-        d, teams = json.loads(f.read_text()), {}
-        for team, players in d["teams"].items():
+    for gid, box in fetched.load(f"players_{season}").items():
+        out[gid] = teams = {}
+        for team, players in box.items():
             teams[team] = {}
             for pid, _, _, _, s in players:
-                x = dict(zip(d["names"], s))
+                x = dict(zip(STATS, s))
                 if not x or not x["MIN"].isdigit() or x["MIN"] == "0":
                     continue
                 n = lambda k: float(x[k])  # noqa: E731
                 (fg, fga), (ft, fta) = (map(float, x[k].split("-")) for k in ("FG", "FT"))
                 teams[team][pid] = (n("MIN"), n("PTS") + .4 * fg - .7 * fga - .4 * (fta - ft) + .7 * n("OREB") + .3 * n("DREB")
                                     + n("STL") + .7 * n("AST") + .7 * n("BLK") - .4 * n("PF") - n("TO"))
-        out[r["game_id"]] = teams
     return out
 
 
 def news(season: int) -> dict[str, dict[str, tuple[float, float]]]:
     """{game_id: {"h"|"a": (seen, oracle)}}: shortage minus the usual one, in Game Score points."""
     rows = sorted(gamelog.load(season), key=lambda r: (r["date"], r["game_id"]))
-    B = boxes(rows)
+    B = boxes(season)
     games = defaultdict(list)                       # team -> [(date, {pid: ...})], in order
     log, home, out = defaultdict(list), {}, {}      # player -> [(minutes, score)]; player -> last team
 

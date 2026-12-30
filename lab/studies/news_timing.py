@@ -4,7 +4,6 @@ Reads the NBA's archived official injury reports (needs `pdftotext`, and ak-stat
 
     python -m lab.studies.news_timing      # first run fetches about 700 reports (lab/out/reports, about 1 minute)
 """
-import json
 import re
 import statistics as st
 import subprocess
@@ -18,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
+from lab import fetched
 from lab.studies import absences as AB, predicted_move as PM
 from lab.studies.honest_opener import DK, eve
 from quant.data import gamelog
@@ -85,10 +85,9 @@ def reports(days: list[str], teams: set[str]) -> dict[tuple[str, str], dict]:
 def news(season: int, R: dict, tally: Counter) -> dict[str, dict]:
     """{game_id: {"h"|"a": {report: (out news, questionable value), "oracle": x}}}, values as of the evening before."""
     rows = sorted(gamelog.load(season), key=lambda r: (r["date"], r["game_id"]))
-    B, names = AB.boxes(rows), {}
+    B, kept, names = AB.boxes(season), fetched.load(f"players_{season}"), {}
     for r in rows:
-        f = AB.OUT / f"{r['game_id']}.json"
-        for players in json.loads(f.read_text())["teams"].values() if f.exists() else ():
+        for players in kept.get(r["game_id"], {}).values():
             names.update({p[0]: norm(p[1]) for p in players})
     log, home, games, out, i = defaultdict(list), {}, defaultdict(list), {}, 0
 

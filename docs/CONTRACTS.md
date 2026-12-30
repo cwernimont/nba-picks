@@ -257,7 +257,9 @@ ESPN removes it at tip-off. Read by the lab only.
 ## `data/lab/<name>.json.gz` (store branch): games fetched for studies
 
 Written by the `lab-data` workflow only (run by hand; `python -m lab.fetched`, `lab/fetched.py`), read by the **R&D** lab only. One JSON object by ESPN game id. `crews`: the referees' full names, 2019 on.
-`parlay_lines`: `{book: [home open, away open, home close, away close]}`, American moneylines, null where blank, 2016 on. A game with no answer from ESPN is left out and asked for again next time.
+`parlay_lines`: `{book: [home open, away open, home close, away close]}`, American moneylines, null where blank, 2016 on.
+`players_2026`, `players_2027`: `{team: [[athlete id, name, starter, why he sat, box line], ...]}`, the box line in the order of `STATS` in `lab/studies/absences.py` and empty when he
+didn't play, the reason null when he played; one file a season, so a finished season is saved once. A game with no answer from ESPN is left out and asked for again next time.
 A study run on its own fetches only the games newer than the copy and keeps those in `lab/out/`.
 
 ## `quant/data/priors/<season>.csv` (main)
