@@ -1520,9 +1520,12 @@
      "team": "Portland Trail Blazers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 118,
+    "home_score": 132
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-30T03:00Z"
   },
   "401910218": {
