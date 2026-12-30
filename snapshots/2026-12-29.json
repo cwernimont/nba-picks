@@ -1813,9 +1813,12 @@
      "team": "Sacramento Kings"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 128,
+    "home_score": 85
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-30T03:00Z"
   },
   "401910219": {
@@ -2139,9 +2142,12 @@
      "team": "Los Angeles Lakers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 113,
+    "home_score": 131
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-30T03:30Z"
   }
  },

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "version": 3,
  "keep": 0.95,
  "drop": 0.05,
@@ -20,24 +20,24 @@
   },
   "edge-luck-total-open": {
    "verdict": "watch",
-   "chance": 0.032,
-   "likely": -0.0264,
+   "chance": 0.034,
+   "likely": -0.0261,
    "n": 327,
    "live_n": 19
   },
   "predicted-move-total-open": {
    "verdict": "early",
    "chance": 0.003,
-   "likely": -0.0482,
-   "n": 1,
-   "live_n": 1
+   "likely": -0.0488,
+   "n": 2,
+   "live_n": 2
   },
   "edge-spread-first": {
    "verdict": "drop",
    "chance": 0.001,
-   "likely": -0.0493,
-   "n": 462,
-   "live_n": 4
+   "likely": -0.0506,
+   "n": 463,
+   "live_n": 5
   },
   "edge-total-first": {
    "verdict": "drop",
