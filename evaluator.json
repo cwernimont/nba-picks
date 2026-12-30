@@ -20,10 +20,10 @@
   },
   "edge-luck-total-open": {
    "verdict": "watch",
-   "chance": 0.022,
-   "likely": -0.0294,
-   "n": 324,
-   "live_n": 16
+   "chance": 0.027,
+   "likely": -0.028,
+   "n": 325,
+   "live_n": 17
   },
   "predicted-move-total-open": {
    "verdict": "early",
