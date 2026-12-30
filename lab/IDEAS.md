@@ -35,6 +35,7 @@ register: what was going to be tested, written before the run, and what came of 
 | Tanking and resting in April | Teams with nothing to play for rest starters; ratings average over the season | spread | dead at the close: `findings/2026-12-22-spots.md` |
 | Early season prior weight | Last season's ratings carry over too much or too little; roster turnover is heavy | both | ratings grid (2026-12-20-ratings-baseline.md) |
 | NBA Cup and neutral-site games | Rare, odd venues; home court is zero | spread | too few games |
+| Same two teams twice in a row, regular season | The line may chase the first game's score | spread, total | too few games: 129 in the holdout seasons, 200 needed; look again after 2028 (2026-12-30-scouting.md) |
 | Series dynamics (game 1 vs later games, zig-zag) | The market overreacts to the last playoff result | spread | dead: `findings/2026-12-22-spots.md`; the reverse (back a 15+ point winner) is a 2027 playoff hypothesis |
 
 ### Schedule, late season and series spots, pre-registered 2026-12-22 before any run (`lab/studies/spots.py`)
