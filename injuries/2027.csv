@@ -689,3 +689,6 @@ seen_at,player_id,player,team,status,injury,returns,reported_at
 2026-12-30T19:52:00Z,3936099,Derrick Jones Jr.,Denver Nuggets,Day-To-Day,Groin,2027-01-02,2026-12-29T15:42Z
 2026-12-30T20:07:00Z,3936099,Derrick Jones Jr.,Denver Nuggets,Out,Groin,2027-01-02,2026-12-30T19:45Z
 2026-12-30T20:16:00Z,3917376,Jaylen Brown,Philadelphia 76ers,Day-To-Day,,,2026-12-30T05:58Z
+2026-12-30T20:19:00Z,3059318,Joel Embiid,Philadelphia 76ers,Out,Ankle,2027-01-01,2026-12-30T20:06Z
+2026-12-30T20:19:00Z,1966,LeBron James,Philadelphia 76ers,Out,Back,2027-01-01,2026-12-30T20:04Z
+2026-12-30T20:19:00Z,3917376,Jaylen Brown,Philadelphia 76ers,,,,
