@@ -50,7 +50,7 @@ def games() -> list[dict]:
         reg = [r["date"] for r in rows if r["season_type"] == 2]
         # 2027 is still being played: its last week hasn't happened
         end = date.fromisoformat(max(reg)) if season != 2027 else date(2027, 12, 31)
-        past, series = defaultdict(list), defaultdict(list)  # team -> [(day, at home, site, won)], pair -> games
+        past, series = defaultdict(list), defaultdict(list)  # team -> [(day, at home, site, won, type, overtime)], pair -> games
         for r in rows:
             day, h, a = date.fromisoformat(r["date"]), r["home"], r["away"]
             here = None if r["neutral"] or BUBBLE[0] <= r["date"] <= BUBBLE[1] else site(h, season)
@@ -68,7 +68,7 @@ def games() -> list[dict]:
                     road += 1
                 since = (day - P[-1][0]).days if P else 99
                 g[s] = {"n4": 1 + sum((day - p[0]).days <= 3 for p in P), "n6": 1 + sum((day - p[0]).days <= 5 for p in P),
-                        "road": road, "since": since, "n": n, "win": w / n if n else 0.5,
+                        "road": road, "since": since, "ot": bool(P and P[-1][5]), "n": n, "win": w / n if n else 0.5,
                         "fly": miles(P[-1][2], here) if P and P[-1][2] and here else 0}
             if r["season_type"] == 3:
                 S = series[frozenset((h, a))]
@@ -78,7 +78,7 @@ def games() -> list[dict]:
                 S.append({"won": h if g["margin"] > 0 else a, "margin": abs(g["margin"]),
                           "ou": None if r["close_total"] is None else g["total"] - r["close_total"]})
             for team, at_home, won in ((h, True, g["margin"] > 0), (a, False, g["margin"] < 0)):
-                past[team].append((day, at_home, here, won, r["season_type"]))
+                past[team].append((day, at_home, here, won, r["season_type"], (r["periods"] or 0) > 4))
             if not BUBBLE[0] <= r["date"] <= BUBBLE[1]:
                 out.append(g)
     return out
