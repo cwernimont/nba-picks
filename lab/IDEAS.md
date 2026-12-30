@@ -533,3 +533,26 @@ Does DraftKings' opening spread move toward ESPN's own pregame number, enough to
   (`lab.studies.clv_value`, whole days resampled), has its whole 95% range above zero. A pass is a paper rule on watch. A fail closes it: no other cut, no totals.
 - **Shown too, no pass or fail:** how much of the gap the line closes on average; the same bets where our own model agrees and where it doesn't.
 - **Seen before:** ESPN's numbers and that day's lines for about 20 games, no moves and no results of a bet. **Expected:** the line moves a little toward ESPN, not enough to pay the cut.
+
+### After an overtime game (#111). Registered 2026-12-30 before any result was read (`lab/studies/overtime.py`)
+
+An overtime adds 5 to 10 minutes to the starters' night. The schedule numbers the market and we count (days off, back-to-backs) don't show it.
+
+- **The spot:** regular season, one team's last game went to overtime and was at most 2 days ago; the other team's wasn't. Its last game can be of any kind, playoffs excluded because the spot is regular season only.
+- **Two bets, sides fixed now, at the close:** `o-tired`, against that team on the spread; `o-under`, under the total. No split by one or two overtimes, by back-to-back, or by home and away.
+- **Data and rules as in `spots.py`:** closes cleaned by `lab/lines.py`, the 2020 bubble dropped, totals from 2018. Explore 2016-2021, holdout 2022, 2023, 2026 and 2027 to date. Counted first, no result read: about 560 spreads and 295.
+- **Passes if** explore beats 52.38% with one-sided p under 0.05 against 50%. Only then is that bet's holdout opened, once; it has to beat 52.38% too. A pass is a paper rule on watch. A fail closes it.
+- **Shown too, no pass or fail:** how many of 200 rules that pick games at random at the same rate pass explore.
+- **Expected:** dead. 19 fatigue and schedule rules were priced at the close, and college's overtime spot was nothing.
+
+### How long does an ordinary opening number last? (#112). Registered 2026-12-30 before the run (`lab/studies/number_life.py`)
+
+A count, not a search for an edge: no bet, no result and no closing line is read. Some bets post minutes after their price was first seen. What do those minutes cost?
+
+- **Data:** `lines.history` in the day snapshots. Every opening spread and total first seen between 3 PM and 2 AM ET, from 3 PM on 2026-12-23, when the desk began to look every 3 minutes in those hours. Games already tipped off by the
+  time asked about drop out of that time only.
+- **Left out:** every game with a higher-confidence bet, and how many there were. #94 reads those once, at 60 bets.
+- **Counted:** the share still at the same number 5, 10, 15, 30, 60 and 120 minutes after it was first seen, spreads and totals apart and together, with whole days resampled. Also shown: the share where neither the number nor a price moved.
+- **What it decides, fixed now:** 90% or more still there after 10 minutes, spreads and totals together, and nothing changes. Under 90%, a `handoff` issue asks Data to get bets that post late out faster.
+- **Seen before:** the same count from looks every 10 to 15 minutes on December 21 to 23 (6% to 8% had moved within 10 minutes, 26% to 30% within an hour). Looks 3 minutes apart can only find a move up to 3 minutes late.
+- **Expected:** about 90% at 10 minutes, so close to the cut.
