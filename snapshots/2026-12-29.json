@@ -708,9 +708,12 @@
      "team": "Indiana Pacers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 118,
+    "home_score": 120
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-30T00:00Z"
   },
   "401910214": {
@@ -2026,16 +2029,25 @@
       "over_price": -116,
       "total": 224.5,
       "under_price": -105
+     },
+     {
+      "at": "2026-12-30T02:37:00Z",
+      "away_price": -121,
+      "home_price": 100,
+      "home_spread": -1.5,
+      "over_price": -109,
+      "total": 226.5,
+      "under_price": -111
      }
     ],
     "latest": {
-     "at": "2026-12-30T02:22:00Z",
-     "away_price": -106,
-     "home_price": -114,
-     "home_spread": 2.5,
-     "over_price": -116,
-     "total": 224.5,
-     "under_price": -105
+     "at": "2026-12-30T02:37:00Z",
+     "away_price": -121,
+     "home_price": 100,
+     "home_spread": -1.5,
+     "over_price": -109,
+     "total": 226.5,
+     "under_price": -111
     },
     "open": {
      "home_spread": 1.5,
