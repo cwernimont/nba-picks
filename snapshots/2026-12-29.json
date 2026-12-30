@@ -1138,9 +1138,12 @@
      "team": "Memphis Grizzlies"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 123,
+    "home_score": 104
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-30T01:00Z"
   },
   "401910216": {
