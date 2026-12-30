@@ -185,3 +185,18 @@ def test_one_day_that_fails_to_load_costs_no_other(sandbox, monkeypatch):
     monkeypatch.setattr(espn, "fetch_scoreboard", fetch)
     cli.collect_results(date(2026, 12, 19), {})
     assert seen == [date(2026, 12, 17), date(2026, 12, 16), date(2026, 12, 15)]
+
+
+def test_espn_number_is_logged_before_tip_for_the_team_we_call_home(sandbox, monkeypatch):
+    # It can't be fetched again once the game starts, and ESPN swaps home and away at neutral sites.
+    from quant.data import espn, espn_odds, net, teams
+    cross = teams.load(C.TEAMS)
+    g = espn.Game("9", "2026-12-18T23:00Z", "pre", "STATUS_SCHEDULED", True, "1", "Atlanta", "2", "Boston")
+    page = {"predictor": {"homeTeam": {"id": "2", "gameProjection": "61.5"}, "awayTeam": {"id": "1", "gameProjection": "38.5"}}}
+    monkeypatch.setattr(net, "get", lambda url, **_: json.dumps(page).encode())
+    monkeypatch.setattr("quant.data.snapshots.now", lambda: "2026-12-18T10:00:00Z")
+    assert espn_odds.record(2027, [g], cross) == 1 and espn_odds.record(2027, [g], cross) == 0
+    assert espn_odds.standing(2027)["9"]["home_win"] == "38.5"
+    page["predictor"]["awayTeam"]["gameProjection"] = "40"
+    monkeypatch.setattr("quant.data.snapshots.now", lambda: "2026-12-18T23:00:05Z")
+    assert espn_odds.record(2027, [g], cross) == 0

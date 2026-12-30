@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 from quant import config as C
 from quant import model
 from quant.betting import alerts, evaluator, ledger, picker, shadow
-from quant.data import espn, gamelog, injuries, ratings as rt, snapshots as slate, teams, warehouse
+from quant.data import espn, espn_odds, gamelog, injuries, ratings as rt, snapshots as slate, teams, warehouse
 from quant.site import export
 
 
@@ -165,6 +165,9 @@ def run(today: date) -> None:
         book += attempt("openers", post_openers, today, book) or []
     note_injuries(today, cross)
     attempt("early lines", record_early, today, cross)
+    n = attempt("ESPN's pregame numbers", espn_odds.record, gamelog.season_for(today), [g for day in (games or [], *ahead.values()) for g in day], cross)
+    if n:
+        log(f"ESPN's pregame numbers: {n} new or changed")
 
     # Every score and closing line is checked against the game log, a second reading of ESPN a day later.
     logged = {r["game_id"]: r for r in attempt("the game log", gamelog.load, gamelog.season_for(today)) or []}
