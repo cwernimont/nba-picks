@@ -902,9 +902,12 @@
      "team": "Dallas Mavericks"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 99,
+    "home_score": 115
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-30T01:00Z"
   },
   "401910215": {
