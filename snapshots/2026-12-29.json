@@ -432,7 +432,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-30T00:00Z"
   },
   "401910213": {
@@ -1703,16 +1703,25 @@
       "over_price": -107,
       "total": 227.5,
       "under_price": -113
+     },
+     {
+      "at": "2026-12-30T02:04:00Z",
+      "away_price": -115,
+      "home_price": -105,
+      "home_spread": 8.5,
+      "over_price": -108,
+      "total": 227.5,
+      "under_price": -112
      }
     ],
     "latest": {
-     "at": "2026-12-30T01:34:00Z",
-     "away_price": -111,
-     "home_price": -109,
+     "at": "2026-12-30T02:04:00Z",
+     "away_price": -115,
+     "home_price": -105,
      "home_spread": 8.5,
-     "over_price": -107,
+     "over_price": -108,
      "total": 227.5,
-     "under_price": -113
+     "under_price": -112
     },
     "open": {
      "home_spread": 8.5,
