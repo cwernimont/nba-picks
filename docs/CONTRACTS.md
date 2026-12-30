@@ -248,6 +248,12 @@ entry on ESPN's injury list changes, checked at every desk step: `seen_at` (UTC,
 `Day-To-Day`; empty = left the list), `injury`, `returns` (ESPN's expected date), `reported_at` (ESPN's own time). The first rows
 are the list as it stood when logging began. Read by the lab only.
 
+## `data/espn_odds/<season>.csv` (store branch): ESPN's pregame win chance
+
+Owned by **Data** (`quant/data/espn_odds.py`); NBA only. Append-only, one row each time a game's number changes, checked at every full run for games
+not yet started, up to `LINES_AHEAD_DAYS` ahead: `seen_at` (UTC, when we saw it), `game_id`, `tipoff`, `home`, `away`, `home_win` (percent, for the team in `home`).
+ESPN removes it at tip-off. Read by the lab only.
+
 ## `data/lab/<name>.json.gz` (store branch): games fetched for studies
 
 Written by the `lab-data` workflow only (run by hand; `python -m lab.fetched`, `lab/fetched.py`), read by the **R&D** lab only. One JSON object by ESPN game id. `crews`: the referees' full names, 2019 on.

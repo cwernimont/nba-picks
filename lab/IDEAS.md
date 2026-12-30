@@ -519,3 +519,16 @@ verdict under 30 bets (60 this season for a rule with no past seasons). Those th
   judged on results. Test 1 is run again on both kinds.
 
 **Done 2026-12-29:** version 3 passes test 1 on both kinds of rule. Test 2 has no answer (no random rule was ever kept); the drops kept losing. Test 3 passes in both markets. `lab/findings/2026-12-29-evaluator.md`
+
+### ESPN's win chance as a second opinion on the opener (#84). Registered 2026-12-29 before any result was read; waiting
+
+Does DraftKings' opening spread move toward ESPN's own pregame number, enough to bet?
+
+- **Past seasons can't answer it.** ESPN drops the number at tip-off. The first win probability of the game itself was 1.1, 2.7 and 4.7 points off that morning's number in the first three games checked (2026-12-29), and it can hold
+  news from after the opener, which would flatter the test. So it is saved live from 2026-12-29 (`data/espn_odds/`, `quant/data/espn_odds.py`).
+- **ESPN's number:** the last one logged before we first saw the opener, never a later one; games with none are left out and counted. In points, it is 12.5 times the normal score of the home chance. 12.5 is fixed now, not fit.
+- **The bet:** where ESPN and the opening spread are 3 or more points apart, ESPN's side at the opener, at the number and price we first saw. Regular season games only. One cut, spreads only: ESPN gives no total.
+- **Read once**, at 120 bets with a closing line, or at the end of the regular season with what there is (under 60: no answer). **Passes if** the expected return after the cut, read against the close
+  (`lab.studies.clv_value`, whole days resampled), has its whole 95% range above zero. A pass is a paper rule on watch. A fail closes it: no other cut, no totals.
+- **Shown too, no pass or fail:** how much of the gap the line closes on average; the same bets where our own model agrees and where it doesn't.
+- **Seen before:** ESPN's numbers and that day's lines for about 20 games, no moves and no results of a bet. **Expected:** the line moves a little toward ESPN, not enough to pay the cut.
