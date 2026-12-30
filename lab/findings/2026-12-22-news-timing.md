@@ -34,3 +34,11 @@ Our own quote history, every 10 to 15 minutes, does show it from here on.
 
 **Verdict:** dead at the opener. Alive on game day, as a race against the line. The February test in `lab/IDEAS.md` now takes its times from the official report, which is
 archived for good, so nothing new has to be collected.
+
+**Rerun 2026-12-30 (#70)**, same definitions, games to 2026-12-29 (1,455 spreads, 1,412 totals), on the ratings and total rebuilt on 2026-12-23.
+- The shares by report hour hold: spreads 2.5, 4.3, 8.6, 15.5 and 28.3 points, totals 1.6, 5.5, 6.3, 9.2 and 9.9.
+- **The test still fails.** Totals with the 5 PM report: 242 bets, +1.8% [+0.4%, +3.2%] in all, but 2027 alone is +2.6% [-0.9%, +6.1%] and the bar asks for both
+  seasons. Spreads: 80 bets, +1.2% [-1.2%, +3.6%].
+- The better totals come from our rebuilt total, not the report: the same model without it is worth +1.7% [+0.1%, +3.1%] on 209. That model already has its forward test (#48).
+- Totals with the 11:30 PM report (shown only) read +2.3% [+1.1%, +3.7%] on 311, above zero in both seasons. It is no pass: most openers are up before that
+  report, these games had been read before, and the price is the opener's, not the one on the board at 11:30. The February test (#40) uses the quote on the board.
