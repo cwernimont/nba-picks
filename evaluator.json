@@ -13,17 +13,17 @@
   },
   "edge-total-open": {
    "verdict": "watch",
-   "chance": 0.012,
-   "likely": -0.0328,
-   "n": 277,
-   "live_n": 16
+   "chance": 0.015,
+   "likely": -0.0316,
+   "n": 278,
+   "live_n": 17
   },
   "edge-luck-total-open": {
    "verdict": "watch",
-   "chance": 0.027,
-   "likely": -0.028,
-   "n": 325,
-   "live_n": 17
+   "chance": 0.032,
+   "likely": -0.0264,
+   "n": 327,
+   "live_n": 19
   },
   "predicted-move-total-open": {
    "verdict": "early",
@@ -34,10 +34,10 @@
   },
   "edge-spread-first": {
    "verdict": "drop",
-   "chance": 0.002,
-   "likely": -0.0482,
-   "n": 461,
-   "live_n": 3
+   "chance": 0.001,
+   "likely": -0.0493,
+   "n": 462,
+   "live_n": 4
   },
   "edge-total-first": {
    "verdict": "drop",
@@ -63,9 +63,9 @@
   "dog-10-open": {
    "verdict": "drop",
    "chance": 0.002,
-   "likely": -0.0466,
-   "n": 345,
-   "live_n": 6
+   "likely": -0.0464,
+   "n": 346,
+   "live_n": 7
   },
   "home-dog-open": {
    "verdict": "drop",
