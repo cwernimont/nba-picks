@@ -635,3 +635,6 @@ seen_at,player_id,player,team,status,injury,returns,reported_at
 2026-12-30T00:10:01Z,5104157,Victor Wembanyama,San Antonio Spurs,Day-To-Day,,,2026-12-28T23:03Z
 2026-12-30T00:10:01Z,4065663,Josh Okogie,Utah Jazz,Day-To-Day,,,2026-12-28T00:34Z
 2026-12-30T00:13:01Z,3102530,Jusuf Nurkic,Utah Jazz,Day-To-Day,Foot,2027-01-01,2026-12-28T15:24Z
+2026-12-30T00:16:01Z,3102530,Jusuf Nurkic,Utah Jazz,Out,Foot,2027-01-01,2026-12-30T00:05Z
+2026-12-30T00:16:01Z,4065663,Josh Okogie,Utah Jazz,,,,
+2026-12-30T00:16:01Z,5104157,Victor Wembanyama,San Antonio Spurs,,,,
