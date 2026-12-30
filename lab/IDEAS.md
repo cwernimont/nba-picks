@@ -545,6 +545,8 @@ An overtime adds 5 to 10 minutes to the starters' night. The schedule numbers th
 - **Shown too, no pass or fail:** how many of 200 rules that pick games at random at the same rate pass explore.
 - **Expected:** dead. 19 fatigue and schedule rules were priced at the close, and college's overtime spot was nothing.
 
+**Done 2026-12-30:** dead. Neither bet passed explore (spread 50.4%, under 54.3% with p = 0.063); the holdout was not opened. `lab/findings/2026-12-30-overtime.md`
+
 ### How long does an ordinary opening number last? (#112). Registered 2026-12-30 before the run (`lab/studies/number_life.py`)
 
 A count, not a search for an edge: no bet, no result and no closing line is read. Some bets post minutes after their price was first seen. What do those minutes cost?
@@ -556,3 +558,5 @@ A count, not a search for an edge: no bet, no result and no closing line is read
 - **What it decides, fixed now:** 90% or more still there after 10 minutes, spreads and totals together, and nothing changes. Under 90%, a `handoff` issue asks Data to get bets that post late out faster.
 - **Seen before:** the same count from looks every 10 to 15 minutes on December 21 to 23 (6% to 8% had moved within 10 minutes, 26% to 30% within an hour). Looks 3 minutes apart can only find a move up to 3 minutes late.
 - **Expected:** about 90% at 10 minutes, so close to the cut.
+
+**Done 2026-12-30:** the cut is met (98.7% at 10 minutes), so nothing changes, but ESPN refreshes these prices only about every 15 minutes and the count couldn't have failed. `lab/findings/2026-12-30-number-life.md`
