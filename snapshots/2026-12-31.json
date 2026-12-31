@@ -600,9 +600,12 @@
      "team": "Cleveland Cavaliers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 123,
+    "home_score": 135
+   },
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-31T20:00Z"
   },
   "401910229": {
@@ -827,9 +830,12 @@
      "team": "Indiana Pacers"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 135,
+    "home_score": 110
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-31T20:00Z"
   },
   "401910230": {
