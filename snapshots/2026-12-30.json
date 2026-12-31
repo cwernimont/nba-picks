@@ -568,9 +568,12 @@
      "team": "Toronto Raptors"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 100,
+    "home_score": 113
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-31T00:30Z"
   },
   "401910222": {
@@ -1060,7 +1063,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "tipoff": "2026-12-31T02:00Z"
   },
   "401910224": {
