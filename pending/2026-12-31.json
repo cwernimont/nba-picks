@@ -142,6 +142,53 @@
    "status": "STATUS_SCHEDULED",
    "tipoff": "2026-12-31T20:00Z"
   },
+  "401910229": {
+   "away": "Orlando Magic",
+   "event": null,
+   "home": "Indiana Pacers",
+   "id": "401910229",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2026-12-31T00:37:00Z",
+     "away_price": -107,
+     "home_price": -113,
+     "home_spread": -2.5,
+     "over_price": -114,
+     "total": 219.5,
+     "under_price": -106
+    },
+    "history": [
+     {
+      "at": "2026-12-31T00:37:00Z",
+      "away_price": -107,
+      "home_price": -113,
+      "home_spread": -2.5,
+      "over_price": -114,
+      "total": 219.5,
+      "under_price": -106
+     }
+    ],
+    "latest": {
+     "at": "2026-12-31T00:37:00Z",
+     "away_price": -107,
+     "home_price": -113,
+     "home_spread": -2.5,
+     "over_price": -114,
+     "total": 219.5,
+     "under_price": -106
+    },
+    "open": {
+     "home_spread": -2.5,
+     "total": 219.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2026-12-31T20:00Z"
+  },
   "401910230": {
    "away": "Denver Nuggets",
    "event": null,
