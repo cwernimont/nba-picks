@@ -807,9 +807,12 @@
      "team": "Chicago Bulls"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 115,
+    "home_score": 100
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-31T01:00Z"
   },
   "401910223": {
@@ -1063,7 +1066,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2026-12-31T02:00Z"
   },
   "401910224": {
