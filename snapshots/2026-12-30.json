@@ -1276,9 +1276,12 @@
      "team": "Utah Jazz"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 115,
+    "home_score": 111
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-31T02:00Z"
   },
   "401910225": {
