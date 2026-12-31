@@ -1641,9 +1641,12 @@
      "team": "Golden State Warriors"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 105,
+    "home_score": 106
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2026-12-31T03:00Z"
   }
  },
