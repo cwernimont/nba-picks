@@ -1669,9 +1669,12 @@
      "team": "Oklahoma City Thunder"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 109,
+    "home_score": 114
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2027-01-01T01:00Z"
   },
   "401910234": {
