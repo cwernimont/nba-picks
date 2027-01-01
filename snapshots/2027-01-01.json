@@ -259,7 +259,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2027-01-01T22:00Z"
   },
   "401910236": {
@@ -613,16 +613,25 @@
       "over_price": -114,
       "total": 217.5,
       "under_price": -106
+     },
+     {
+      "at": "2027-01-01T22:40:00Z",
+      "away_price": -108,
+      "home_price": -112,
+      "home_spread": -9.5,
+      "over_price": -108,
+      "total": 218.5,
+      "under_price": -112
      }
     ],
     "latest": {
-     "at": "2027-01-01T21:10:01Z",
+     "at": "2027-01-01T22:40:00Z",
      "away_price": -108,
      "home_price": -112,
      "home_spread": -9.5,
-     "over_price": -114,
-     "total": 217.5,
-     "under_price": -106
+     "over_price": -108,
+     "total": 218.5,
+     "under_price": -112
     },
     "open": {
      "home_spread": -7.5,
