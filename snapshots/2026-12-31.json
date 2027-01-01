@@ -1448,9 +1448,12 @@
      "team": "New Orleans Pelicans"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 116,
+    "home_score": 111
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2027-01-01T01:00Z"
   },
   "401910233": {
@@ -1922,7 +1925,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2027-01-01T02:00Z"
   }
  },
