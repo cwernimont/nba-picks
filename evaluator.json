@@ -7,9 +7,9 @@
   "edge-spread-open": {
    "verdict": "drop",
    "chance": 0.008,
-   "likely": -0.0399,
-   "n": 464,
-   "live_n": 3
+   "likely": -0.0396,
+   "n": 465,
+   "live_n": 4
   },
   "edge-total-open": {
    "verdict": "watch",
@@ -20,31 +20,31 @@
   },
   "edge-luck-total-open": {
    "verdict": "watch",
-   "chance": 0.011,
-   "likely": -0.0311,
-   "n": 333,
-   "live_n": 25
+   "chance": 0.009,
+   "likely": -0.0319,
+   "n": 334,
+   "live_n": 26
   },
   "predicted-move-total-open": {
    "verdict": "early",
-   "chance": 0.005,
-   "likely": -0.044,
-   "n": 4,
-   "live_n": 4
+   "chance": 0.009,
+   "likely": -0.0407,
+   "n": 5,
+   "live_n": 5
   },
   "edge-spread-first": {
    "verdict": "drop",
    "chance": 0.001,
-   "likely": -0.0477,
-   "n": 467,
-   "live_n": 9
+   "likely": -0.0479,
+   "n": 468,
+   "live_n": 10
   },
   "edge-total-first": {
    "verdict": "drop",
    "chance": 0.0,
-   "likely": -0.0482,
-   "n": 283,
-   "live_n": 26
+   "likely": -0.0501,
+   "n": 284,
+   "live_n": 27
   },
   "b2b-fade-open": {
    "verdict": "watch",
@@ -62,17 +62,17 @@
   },
   "dog-10-open": {
    "verdict": "drop",
-   "chance": 0.001,
-   "likely": -0.0465,
-   "n": 348,
-   "live_n": 9
+   "chance": 0.002,
+   "likely": -0.0457,
+   "n": 349,
+   "live_n": 10
   },
   "home-dog-open": {
    "verdict": "drop",
    "chance": 0.002,
-   "likely": -0.0464,
-   "n": 622,
-   "live_n": 8
+   "likely": -0.0456,
+   "n": 623,
+   "live_n": 9
   },
   "lopsided-open-juice": {
    "verdict": "early",
@@ -83,10 +83,10 @@
   },
   "ats-skid-dog": {
    "verdict": "watch",
-   "chance": 0.123,
+   "chance": 0.122,
    "likely": -0.0449,
-   "n": 406,
-   "live_n": 9
+   "n": 408,
+   "live_n": 11
   },
   "playoff-under": {
    "verdict": "watch",
@@ -97,10 +97,10 @@
   },
   "confident": {
    "verdict": "early",
-   "chance": 0.005,
-   "likely": -0.0455,
-   "n": 0,
-   "live_n": 0
+   "chance": 0.012,
+   "likely": -0.0398,
+   "n": 1,
+   "live_n": 1
   }
  },
  "check": {
@@ -131,16 +131,16 @@
    "hi": null
   },
   "watch": {
-   "n": 9,
-   "worth": -0.0648,
-   "lo": -0.1666,
-   "hi": 0.0371
+   "n": 10,
+   "worth": -0.0666,
+   "lo": -0.1614,
+   "hi": 0.0281
   },
   "drop": {
-   "n": 20,
-   "worth": -0.048,
-   "lo": -0.0975,
-   "hi": 0.0015
+   "n": 25,
+   "worth": -0.0489,
+   "lo": -0.0932,
+   "hi": -0.0046
   }
  },
  "tests": {
