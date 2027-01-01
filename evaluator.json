@@ -1,50 +1,50 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "version": 3,
  "keep": 0.95,
  "drop": 0.05,
  "verdicts": {
   "edge-spread-open": {
    "verdict": "drop",
-   "chance": 0.008,
-   "likely": -0.0396,
-   "n": 465,
-   "live_n": 4
+   "chance": 0.009,
+   "likely": -0.0383,
+   "n": 466,
+   "live_n": 5
   },
   "edge-total-open": {
    "verdict": "watch",
-   "chance": 0.008,
-   "likely": -0.0339,
-   "n": 282,
-   "live_n": 21
+   "chance": 0.01,
+   "likely": -0.0325,
+   "n": 283,
+   "live_n": 22
   },
   "edge-luck-total-open": {
    "verdict": "watch",
-   "chance": 0.009,
-   "likely": -0.0319,
-   "n": 334,
-   "live_n": 26
+   "chance": 0.011,
+   "likely": -0.0306,
+   "n": 335,
+   "live_n": 27
   },
   "predicted-move-total-open": {
    "verdict": "early",
    "chance": 0.009,
-   "likely": -0.0407,
+   "likely": -0.0408,
    "n": 5,
    "live_n": 5
   },
   "edge-spread-first": {
    "verdict": "drop",
    "chance": 0.001,
-   "likely": -0.0479,
-   "n": 468,
-   "live_n": 10
+   "likely": -0.0464,
+   "n": 469,
+   "live_n": 11
   },
   "edge-total-first": {
    "verdict": "drop",
    "chance": 0.0,
-   "likely": -0.0501,
-   "n": 284,
-   "live_n": 27
+   "likely": -0.05,
+   "n": 285,
+   "live_n": 28
   },
   "b2b-fade-open": {
    "verdict": "watch",
@@ -55,24 +55,24 @@
   },
   "both-b2b-over": {
    "verdict": "watch",
-   "chance": 0.098,
-   "likely": -0.0502,
-   "n": 309,
-   "live_n": 4
+   "chance": 0.104,
+   "likely": -0.0488,
+   "n": 310,
+   "live_n": 5
   },
   "dog-10-open": {
    "verdict": "drop",
    "chance": 0.002,
-   "likely": -0.0457,
+   "likely": -0.0453,
    "n": 349,
    "live_n": 10
   },
   "home-dog-open": {
    "verdict": "drop",
    "chance": 0.002,
-   "likely": -0.0456,
-   "n": 623,
-   "live_n": 9
+   "likely": -0.0446,
+   "n": 624,
+   "live_n": 10
   },
   "lopsided-open-juice": {
    "verdict": "early",
@@ -97,8 +97,8 @@
   },
   "confident": {
    "verdict": "early",
-   "chance": 0.012,
-   "likely": -0.0398,
+   "chance": 0.013,
+   "likely": -0.0393,
    "n": 1,
    "live_n": 1
   }
@@ -131,16 +131,16 @@
    "hi": null
   },
   "watch": {
-   "n": 10,
-   "worth": -0.0666,
-   "lo": -0.1614,
-   "hi": 0.0281
+   "n": 12,
+   "worth": -0.046,
+   "lo": -0.1115,
+   "hi": 0.0195
   },
   "drop": {
-   "n": 25,
-   "worth": -0.0489,
-   "lo": -0.0932,
-   "hi": -0.0046
+   "n": 29,
+   "worth": -0.0408,
+   "lo": -0.0819,
+   "hi": 0.0003
   }
  },
  "tests": {
