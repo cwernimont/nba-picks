@@ -1926,9 +1926,12 @@
      "team": "Phoenix Suns"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 102,
+    "home_score": 121
+   },
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_FINAL",
    "tipoff": "2027-01-01T02:00Z"
   }
  },
