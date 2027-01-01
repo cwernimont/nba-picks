@@ -847,3 +847,5 @@ seen_at,player_id,player,team,status,injury,returns,reported_at
 2027-01-01T20:07:01Z,5105462,Richie Saunders,Memphis Grizzlies,Out,Knee,2027-01-02,2026-11-07T17:24Z
 2027-01-01T21:16:01Z,5144126,Will Riley,Washington Wizards,Day-To-Day,Head,2027-01-03,2026-12-31T21:55Z
 2027-01-01T21:16:01Z,5160992,Alex Sarr,Washington Wizards,Day-To-Day,,,2026-12-31T21:52Z
+2027-01-01T21:19:01Z,5144126,Will Riley,Washington Wizards,Out,Head,2027-01-03,2027-01-01T21:10Z
+2027-01-01T21:19:01Z,5160992,Alex Sarr,Washington Wizards,,,,
