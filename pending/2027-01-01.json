@@ -48,6 +48,53 @@
    "status": "STATUS_SCHEDULED",
    "tipoff": "2027-01-02T00:30Z"
   },
+  "401910237": {
+   "away": "LA Clippers",
+   "event": null,
+   "home": "Toronto Raptors",
+   "id": "401910237",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2027-01-01T03:41:16Z",
+     "away_price": -106,
+     "home_price": -114,
+     "home_spread": -7.5,
+     "over_price": -114,
+     "total": 217.5,
+     "under_price": -106
+    },
+    "history": [
+     {
+      "at": "2027-01-01T03:41:16Z",
+      "away_price": -106,
+      "home_price": -114,
+      "home_spread": -7.5,
+      "over_price": -114,
+      "total": 217.5,
+      "under_price": -106
+     }
+    ],
+    "latest": {
+     "at": "2027-01-01T03:41:16Z",
+     "away_price": -106,
+     "home_price": -114,
+     "home_spread": -7.5,
+     "over_price": -114,
+     "total": 217.5,
+     "under_price": -106
+    },
+    "open": {
+     "home_spread": -7.5,
+     "total": 217.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2027-01-02T00:30Z"
+  },
   "401910238": {
    "away": "Philadelphia 76ers",
    "event": null,
