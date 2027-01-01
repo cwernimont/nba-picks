@@ -805,3 +805,6 @@ seen_at,player_id,player,team,status,injury,returns,reported_at
 2026-12-31T23:58:01Z,3934672,Jalen Brunson,New York Knicks,,,,
 2027-01-01T00:10:01Z,4397077,Jaxson Hayes,Utah Jazz,Day-To-Day,Knee,2027-01-02,2026-12-31T05:37Z
 2027-01-01T00:10:01Z,3102530,Jusuf Nurkic,Utah Jazz,Out,Foot,2027-01-02,2026-12-30T00:05Z
+2027-01-01T00:13:01Z,4065648,Jayson Tatum,Boston Celtics,Day-To-Day,Rest,2027-01-01,2027-01-01T00:10Z
+2027-01-01T00:13:01Z,4873138,Ace Bailey,Utah Jazz,Out,Hip,2027-01-02,2027-01-01T00:07Z
+2027-01-01T00:13:01Z,4397077,Jaxson Hayes,Utah Jazz,Out,Knee,2027-01-02,2027-01-01T00:06Z
