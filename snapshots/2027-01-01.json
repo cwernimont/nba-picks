@@ -1150,9 +1150,12 @@
      "team": "Houston Rockets"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 114,
+    "home_score": 104
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2027-01-02T01:30Z"
   },
   "401910240": {
