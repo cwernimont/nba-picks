@@ -13,17 +13,17 @@
   },
   "edge-total-open": {
    "verdict": "watch",
-   "chance": 0.007,
-   "likely": -0.0342,
-   "n": 284,
-   "live_n": 23
+   "chance": 0.009,
+   "likely": -0.0323,
+   "n": 286,
+   "live_n": 25
   },
   "edge-luck-total-open": {
    "verdict": "watch",
    "chance": 0.008,
-   "likely": -0.0322,
-   "n": 336,
-   "live_n": 28
+   "likely": -0.0318,
+   "n": 337,
+   "live_n": 29
   },
   "predicted-move-total-open": {
    "verdict": "early",
@@ -42,9 +42,9 @@
   "edge-total-first": {
    "verdict": "drop",
    "chance": 0.0,
-   "likely": -0.0511,
-   "n": 286,
-   "live_n": 29
+   "likely": -0.0504,
+   "n": 288,
+   "live_n": 31
   },
   "b2b-fade-open": {
    "verdict": "watch",
@@ -131,16 +131,16 @@
    "hi": null
   },
   "watch": {
-   "n": 14,
-   "worth": -0.0607,
-   "lo": -0.12,
-   "hi": -0.0015
+   "n": 17,
+   "worth": -0.0462,
+   "lo": -0.1,
+   "hi": 0.0075
   },
   "drop": {
-   "n": 34,
-   "worth": -0.0344,
-   "lo": -0.0724,
-   "hi": 0.0036
+   "n": 36,
+   "worth": -0.0339,
+   "lo": -0.0708,
+   "hi": 0.003
   }
  },
  "tests": {
