@@ -433,9 +433,12 @@
      "team": "Detroit Pistons"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 104,
+    "home_score": 119
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2027-01-02T00:30Z"
   },
   "401910237": {
