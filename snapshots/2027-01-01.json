@@ -1461,9 +1461,12 @@
      "team": "Utah Jazz"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 121,
+    "home_score": 107
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2027-01-02T02:30Z"
   }
  },
