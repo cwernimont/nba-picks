@@ -920,9 +920,12 @@
      "team": "Milwaukee Bucks"
     }
    },
-   "result": null,
+   "result": {
+    "away_score": 113,
+    "home_score": 101
+   },
    "season_type": 2,
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FINAL",
    "tipoff": "2027-01-02T01:00Z"
   },
   "401910239": {
@@ -1149,7 +1152,7 @@
    },
    "result": null,
    "season_type": 2,
-   "status": "STATUS_END_PERIOD",
+   "status": "STATUS_IN_PROGRESS",
    "tipoff": "2027-01-02T01:30Z"
   },
   "401910240": {
