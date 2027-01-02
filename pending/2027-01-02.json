@@ -1,6 +1,53 @@
 {
  "date": "2027-01-02",
  "games": {
+  "401910241": {
+   "away": "Cleveland Cavaliers",
+   "event": null,
+   "home": "Charlotte Hornets",
+   "id": "401910241",
+   "lines": {
+    "book": "DraftKings",
+    "first": {
+     "at": "2027-01-02T00:31:00Z",
+     "away_price": -115,
+     "home_price": -105,
+     "home_spread": 2.5,
+     "over_price": -113,
+     "total": 219.5,
+     "under_price": -107
+    },
+    "history": [
+     {
+      "at": "2027-01-02T00:31:00Z",
+      "away_price": -115,
+      "home_price": -105,
+      "home_spread": 2.5,
+      "over_price": -113,
+      "total": 219.5,
+      "under_price": -107
+     }
+    ],
+    "latest": {
+     "at": "2027-01-02T00:31:00Z",
+     "away_price": -115,
+     "home_price": -105,
+     "home_spread": 2.5,
+     "over_price": -113,
+     "total": 219.5,
+     "under_price": -107
+    },
+    "open": {
+     "home_spread": 2.5,
+     "total": 220.5
+    }
+   },
+   "neutral": false,
+   "result": null,
+   "season_type": 2,
+   "status": "STATUS_SCHEDULED",
+   "tipoff": "2027-01-02T18:00Z"
+  },
   "401910242": {
    "away": "New York Knicks",
    "event": null,
